@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript'),assert=require('node:assert/strict');
+function load(file,extra={}){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module,exports:module.exports,URL,Request,Response,process:{env:{RUNNINGHUB_API_KEY:'fixture-only'}},...extra});return module.exports}
+(async()=>{
+ const {waitForVideoQueue}=load('lib/video-queue.ts');let reads=0,ticks=0,updates=[];
+ const states=[{available:false,concurrentLimit:1,runningCount:1},{available:true,activeTaskId:'2111501013031628801',activeTaskStatus:'RUNNING'},{available:true,activeTaskStatus:'SUCCESS'}];
+ await waitForVideoQueue(async()=>states[reads++],async()=>ticks++,s=>updates.push(s),new AbortController().signal);assert.equal(reads,3);assert.equal(ticks,30);assert.equal(updates.length,30);
+ const cancelled=new AbortController();await assert.rejects(waitForVideoQueue(async()=>({available:false}),async()=>{},()=>cancelled.abort(),cancelled.signal),/未提交新任务/);
+ let statusCode=804;const rh={unwrapData:payload=>payload.data,RUNNINGHUB_API_BASE:'https://provider.test',runningHubJson:async()=>({code:statusCode,data:[]})};
+ const queue=load('app/api/runninghub/queue/route.ts',{require:()=>rh,fetch:async()=>Response.json({code:0,data:{concurrentLimit:1,runningCount:statusCode===804?'1':'0',queuedCount:'0',totalCurrentTasks:statusCode===804?'1':'0'}})});
+ let r=await queue.GET(new Request('https://test/api/runninghub/queue?taskId=2111501013031628801'));let q=await r.json();assert.equal(q.available,false);assert.equal(q.activeTaskStatus,'RUNNING');statusCode=0;r=await queue.GET(new Request('https://test/api/runninghub/queue?taskId=2111501013031628801'));q=await r.json();assert.equal(q.available,true);assert.equal(q.activeTaskStatus,'SUCCESS','completed empty-output task must not occupy queue forever');
+ const api=load('app/api/runninghub/status/route.ts',{require:()=>rh});r=await api.GET(new Request('https://test/api/runninghub/status?taskId=2111501013031628801'));let d=await r.json();assert.equal(d.data.status,'SUCCESS');assert.equal(d.data.results.length,0);statusCode=804;r=await api.GET(new Request('https://test/api/runninghub/status?taskId=2111501013031628801'));d=await r.json();assert.equal(d.data.status,'RUNNING');
+ console.log('PASS: capacity and active-job waits poll without submitting, cancellation leaves running task alone, terminal empty outputs release the queue and stop indefinite RUNNING.');
+})().catch(e=>{console.error(e);process.exitCode=1});

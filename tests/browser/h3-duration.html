@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>H3 时长选择验证</title></head><body><div id="root"></div><output id="duration-request" style="position:fixed;bottom:4px;right:8px;z-index:10000;background:#222;color:#cfff00;padding:6px">本地验证：尚未提交</output><script type="module">
+import {loadProjects,saveProjects} from '/lib/story-store.ts';
+const projects=loadProjects();
+if(!projects.some(p=>p.id==='duration-qa'))saveProjects([...projects,{id:'duration-qa',title:'H3 时长验证',summary:'本地测试',updatedAt:'刚刚',published:false,episodes:[{id:'duration-e',title:'时长选择',status:'分镜',source:'',script:'',characters:[],scenes:[],props:[],referenceFiles:[{fileName:'qa-reference.png',mimeType:'image/png',name:'本镜参考',shotId:'duration-s'}],shots:[{id:'duration-s',title:'测试镜头',prompt:'人物走向窗前，轻轻推开窗户。',duration:15,status:'待生成'},{id:'duration-s2',title:'另一个镜头',prompt:'人物回头。',duration:10,status:'待生成'}],updatedAt:'刚刚'}]}]);
+const nativeFetch=window.fetch.bind(window);
+window.fetch=async(input,options)=>{const url=String(input);if(!url.startsWith('/api/'))return nativeFetch(input,options);if(url==='/api/runninghub/workflow')return Response.json({inputs:[{classType:'MiniMaxH3ReferenceToVideo',fields:Array.from({length:9},(_,i)=>'ref_images.ref_image_'+i)}]});if(url==='/api/runninghub/start'){const payload=JSON.parse(options.body);document.querySelector('#duration-request').textContent='已验证提交时长：'+payload.duration+' 秒 · '+payload.ratio+' · '+payload.resolution;return Response.json({taskId:'local-duration-test'})}return Response.json({data:{status:'QUEUED'},inputs:[]})};
+await import('./sound-studio.tsx');
+</script></body></html>

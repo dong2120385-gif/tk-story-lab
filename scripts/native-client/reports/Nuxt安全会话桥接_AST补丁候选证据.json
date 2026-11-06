@@ -1,0 +1,663 @@
+{
+  "sourcePath": "work/official-parity-source/DL7yPW8l.js",
+  "sourceSha256": "92f65fb07b531c8c2465105bcb7a0b1fa3933c64436553b56760e48269bd2938",
+  "parser": "./work/tk-site-update-20261019/node_modules/next/dist/compiled/babel/parser.js",
+  "parseOptions": {
+    "sourceType": "module"
+  },
+  "offsetConvention": "Babel UTF-16 indices; end exclusive. UTF-8 byte offsets additionally supplied. Never apply offsets after changing earlier source; match per-block sha256 and process descending offsets.",
+  "readOnly": true,
+  "patchApplied": false,
+  "sourceExecuted": false,
+  "blocks": [
+    {
+      "label": "IO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 883623,
+      "endUtf16Exclusive": 884004,
+      "startUtf8Byte": 885589,
+      "endUtf8ByteExclusive": 885970,
+      "sha256Utf8": "6153ae57020a8ae6261c65b21a1916dfeaa61f2bd278b94bc35ad897eb170ad3",
+      "source": "function IO(){const e=function(e){const t=document.cookie.split(\";\");for(let o=0;o<t.length;o++){const n=t[o].trim();if(n.startsWith(e+\"=\"))return decodeURIComponent(n.split(\"=\")[1])}return null}(\"Rh-Accesstoken\")||\"\",t=localStorage.getItem(\"Rh-Accesstoken\")||\"\",o=e||t;if(e&&e!==t){localStorage.setItem(\"Rh-Accesstoken\",e);const t=PS();t&&BO(\"Rh-Accesstoken\",e,!1,\"/\",t)}return o}",
+      "replacementUnit": "FunctionDeclaration"
+    },
+    {
+      "label": "FO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 886980,
+      "endUtf16Exclusive": 887051,
+      "startUtf8Byte": 888958,
+      "endUtf8ByteExclusive": 889029,
+      "sha256Utf8": "b9dd2e307b07369b78e6757325d6f3f829d11feb80eee32240932b9d5b8f940e",
+      "source": "function FO(){try{const e=IO();return e&&kx(e).sub||\"\"}catch{return\"\"}}",
+      "replacementUnit": "FunctionDeclaration"
+    },
+    {
+      "label": "YU.de",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1305563,
+      "endUtf16Exclusive": 1306021,
+      "startUtf8Byte": 1313848,
+      "endUtf8ByteExclusive": 1314314,
+      "sha256Utf8": "68203c6c8831374b5d395b914ad52aba29e2ff16a473c1d1f7a0e4f4443ec037",
+      "source": "de=async()=>{try{if(j.fullPath.includes(\"projects/canvas\"))return;const e=await o({});console.log(\"comfyUI 登录 success\",e),localStorage.setItem(\"Rh-Comfy-Auth\",e.accessKey),localStorage.setItem(\"Rh-Comfy-Expire-In\",e.expire_in),function(e){clearInterval(WO),WO=yO((async()=>{const t=Number(localStorage.getItem(\"Rh-Comfy-Expire-In\"));!t||Number.isNaN(t)?clearInterval(WO):t-Date.now()<6e5&&await e()}),1e4)}(de)}catch(iJ){console.log(\"comfyUI 登录 failed\",iJ)}}",
+      "bindingName": "de",
+      "initializerRangeUtf16": [
+        1305566,
+        1306021
+      ],
+      "initializerSource": "async()=>{try{if(j.fullPath.includes(\"projects/canvas\"))return;const e=await o({});console.log(\"comfyUI 登录 success\",e),localStorage.setItem(\"Rh-Comfy-Auth\",e.accessKey),localStorage.setItem(\"Rh-Comfy-Expire-In\",e.expire_in),function(e){clearInterval(WO),WO=yO((async()=>{const t=Number(localStorage.getItem(\"Rh-Comfy-Expire-In\"));!t||Number.isNaN(t)?clearInterval(WO):t-Date.now()<6e5&&await e()}),1e4)}(de)}catch(iJ){console.log(\"comfyUI 登录 failed\",iJ)}}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.fe",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1309352,
+      "endUtf16Exclusive": 1311602,
+      "startUtf8Byte": 1317645,
+      "endUtf8ByteExclusive": 1319907,
+      "sha256Utf8": "b8aa4d20e5b427d5dfee43eeeecc6330605dfc488c918d5d27b08d5973fd3b45",
+      "source": "fe=async(e,t=!0)=>{try{const o=await r({userId:e}),n=localStorage.getItem(\"Rh-first-login\");if(_.$isAI&&K.value||\"true\"!==n||(window._agl&&window._agl.push([\"track\",[\"success\",{t:3}]]),console.log(\"百度转化追踪\")),G.userId||_.$emitter.emit(\"userInfo-event\",o),localStorage.setItem(\"userInfo\",JSON.stringify(o??{})),BO(\"userId\",o?.id),o)if(o.nickName){t&&(J.value=!1),G.balanceUseUpTimeTs=o.balanceUseUpTimeTs,G.totalCoin=NO(o.totalCoin),G.powerValue=o.powerValue,G.balance=o.balance,G.instanceExpireTime=o.instanceExpireTime,G.instanceExpireTimeStr=o.instanceExpireTimeStr,G.instanceState=o.instanceState,G.mobile=o.mobile,G.nickName=o.nickName,G.introduce=o.introduce,G.profile=o.profile,G.userId=o.id,G.memberInfo=o.memberInfo,G.userFlag=o.userFlag,G.apiKey=o.apiKey,G.loginCoinTriggered=o.loginCoinTriggered,G.type=o.type,G.inviteCode=o.inviteCode,G.inviteConfig=o.inviteConfig,G.multiplier=o.multiplier||2,G.multiplierCorpApi=o.multiplierCorpApi||2,G.walletInfo=o.walletInfo,G.instanceCount=o.instanceCount,G.usedInviteCode=o.usedInviteCode,G.isKOL=o.isKOL,G.watermarkRemovalType=o.watermarkRemovalType,G.defaultWatermarkText=o.defaultWatermarkText,G.watermarkText=o.watermarkText,G.pwdFlag=o.pwdFlag,G.email=o.email,G.productPackages=o.productPackages,G.userPreferencePackageId=o.userPreferencePackageId,G.userPreferencePackageName=o.userPreferencePackageName,G.packageEffectiveDate=o.packageEffectiveDate,G.currentPackageId=o.currentPackageId,G.showPackageUpdatePopup=o.showPackageUpdatePopup,o?.noticeHasUnread&&h.whiteListConfig.model_create_menu_show&&ze(),o?.bankDialogVo?.dialogStatus&&(te.value=o.bankDialogVo,ee.value=!0),W.setUserInfo(o),v.teamsResolved||await v.fetchTeams();const e=JSON.parse(localStorage.getItem(\"userInfo\")||\"{}\");(1==o.loginCoinTriggered||e.loginCoinTriggered)&&(localStorage.getItem(\"isDailyGoldShown\")||localStorage.setItem(\"isDailyGoldShown\",\"true\"),(async()=>{try{if(G.loginDailyCoin)me();else{const e=await c({});e&&(G.loginDailyCoin=e.loginDailyCoin,me())}}catch(iJ){console.error(\"getConfigSystem failed\",iJ)}})()),o.headIcon&&(G.headIcon=o.headIcon),await de(),v.isInTeamSpace&&await v.refreshTeamUserInfo(G)}else ne.value=\"register\",ae.value=\"config\";else G.userId=\"\",G.nickName=\"\"}catch(iJ){console.error(iJ)}}",
+      "bindingName": "fe",
+      "initializerRangeUtf16": [
+        1309355,
+        1311602
+      ],
+      "initializerSource": "async(e,t=!0)=>{try{const o=await r({userId:e}),n=localStorage.getItem(\"Rh-first-login\");if(_.$isAI&&K.value||\"true\"!==n||(window._agl&&window._agl.push([\"track\",[\"success\",{t:3}]]),console.log(\"百度转化追踪\")),G.userId||_.$emitter.emit(\"userInfo-event\",o),localStorage.setItem(\"userInfo\",JSON.stringify(o??{})),BO(\"userId\",o?.id),o)if(o.nickName){t&&(J.value=!1),G.balanceUseUpTimeTs=o.balanceUseUpTimeTs,G.totalCoin=NO(o.totalCoin),G.powerValue=o.powerValue,G.balance=o.balance,G.instanceExpireTime=o.instanceExpireTime,G.instanceExpireTimeStr=o.instanceExpireTimeStr,G.instanceState=o.instanceState,G.mobile=o.mobile,G.nickName=o.nickName,G.introduce=o.introduce,G.profile=o.profile,G.userId=o.id,G.memberInfo=o.memberInfo,G.userFlag=o.userFlag,G.apiKey=o.apiKey,G.loginCoinTriggered=o.loginCoinTriggered,G.type=o.type,G.inviteCode=o.inviteCode,G.inviteConfig=o.inviteConfig,G.multiplier=o.multiplier||2,G.multiplierCorpApi=o.multiplierCorpApi||2,G.walletInfo=o.walletInfo,G.instanceCount=o.instanceCount,G.usedInviteCode=o.usedInviteCode,G.isKOL=o.isKOL,G.watermarkRemovalType=o.watermarkRemovalType,G.defaultWatermarkText=o.defaultWatermarkText,G.watermarkText=o.watermarkText,G.pwdFlag=o.pwdFlag,G.email=o.email,G.productPackages=o.productPackages,G.userPreferencePackageId=o.userPreferencePackageId,G.userPreferencePackageName=o.userPreferencePackageName,G.packageEffectiveDate=o.packageEffectiveDate,G.currentPackageId=o.currentPackageId,G.showPackageUpdatePopup=o.showPackageUpdatePopup,o?.noticeHasUnread&&h.whiteListConfig.model_create_menu_show&&ze(),o?.bankDialogVo?.dialogStatus&&(te.value=o.bankDialogVo,ee.value=!0),W.setUserInfo(o),v.teamsResolved||await v.fetchTeams();const e=JSON.parse(localStorage.getItem(\"userInfo\")||\"{}\");(1==o.loginCoinTriggered||e.loginCoinTriggered)&&(localStorage.getItem(\"isDailyGoldShown\")||localStorage.setItem(\"isDailyGoldShown\",\"true\"),(async()=>{try{if(G.loginDailyCoin)me();else{const e=await c({});e&&(G.loginDailyCoin=e.loginDailyCoin,me())}}catch(iJ){console.error(\"getConfigSystem failed\",iJ)}})()),o.headIcon&&(G.headIcon=o.headIcon),await de(),v.isInTeamSpace&&await v.refreshTeamUserInfo(G)}else ne.value=\"register\",ae.value=\"config\";else G.userId=\"\",G.nickName=\"\"}catch(iJ){console.error(iJ)}}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.he",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1311603,
+      "endUtf16Exclusive": 1311676,
+      "startUtf8Byte": 1319908,
+      "endUtf8ByteExclusive": 1319981,
+      "sha256Utf8": "9ca40350c93d108fd65314be04014d14e0e5a9be1bd8e9c02dc72ef3099a78c3",
+      "source": "he=(e=\"login\",t=\"default\")=>{ne.value=e,B.value=!1,re.value=t,J.value=!0}",
+      "bindingName": "he",
+      "initializerRangeUtf16": [
+        1311606,
+        1311676
+      ],
+      "initializerSource": "(e=\"login\",t=\"default\")=>{ne.value=e,B.value=!1,re.value=t,J.value=!0}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.ge",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1311677,
+      "endUtf16Exclusive": 1311708,
+      "startUtf8Byte": 1319982,
+      "endUtf8ByteExclusive": 1320013,
+      "sha256Utf8": "843652bbd1183d0dcba3d636be255315430b42817a3bd95b1808ea551c3deec2",
+      "source": "ge=()=>{ne.value=\"\",J.value=!1}",
+      "bindingName": "ge",
+      "initializerRangeUtf16": [
+        1311680,
+        1311708
+      ],
+      "initializerSource": "()=>{ne.value=\"\",J.value=!1}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.Se",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1312791,
+      "endUtf16Exclusive": 1313431,
+      "startUtf8Byte": 1321096,
+      "endUtf8ByteExclusive": 1321736,
+      "sha256Utf8": "ce0bda1274b0797e6885153ec9930985de8887b876cb0e00dfa6047290a35eec",
+      "source": "Se=()=>{clearInterval(WO),KO(),G.nickName=\"\",G.userId=\"\",G.headIcon=VV,BO(\"Rh-Accesstoken\",\"\",!0);const e=PS();e&&BO(\"Rh-Accesstoken\",\"\",!0,\"/\",e),localStorage.removeItem(\"Rh-Accesstoken\"),localStorage.removeItem(\"Rh-Identify\"),localStorage.removeItem(\"Rh-Refreshtoken\"),localStorage.removeItem(\"Rh-Expire-In\"),localStorage.removeItem(\"Rh-Comfy-Auth\"),localStorage.removeItem(\"Rh-Comfy-Expire-In\"),localStorage.removeItem(\"Rh-first-login\"),localStorage.removeItem(\"lastPopupTime\"),localStorage.removeItem(\"lastRetentionTime\"),localStorage.removeItem(\"lastExpireDeviceCallTime\"),W.clearUserInfo(),v.clearTeamState(),HO&&(HO.close(),HO=null)}",
+      "bindingName": "Se",
+      "initializerRangeUtf16": [
+        1312794,
+        1313431
+      ],
+      "initializerSource": "()=>{clearInterval(WO),KO(),G.nickName=\"\",G.userId=\"\",G.headIcon=VV,BO(\"Rh-Accesstoken\",\"\",!0);const e=PS();e&&BO(\"Rh-Accesstoken\",\"\",!0,\"/\",e),localStorage.removeItem(\"Rh-Accesstoken\"),localStorage.removeItem(\"Rh-Identify\"),localStorage.removeItem(\"Rh-Refreshtoken\"),localStorage.removeItem(\"Rh-Expire-In\"),localStorage.removeItem(\"Rh-Comfy-Auth\"),localStorage.removeItem(\"Rh-Comfy-Expire-In\"),localStorage.removeItem(\"Rh-first-login\"),localStorage.removeItem(\"lastPopupTime\"),localStorage.removeItem(\"lastRetentionTime\"),localStorage.removeItem(\"lastExpireDeviceCallTime\"),W.clearUserInfo(),v.clearTeamState(),HO&&(HO.close(),HO=null)}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.ke",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1313432,
+      "endUtf16Exclusive": 1314025,
+      "startUtf8Byte": 1321737,
+      "endUtf8ByteExclusive": 1322346,
+      "sha256Utf8": "c81ae22fea0c69a4c5e614cecfcb915e439daadc4769de13e20abe2774c42ce4",
+      "source": "ke=()=>{Z.value=!1,bE.confirm({icon:H(Eg),content:b(\"ConfirmLogin\"),okText:b(\"Verify\"),cancelText:b(\"Cancel\"),centered:!0,class:\"rh-modal rh-confirm-modal--lime\",okButtonProps:{class:\"rh-modal-ok-btn rh-modal-ok-btn--lime\"},cancelButtonProps:{class:\"rh-modal-cancel-btn\"},onOk:async()=>{try{const e=await i();if(localStorage.removeItem(\"utmSource\"),localStorage.removeItem(\"userInfo\"),localStorage.removeItem(gS.RH_INVITE_CODE),console.log(\"退出登录 success\",e),Se(),IS()&&xS())return;\"publish\"===j.name?await V.push(\"/home\"):window.location.reload()}catch(iJ){console.error(\"退出登录 failed\",iJ)}}})}",
+      "bindingName": "ke",
+      "initializerRangeUtf16": [
+        1313435,
+        1314025
+      ],
+      "initializerSource": "()=>{Z.value=!1,bE.confirm({icon:H(Eg),content:b(\"ConfirmLogin\"),okText:b(\"Verify\"),cancelText:b(\"Cancel\"),centered:!0,class:\"rh-modal rh-confirm-modal--lime\",okButtonProps:{class:\"rh-modal-ok-btn rh-modal-ok-btn--lime\"},cancelButtonProps:{class:\"rh-modal-cancel-btn\"},onOk:async()=>{try{const e=await i();if(localStorage.removeItem(\"utmSource\"),localStorage.removeItem(\"userInfo\"),localStorage.removeItem(gS.RH_INVITE_CODE),console.log(\"退出登录 success\",e),Se(),IS()&&xS())return;\"publish\"===j.name?await V.push(\"/home\"):window.location.reload()}catch(iJ){console.error(\"退出登录 failed\",iJ)}}})}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.Oe",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1314035,
+      "endUtf16Exclusive": 1314064,
+      "startUtf8Byte": 1322356,
+      "endUtf8ByteExclusive": 1322385,
+      "sha256Utf8": "968fb99d5bdae7b8474de3e1265a662541c4ad53e1a203faeb50f40a195c217e",
+      "source": "Oe=()=>{fe(FO()),xe.value=!1}",
+      "bindingName": "Oe",
+      "initializerRangeUtf16": [
+        1314038,
+        1314064
+      ],
+      "initializerSource": "()=>{fe(FO()),xe.value=!1}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.Ue",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1315091,
+      "endUtf16Exclusive": 1315364,
+      "startUtf8Byte": 1323432,
+      "endUtf8ByteExclusive": 1323705,
+      "sha256Utf8": "5b25d482213ca1f85007c2d35647402bbfc8ffcb43ee2c92052fe897e3895084",
+      "source": "Ue=async()=>{try{let e=function(e){return null!==e&&\"object\"==typeof e};if(!G.userId){let t=await s();e(t)&&(N.value=!t?.country||\"china\"===t?.country?.toLocaleLowerCase(),localStorage.setItem(\"userInfo\",JSON.stringify(t)),BO(\"userId\",t?.id))}}catch(aJ){console.error(aJ)}}",
+      "bindingName": "Ue",
+      "initializerRangeUtf16": [
+        1315094,
+        1315364
+      ],
+      "initializerSource": "async()=>{try{let e=function(e){return null!==e&&\"object\"==typeof e};if(!G.userId){let t=await s();e(t)&&(N.value=!t?.country||\"china\"===t?.country?.toLocaleLowerCase(),localStorage.setItem(\"userInfo\",JSON.stringify(t)),BO(\"userId\",t?.id))}}catch(aJ){console.error(aJ)}}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.He",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1316077,
+      "endUtf16Exclusive": 1316844,
+      "startUtf8Byte": 1324418,
+      "endUtf8ByteExclusive": 1325185,
+      "sha256Utf8": "eb9fdc392f986808500c4dbf75441eb796d86cbbca9216930a9c9f46978c345f",
+      "source": "He=async()=>{try{const e=parseInt(localStorage.getItem(\"lastExpireDeviceCallTime\")||\"0\"),t=Date.now();if(t-e<6e4)return;localStorage.setItem(\"lastExpireDeviceCallTime\",t.toString());const{expireMinute:o,endMinute:n}=await l({});if(!o&&!n)return;if(o>4320&&n>30)return;const r=parseInt(localStorage.getItem(\"lastPopupTime\")||\"0\"),i=parseInt(localStorage.getItem(\"lastRetentionTime\")||\"0\"),a=864e5;n&&n<=30&&(t-i>=72e5||0===i)&&(localStorage.setItem(\"lastRetentionTime\",t.toString()),await KE.confirm({title:b(\"ApiKey.Remind\"),content:b(\"ApiKey.RemindContent\",{expireMinute:n}),okText:b(\"ApiKey.Renew\")}),gi(3,\"_self\")),o<=4320&&(t-r>=a||0===r)&&(qe(),localStorage.setItem(\"lastPopupTime\",t.toString()))}catch(sJ){console.error(\"Failed to get device expiry info:\",sJ)}}",
+      "bindingName": "He",
+      "initializerRangeUtf16": [
+        1316080,
+        1316844
+      ],
+      "initializerSource": "async()=>{try{const e=parseInt(localStorage.getItem(\"lastExpireDeviceCallTime\")||\"0\"),t=Date.now();if(t-e<6e4)return;localStorage.setItem(\"lastExpireDeviceCallTime\",t.toString());const{expireMinute:o,endMinute:n}=await l({});if(!o&&!n)return;if(o>4320&&n>30)return;const r=parseInt(localStorage.getItem(\"lastPopupTime\")||\"0\"),i=parseInt(localStorage.getItem(\"lastRetentionTime\")||\"0\"),a=864e5;n&&n<=30&&(t-i>=72e5||0===i)&&(localStorage.setItem(\"lastRetentionTime\",t.toString()),await KE.confirm({title:b(\"ApiKey.Remind\"),content:b(\"ApiKey.RemindContent\",{expireMinute:n}),okText:b(\"ApiKey.Renew\")}),gi(3,\"_self\")),o<=4320&&(t-r>=a||0===r)&&(qe(),localStorage.setItem(\"lastPopupTime\",t.toString()))}catch(sJ){console.error(\"Failed to get device expiry info:\",sJ)}}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.Qe",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1316845,
+      "endUtf16Exclusive": 1316938,
+      "startUtf8Byte": 1325186,
+      "endUtf8ByteExclusive": 1325279,
+      "sha256Utf8": "a24d15e632f4219988b21e1a55c27039cfefafa173823d188a871918274a075a",
+      "source": "Qe=e=>{if(\"PAY_SUCCESS\"===(\"string\"==typeof e?JSON.parse(e):e).subEvent){const e=FO();fe(e)}}",
+      "bindingName": "Qe",
+      "initializerRangeUtf16": [
+        1316848,
+        1316938
+      ],
+      "initializerSource": "e=>{if(\"PAY_SUCCESS\"===(\"string\"==typeof e?JSON.parse(e):e).subEvent){const e=FO();fe(e)}}",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.we",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1312296,
+      "endUtf16Exclusive": 1312698,
+      "startUtf8Byte": 1320601,
+      "endUtf8ByteExclusive": 1321003,
+      "sha256Utf8": "d1c8152c677dbbacf846cf42ce8ba5b81b921219051e3367abaac4da7f5966bf",
+      "source": "we=Ke((async(e=\"walletInfo\")=>{const t=\"string\"==typeof e?[e]:e;if(t.some((e=>_e.has(e)))){const e=await be(),o=t.filter((e=>!_e.has(e)));if(0===o.length)return;const n=e??await r({userId:FO()});return void o.forEach((e=>{void 0!==n?.[e]&&(G[e]=n[e])}))}const o=await r({userId:FO()});t.forEach((e=>{\"totalCoin\"===e&&null!=o?.totalCoin?G.totalCoin=NO(o.totalCoin):void 0!==o?.[e]&&(G[e]=o[e])}))}),1e3)",
+      "bindingName": "we",
+      "initializerRangeUtf16": [
+        1312299,
+        1312698
+      ],
+      "initializerSource": "Ke((async(e=\"walletInfo\")=>{const t=\"string\"==typeof e?[e]:e;if(t.some((e=>_e.has(e)))){const e=await be(),o=t.filter((e=>!_e.has(e)));if(0===o.length)return;const n=e??await r({userId:FO()});return void o.forEach((e=>{void 0!==n?.[e]&&(G[e]=n[e])}))}const o=await r({userId:FO()});t.forEach((e=>{\"totalCoin\"===e&&null!=o?.totalCoin?G.totalCoin=NO(o.totalCoin):void 0!==o?.[e]&&(G[e]=o[e])}))}),1e3)",
+      "replacementUnit": "initializer only; keep existing declarator binding and comma chain"
+    },
+    {
+      "label": "YU.be",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 1311873,
+      "endUtf16Exclusive": 1312290,
+      "startUtf8Byte": 1320178,
+      "endUtf8ByteExclusive": 1320595,
+      "sha256Utf8": "03f473043d9824c0615fa5a44a898b6affae1ed23a3f601c630384f7b3cfd5cf",
+      "source": "async function be(){if(v.isInTeamSpace)return await v.refreshTeamUserInfo(G),null;const e=await r({userId:FO()});return e?(e.walletInfo&&(G.walletInfo=e.walletInfo),null!=e.totalCoin&&(G.totalCoin=NO(e.totalCoin)),e.memberInfo&&(G.memberInfo=e.memberInfo),null!=e.balance&&(G.balance=e.balance),null!=e.currentPackageId&&(G.currentPackageId=e.currentPackageId),null!=e.powerValue&&(G.powerValue=e.powerValue),e):null}",
+      "replacementUnit": "FunctionDeclaration"
+    },
+    {
+      "label": "YU.userProvide",
+      "nodeType": "CallExpression",
+      "startUtf16": 1314351,
+      "endUtf16Exclusive": 1314796,
+      "startUtf8Byte": 1322692,
+      "endUtf8ByteExclusive": 1323137,
+      "sha256Utf8": "0578be71198b2604a4deea8c2777f13d86f9ccb06bdecdada8166a25d6fd9019",
+      "source": "U(\"user\",{dataShowUserCenterInfoModal:Z,dataShowLoginRegisterModal:J,dataShowType:ne,dataLoginUserInfo:G,setDataLoginUserInfo:we,refreshCurrentSubjectWalletInfo:be,showRedeemCodeModal:Me,showCouponModal:Le,handleCloseInstanceModal:Oe,onShowLoginRegisterModal:he,onCloseLoginModal:ge,onGetUserInfo:fe,clearLoginInfo:Se,onLogout:ke,onPowerOff:Ne,onPowerOn:Be,showBankInfoModal:ee,bankDialogData:te,onCloseBankInfoModal:ve,onBankInfoModalClick:ye})",
+      "providedFields": [
+        {
+          "name": "dataShowUserCenterInfoModal",
+          "binding": "Z",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "dataShowLoginRegisterModal",
+          "binding": "J",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "dataShowType",
+          "binding": "ne",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "dataLoginUserInfo",
+          "binding": "G",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "setDataLoginUserInfo",
+          "binding": "we",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "refreshCurrentSubjectWalletInfo",
+          "binding": "be",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "showRedeemCodeModal",
+          "binding": "Me",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "showCouponModal",
+          "binding": "Le",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "handleCloseInstanceModal",
+          "binding": "Oe",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onShowLoginRegisterModal",
+          "binding": "he",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onCloseLoginModal",
+          "binding": "ge",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onGetUserInfo",
+          "binding": "fe",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "clearLoginInfo",
+          "binding": "Se",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onLogout",
+          "binding": "ke",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onPowerOff",
+          "binding": "Ne",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onPowerOn",
+          "binding": "Be",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "showBankInfoModal",
+          "binding": "ee",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "bankDialogData",
+          "binding": "te",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onCloseBankInfoModal",
+          "binding": "ve",
+          "kind": "ObjectProperty"
+        },
+        {
+          "name": "onBankInfoModalClick",
+          "binding": "ye",
+          "kind": "ObjectProperty"
+        }
+      ],
+      "replacementUnit": "CallExpression; preserve field names consumed by children"
+    },
+    {
+      "label": "YU.userStateInitializer",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1304847,
+      "endUtf16Exclusive": 1305301,
+      "startUtf8Byte": 1313132,
+      "endUtf8ByteExclusive": 1313586,
+      "sha256Utf8": "c8693c305c1ec3f517844a78d6df9af8900e44eedd11d9108d8ee2465a7be9ec",
+      "source": "G=n({balanceUseUpTimeTs:\"\",nickName:\"\",headIcon:VV,balance:\"\",instanceExpireTimeStr:\"\",instanceState:-1,mobile:\"\",introduce:\"\",profile:\"\",userId:\"\",instanceExpireTime:\"\",powerValue:\"\",totalCoin:\"\",userFlag:\"\",memberInfo:\"\",apiKey:\"\",loginDailyCoin:null,loginCoinTriggered:!1,type:\"\",inviteCode:\"\",inviteConfig:\"\",multiplier:2,multiplierCorpApi:1.5,isKOL:!1,walletInfo:{},usedInviteCode:\"\",watermarkRemovalType:1,defaultWatermarkText:\"\",watermarkText:\"\"})",
+      "stateFields": [
+        {
+          "name": "balanceUseUpTimeTs",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "nickName",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "headIcon",
+          "initialValue": "VV"
+        },
+        {
+          "name": "balance",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "instanceExpireTimeStr",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "instanceState",
+          "initialValue": "-1"
+        },
+        {
+          "name": "mobile",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "introduce",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "profile",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "userId",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "instanceExpireTime",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "powerValue",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "totalCoin",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "userFlag",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "memberInfo",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "apiKey",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "loginDailyCoin",
+          "initialValue": "null"
+        },
+        {
+          "name": "loginCoinTriggered",
+          "initialValue": "!1"
+        },
+        {
+          "name": "type",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "inviteCode",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "inviteConfig",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "multiplier",
+          "initialValue": "2"
+        },
+        {
+          "name": "multiplierCorpApi",
+          "initialValue": "1.5"
+        },
+        {
+          "name": "isKOL",
+          "initialValue": "!1"
+        },
+        {
+          "name": "walletInfo",
+          "initialValue": "{}"
+        },
+        {
+          "name": "usedInviteCode",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "watermarkRemovalType",
+          "initialValue": "1"
+        },
+        {
+          "name": "defaultWatermarkText",
+          "initialValue": "\"\""
+        },
+        {
+          "name": "watermarkText",
+          "initialValue": "\"\""
+        }
+      ]
+    },
+    {
+      "label": "YU.accountApiBindings",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1304340,
+      "endUtf16Exclusive": 1304438,
+      "startUtf8Byte": 1312625,
+      "endUtf8ByteExclusive": 1312723,
+      "sha256Utf8": "1226d9467f5f198e4a868a2951aa45a025c0e3a23eab8689b6cf3b85963e4957",
+      "source": "{comfyAccessAuthRes:o,getUserInfo:r,logout:i,tokenRefresh:a,ipAndCountry:s,getExpireDevice:l}=CL()"
+    },
+    {
+      "label": "YU.topLevelAuthHook.0",
+      "nodeType": "CallExpression",
+      "startUtf16": 1312699,
+      "endUtf16Exclusive": 1312784,
+      "startUtf8Byte": 1321004,
+      "endUtf8ByteExclusive": 1321089,
+      "sha256Utf8": "347d073cb6f9048dfe3cb02517d7ea2620f56ddf0bca6fc2fcd95e6ac6ab4ef8",
+      "source": "P((()=>v.currentTeamId),(async(e,t)=>{v.teamsResolved&&G.userId&&e!==t&&await be()}))",
+      "callee": "P",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.1",
+      "nodeType": "CallExpression",
+      "startUtf16": 1315476,
+      "endUtf16Exclusive": 1315860,
+      "startUtf8Byte": 1323817,
+      "endUtf8ByteExclusive": 1324201,
+      "sha256Utf8": "0ababaea1f3fc2af137bf6c44735ccfe33dc7cbfc6f0fa537cb1cdc22fd87f7b",
+      "source": "I((async()=>{window.addEventListener(\"onShowLoginRegisterModal\",(()=>{Se(),IS()&&xS()||he()})),window.addEventListener(\"onClearStaleLogin\",(()=>{Se()})),window.addEventListener(\"onShowLoading\",(()=>{B.value=!0})),window.addEventListener(\"onHideLoading\",(()=>{B.value=!1})),window.addEventListener(\"storage\",(e=>{if(\"Rh-Accesstoken\"===e.key){const e=FO();e?(fe(e),qO(zM,a)):Se()}}))}))",
+      "callee": "I",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.2",
+      "nodeType": "CallExpression",
+      "startUtf16": 1315861,
+      "endUtf16Exclusive": 1315979,
+      "startUtf8Byte": 1324202,
+      "endUtf8ByteExclusive": 1324320,
+      "sha256Utf8": "f73798bf14587cd021d4afdd5ddb0fdae368b51093294936b7a1b68a88d89559",
+      "source": "P((()=>$.show),(()=>{$.show&&m({eventName:\"SHOW_PRODUCT\",eventBody:{userId:G.userId}}).catch((e=>console.error(e)))}))",
+      "callee": "P",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.3",
+      "nodeType": "CallExpression",
+      "startUtf16": 1315980,
+      "endUtf16Exclusive": 1316070,
+      "startUtf8Byte": 1324321,
+      "endUtf8ByteExclusive": 1324411,
+      "sha256Utf8": "fc8310d963e4b5e3546ef652b9329c0437b393270d7303a16f5cd1c07690ac4d",
+      "source": "P((()=>j.fullPath),((e,t)=>{!G.userId||\"5\"!==G.type&&\"15\"!==G.type||He()}),{immediate:!0})",
+      "callee": "P",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.4",
+      "nodeType": "CallExpression",
+      "startUtf16": 1316939,
+      "endUtf16Exclusive": 1316954,
+      "startUtf8Byte": 1325280,
+      "endUtf8ByteExclusive": 1325295,
+      "sha256Utf8": "856e599639a561cbb4bdc772cc21e56f62a937a7652881c821287ec51b160cee",
+      "source": "I((()=>{FO()}))",
+      "callee": "I",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.5",
+      "nodeType": "CallExpression",
+      "startUtf16": 1316987,
+      "endUtf16Exclusive": 1317591,
+      "startUtf8Byte": 1325328,
+      "endUtf8ByteExclusive": 1325932,
+      "sha256Utf8": "bf2880c27697959aa589d933e460f958a73a3455c544e0046717595f5458728c",
+      "source": "X((async()=>{const e=Number(localStorage.getItem(\"Rh-Expire-In\")),t=FO();e&&Date.now()>e?(Se(),Ue()):t?(await fe(t),qO(zM,a)):Ue(),ie.value=window.innerWidth>=980;{let e=j.query.inviteCode||\"\";if(e){const t=e.search(/https?:\\/\\//i);t>0&&(e=e.slice(0,t)),e=e.split(/[?&#\\s]/)[0]?.trim()||\"\"}e&&localStorage.setItem(gS.RH_INVITE_CODE,e)}if(j.query.from&&\"share\"==j.query.from)R((()=>{Ve.value=!0}));else if((\"home\"===j.name||\"aiComic\"===j.name)&&!j.query.from&&(j.query.inviteCode||localStorage.getItem(gS.RH_INVITE_CODE))){const e=JSON.parse(localStorage.getItem(\"userInfo\")??\"null\");e?.id||FO()||he()}}))",
+      "callee": "X",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "YU.topLevelAuthHook.6",
+      "nodeType": "CallExpression",
+      "startUtf16": 1317592,
+      "endUtf16Exclusive": 1317705,
+      "startUtf8Byte": 1325933,
+      "endUtf8ByteExclusive": 1326046,
+      "sha256Utf8": "c3f1eb7dcc78c5ecd86007d77d3035ae3fca255da5b295ce87f9eb0bc77d40be",
+      "source": "P((()=>j.fullPath),(async()=>{if(!IS())return;const e=FO();e&&!G.userId&&(await fe(e),qO(zM,a))}),{flush:\"post\"})",
+      "callee": "P",
+      "replacementUnit": "CallExpression; lifecycle hook itself"
+    },
+    {
+      "label": "QM.pluginVariable",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1050597,
+      "endUtf16Exclusive": 1052108,
+      "startUtf8Byte": 1055373,
+      "endUtf8ByteExclusive": 1056888,
+      "sha256Utf8": "3224962702bc303f256288fec32efcc07b8e04931a4248d41f89500f1c9c22f9",
+      "source": "QM=xo((()=>{const e=Ho(),t=jM(),o=ra(),{googleLogin:n}=CL();let r=!0;e.beforeEach((async(e,i,a)=>{try{{const i=window.location.href;if(i.includes(\"#/\")){const e=i.replace(/#\\//,\"\");return window.location.href=e}const s=e?.query?.utm_source;let l=e?.query?.inviteCode;const c=e?.query?.bd_vid;if(\"string\"==typeof l&&l){const e=l.search(/https?:\\/\\//i);e>0&&(l=l.slice(0,e)),l=l.split(/[?&#\\s]/)[0]?.trim()||\"\"}if(s&&localStorage.setItem(\"utmSource\",s),l&&localStorage.setItem(gS.RH_INVITE_CODE,l),c&&localStorage.setItem(\"bd_vid\",c),(e=>{e.path&&window._hmt&&window._hmt.push([\"_trackPageview\",e.fullPath])})(e),o.isOverseasSite.value&&!sessionStorage.getItem(\"VPNFail\")&&!localStorage.getItem(\"Rh-Accesstoken\")){if(await pT(a),sessionStorage.getItem(\"VPNFail\"))return;const{auth:e,authModule:t}=await VM(),o=await t.getRedirectResult(e);if(console.log(o,\"firebase google 登录\"),o&&r){sessionStorage.setItem(\"VPNFail\",\"\");const e=o?._tokenResponse??{};if(e?.email){const t={googleEmail:e?.email,fullName:e.fullName??\"\",phoneNumber:o?.user?.providerData?.phoneNumber??\"\",idToken:e.idToken??\"\",photoUrl:e.photoUrl??\"\",channel:localStorage.getItem(\"utmSource\"),inviteCode:localStorage.getItem(gS.RH_INVITE_CODE)},i=await n(t).catch((e=>{cT(2,{code:\"R-EN-1005\",err:e})}));i&&(r=!1,cT(2,{code:\"R-EN-1004\"}),zM(i))}}}if(e.name){const o=e?.name.toString();t.permenantCache.includes(o)||\"bindCard\"===o||t.addTemporaryCache(o)}}}catch(iJ){console.error(\"google failed\",iJ)}e.matched.some((e=>e.meta.requiresAuth)),a()}))}))",
+      "initializerRangeUtf16": [
+        1050600,
+        1052108
+      ],
+      "initializerSource": "xo((()=>{const e=Ho(),t=jM(),o=ra(),{googleLogin:n}=CL();let r=!0;e.beforeEach((async(e,i,a)=>{try{{const i=window.location.href;if(i.includes(\"#/\")){const e=i.replace(/#\\//,\"\");return window.location.href=e}const s=e?.query?.utm_source;let l=e?.query?.inviteCode;const c=e?.query?.bd_vid;if(\"string\"==typeof l&&l){const e=l.search(/https?:\\/\\//i);e>0&&(l=l.slice(0,e)),l=l.split(/[?&#\\s]/)[0]?.trim()||\"\"}if(s&&localStorage.setItem(\"utmSource\",s),l&&localStorage.setItem(gS.RH_INVITE_CODE,l),c&&localStorage.setItem(\"bd_vid\",c),(e=>{e.path&&window._hmt&&window._hmt.push([\"_trackPageview\",e.fullPath])})(e),o.isOverseasSite.value&&!sessionStorage.getItem(\"VPNFail\")&&!localStorage.getItem(\"Rh-Accesstoken\")){if(await pT(a),sessionStorage.getItem(\"VPNFail\"))return;const{auth:e,authModule:t}=await VM(),o=await t.getRedirectResult(e);if(console.log(o,\"firebase google 登录\"),o&&r){sessionStorage.setItem(\"VPNFail\",\"\");const e=o?._tokenResponse??{};if(e?.email){const t={googleEmail:e?.email,fullName:e.fullName??\"\",phoneNumber:o?.user?.providerData?.phoneNumber??\"\",idToken:e.idToken??\"\",photoUrl:e.photoUrl??\"\",channel:localStorage.getItem(\"utmSource\"),inviteCode:localStorage.getItem(gS.RH_INVITE_CODE)},i=await n(t).catch((e=>{cT(2,{code:\"R-EN-1005\",err:e})}));i&&(r=!1,cT(2,{code:\"R-EN-1004\"}),zM(i))}}}if(e.name){const o=e?.name.toString();t.permenantCache.includes(o)||\"bindCard\"===o||t.addTemporaryCache(o)}}}catch(iJ){console.error(\"google failed\",iJ)}e.matched.some((e=>e.meta.requiresAuth)),a()}))}))",
+      "replacementUnit": "initializer or complete plugin variable in derived copy only"
+    },
+    {
+      "label": "QM.firebaseConditional",
+      "nodeType": "IfStatement",
+      "startUtf16": 1051006,
+      "endUtf16Exclusive": 1051905,
+      "startUtf8Byte": 1055782,
+      "endUtf8ByteExclusive": 1056685,
+      "sha256Utf8": "9bda633dbd65bb873e9004123a1e021ddad479d31d889aa618a718a275fc0eb6",
+      "source": "if(s&&localStorage.setItem(\"utmSource\",s),l&&localStorage.setItem(gS.RH_INVITE_CODE,l),c&&localStorage.setItem(\"bd_vid\",c),(e=>{e.path&&window._hmt&&window._hmt.push([\"_trackPageview\",e.fullPath])})(e),o.isOverseasSite.value&&!sessionStorage.getItem(\"VPNFail\")&&!localStorage.getItem(\"Rh-Accesstoken\")){if(await pT(a),sessionStorage.getItem(\"VPNFail\"))return;const{auth:e,authModule:t}=await VM(),o=await t.getRedirectResult(e);if(console.log(o,\"firebase google 登录\"),o&&r){sessionStorage.setItem(\"VPNFail\",\"\");const e=o?._tokenResponse??{};if(e?.email){const t={googleEmail:e?.email,fullName:e.fullName??\"\",phoneNumber:o?.user?.providerData?.phoneNumber??\"\",idToken:e.idToken??\"\",photoUrl:e.photoUrl??\"\",channel:localStorage.getItem(\"utmSource\"),inviteCode:localStorage.getItem(gS.RH_INVITE_CODE)},i=await n(t).catch((e=>{cT(2,{code:\"R-EN-1005\",err:e})}));i&&(r=!1,cT(2,{code:\"R-EN-1004\"}),zM(i))}}}",
+      "testSource": "s&&localStorage.setItem(\"utmSource\",s),l&&localStorage.setItem(gS.RH_INVITE_CODE,l),c&&localStorage.setItem(\"bd_vid\",c),(e=>{e.path&&window._hmt&&window._hmt.push([\"_trackPageview\",e.fullPath])})(e),o.isOverseasSite.value&&!sessionStorage.getItem(\"VPNFail\")&&!localStorage.getItem(\"Rh-Accesstoken\")",
+      "consequentRangeUtf16": [
+        1051308,
+        1051905
+      ],
+      "replacementUnit": "IfStatement, includes exact test/consequent braces"
+    }
+  ],
+  "credentialWrites": [
+    {
+      "label": "YU.storage.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 1305685,
+      "endUtf16Exclusive": 1305734,
+      "startUtf8Byte": 1313974,
+      "endUtf8ByteExclusive": 1314023,
+      "sha256Utf8": "21940775e08237b6c36801ee84cfc038c6f66d3260524801629075480ca7df50",
+      "source": "localStorage.setItem(\"Rh-Comfy-Auth\",e.accessKey)"
+    },
+    {
+      "label": "YU.storage.Rh-Comfy-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1305735,
+      "endUtf16Exclusive": 1305789,
+      "startUtf8Byte": 1314024,
+      "endUtf8ByteExclusive": 1314078,
+      "sha256Utf8": "88dcd3a6848dfa870258d4ca806b09ae7e881e7ad24d18064e1d3e2faa135663",
+      "source": "localStorage.setItem(\"Rh-Comfy-Expire-In\",e.expire_in)"
+    },
+    {
+      "label": "YU.storage.userInfo",
+      "nodeType": "CallExpression",
+      "startUtf16": 1309606,
+      "endUtf16Exclusive": 1309660,
+      "startUtf8Byte": 1317911,
+      "endUtf8ByteExclusive": 1317965,
+      "sha256Utf8": "f7ac629a365c9dded73e670ebf4203195e14c0a833fe3ee249bc6e47c5cbed8b",
+      "source": "localStorage.setItem(\"userInfo\",JSON.stringify(o??{}))"
+    },
+    {
+      "label": "YU.storage.userInfo",
+      "nodeType": "CallExpression",
+      "startUtf16": 1315263,
+      "endUtf16Exclusive": 1315313,
+      "startUtf8Byte": 1323604,
+      "endUtf8ByteExclusive": 1323654,
+      "sha256Utf8": "a18ed9ce607fcb753df4d4bd848c071dcddd084b1790b3c1830d47c79618b270",
+      "source": "localStorage.setItem(\"userInfo\",JSON.stringify(t))"
+    }
+  ],
+  "apiKeyAssignments": [
+    {
+      "label": "YU.G.apiKeyAssignment",
+      "nodeType": "AssignmentExpression",
+      "startUtf16": 1310097,
+      "endUtf16Exclusive": 1310114,
+      "startUtf8Byte": 1318402,
+      "endUtf8ByteExclusive": 1318419,
+      "sha256Utf8": "11edbe1a9161c5273a79fe1cb8dd75c0170eb83abda7e4e04bc8cee94ee7c81c",
+      "source": "G.apiKey=o.apiKey"
+    }
+  ],
+  "notes": [
+    "All source strings are public compiled code; no real token, account payload, browser storage or private credential was read.",
+    "YU.fe stores entire getUserInfo result in localStorage userInfo before copying G.apiKey. Replacing only G.apiKey assignment does not remove credential persistence.",
+    "YU.de calls comfyAccessAuthRes and writes Rh-Comfy-Auth; replace/init-disable this complete function for native bridge.",
+    "YU.X boot hook and route/storage hooks call qO(zM,a), so replacing fe/de alone does not suppress token refresh.",
+    "QM Firebase conditional can be replaced only in TK-authenticated native context; backend owner verification and authorization remain mandatory.",
+    "Do not return or fabricate official bearer/JWT/Comfy accessKey. Supply real restricted TK session bootstrap and actual owner display identity/capabilities only."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "Pinned public RunningHub Story client; original adapters and checksum-guarded patches retained separately",
+  "originalOverrides": 16,
+  "resources": [
+    {
+      "name": "130M-Xpv.js",
+      "sha256": "f3e0e075f674339c5540540c918fa2b88c9594d2284e4c1809e9fa61de79c2f9"
+    },
+    {
+      "name": "2bcqLLkj.js",
+      "sha256": "8f045634e431d875020383e33783becf28aa5f1240928d5114d95ddd9ef04b47"
+    },
+    {
+      "name": "ApiwckBS.js",
+      "sha256": "ee245dc501fb27d85fe2b70d0dbd7c42e41121861b7889c5d79d164483e90508"
+    },
+    {
+      "name": "Be4ogJfU.js",
+      "sha256": "33ed44f58a62419724bbbef1b1ebf5bbd7d18c3f3a2497d033f721285ad34c30"
+    },
+    {
+      "name": "BenXGEXY.js",
+      "sha256": "ad2ef166625564a750336856f213e943590b673431e7c2c6457f42a5402870d0"
+    },
+    {
+      "name": "BmmuuhpE.js",
+      "sha256": "33418b984efa3842ca864082cd97e33f691998d24a5c27be07da4c54bb77e16f"
+    },
+    {
+      "name": "BMVP8N9J.js",
+      "sha256": "5c8624e24a0e1e1734828be7c597ce213836492e68cb98b8ce24696e41cce16f"
+    },
+    {
+      "name": "CtUr4HN4.js",
+      "sha256": "9ae5d2c01c7f234f1a6971836cd04faff0d27b6ac62dd32aad8fb8e05d865904"
+    },
+    {
+      "name": "Cv2kiq4f.js",
+      "sha256": "a252b2a1f0c92c3b9473db1ed95aa4b33088ba8ebef32edc5e95306fc5187a16"
+    },
+    {
+      "name": "D6hlBSu9.js",
+      "sha256": "1cefaadcc034f568ef519231fd4f216c3d20f28a56046e0716a0fb981d9cfae4"
+    },
+    {
+      "name": "DAOY0s8J.js",
+      "sha256": "f8500fd7187ce682a1584ac0b089639fa11f126df4a6b52c26ab77b74658f573"
+    },
+    {
+      "name": "DL7yPW8l.js",
+      "sha256": "92f65fb07b531c8c2465105bcb7a0b1fa3933c64436553b56760e48269bd2938"
+    },
+    {
+      "name": "DUPlnYFs.js",
+      "sha256": "d76786ff8058bae20be6fd004428509778639e8fedd79214ff22522ff39ad95b"
+    },
+    {
+      "name": "DuUbyZrU.js",
+      "sha256": "e827a287cfbe7214cccfb635119a50ff099a0d48cc9020ebab0204a1aee87ab0"
+    },
+    {
+      "name": "irriYVbL.js",
+      "sha256": "23c121fd88be0f1d711e0b915dcfac6fb15cf04398d55e61bb56685caab5e824"
+    },
+    {
+      "name": "s07_WwIc.js",
+      "sha256": "0670fe28a637d955f2f69e0a6c53404b817810a336c16af950f079db1e50946a"
+    }
+  ],
+  "tokenEmbedded": false
+}

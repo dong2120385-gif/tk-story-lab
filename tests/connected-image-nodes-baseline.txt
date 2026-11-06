@@ -1,0 +1,17 @@
+function connectedImageNodes(workflow: JsonObject, nodes: WorkflowInput[]) {
+  const h3 = Object.values(workflow).find(value => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const node = value as JsonObject;
+    return /minimax.*h3.*reference.*video/i.test(String(node.class_type || node.classType || ""));
+  }) as JsonObject | undefined;
+  const inputs = h3?.inputs && typeof h3.inputs === "object" && !Array.isArray(h3.inputs) ? h3.inputs as JsonObject : {};
+  const connectedIds = Object.entries(inputs)
+    .filter(([field]) => /^ref_images\.ref_image_\d+$/.test(field))
+    .sort(([left], [right]) => Number(left.match(/\d+$/)?.[0] || 0) - Number(right.match(/\d+$/)?.[0] || 0))
+    .flatMap(([, value]) => Array.isArray(value) && (typeof value[0] === "string" || typeof value[0] === "number") ? [String(value[0])] : []);
+  const connected = connectedIds.flatMap(nodeId => {
+    const node = nodes.find(item => item.nodeId === nodeId && /loadimage/i.test(item.classType.replace(/[^a-z]/gi, "")) && item.fields.includes("image"));
+    return node ? [node] : [];
+  });
+  return connected.length ? connected : nodes.filter(node => /loadimage/i.test(node.classType.replace(/[^a-z]/gi, "")) && node.fields.includes("image"));
+}

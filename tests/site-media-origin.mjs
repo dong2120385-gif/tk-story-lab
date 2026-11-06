@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {relocateSiteMedia,relocateMediaResponse} from '../lib/site-media-origin.ts';
+const origin='https://tkh3.dong2120385.chatgpt.site';
+const old='https://rh-story-lab.dong2120385.chatgpt.site';
+const path='/api/runninghub/workflow-video/tk-workflow%3Atest.mp4';
+const original={items:[{videoUrl:old+path,firstFrame:old+'/api/runninghub/native-workflow?frame=abc'}],prompt:'Use '+old+path};
+const result=relocateSiteMedia(original,origin);
+assert.equal(result.items[0].videoUrl,origin+path);
+assert.equal(result.items[0].firstFrame,origin+'/api/runninghub/native-workflow?frame=abc');
+assert.equal(original.items[0].videoUrl,old+path);
+assert.equal(result.prompt,original.prompt);
+for(const url of ['https://www.runninghub.cn/workflow/2111873804908716033',old+'/api/runninghub/native-workflow?returns=123','https://other.chatgpt.site'+path,'https://rh-manju-files.xiaoyaoyou.com/aivideo/images/test.jpg']) assert.equal(relocateSiteMedia(url,origin),url);
+const response=await relocateMediaResponse(Response.json(original,{status:200,headers:{'Cache-Control':'private, no-store'}}),new Request(origin+'/api/test'));
+assert.equal((await response.json()).items[0].videoUrl,origin+path);
+assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+const video=new Response('binary',{headers:{'Content-Type':'video/mp4'}});
+assert.equal(await relocateMediaResponse(video,new Request(origin)),video);
+console.log('PASS historical site media relocation; provider URLs, prompts, input objects and binary responses preserved');

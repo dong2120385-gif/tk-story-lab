@@ -1,0 +1,5 @@
+export type OfficialAssetState={id:string;variantId:string;name:string;prompt?:string|null;imageUrl?:string|null;sceneCodes?:string[]|null};
+export type OfficialAssetVariant={id:string;assetId:string;kind:string;name:string;description?:string|null;imageUrl?:string|null;referenceImages?:Array<{imageUrl:string;isDefault:boolean}>|null;outfitSceneCodes?:string[];states?:OfficialAssetState[];[key:string]:unknown};
+export type OfficialAsset={id:string;projectId?:string;type:"CHARACTER"|"SCENE"|"PROP";name:string;description?:string|null;defaultVariantId?:string|null;variants:OfficialAssetVariant[];[key:string]:unknown};
+export function assetDefaultVariant(asset:OfficialAsset){return asset.variants.find(item=>String(item.id)===String(asset.defaultVariantId))||asset.variants[0]}
+export function resolveSceneIds(codes:string[],scenes:Array<{id:string;sceneNumber:string|number}>){return codes.map(code=>{const matches=scenes.filter(scene=>String(scene.sceneNumber)===code);if(matches.length!==1)throw new Error(`场次 ${code} 没有唯一对应的官方场次编号`);return matches[0].id})}

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>剧本分类验证</title><div id="root"></div><script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';import Assets from '/app/assets/page.tsx';import '/app/globals.css';import '/app/modules.css';import '/app/video-layout.css';
+if(!localStorage.getItem('qa-script-categories-seeded')){
+ const ep=(id,title)=>({id,title,status:'分镜',source:'',script:'',characters:[],scenes:[],props:[],shots:[],updatedAt:'刚刚'});
+ localStorage.setItem('rh-story-projects-v2',JSON.stringify([{id:'qa-p1',title:'开局召唤死士军团',episodes:[ep('qa-e1','第1集'),ep('qa-e2','第2集')]},{id:'qa-p2',title:'水晶莲歌台',episodes:[ep('qa-e3','第1集')]}]));
+ const image=(id,name,color,context={})=>({id,type:'image',name,url:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="320" height="220" fill="${color}"/><text x="25" y="110" fill="white" font-size="24">${name}</text></svg>`),createdAt:1,...context});
+ localStorage.setItem('rh-story-asset-library-v1',JSON.stringify([image('qa-a','唐东参考图','#304954',{projectId:'qa-p1',episodeId:'qa-e1',assetType:'CHARACTER'}),image('qa-b','厂房参考图','#414239',{projectId:'qa-p1',episodeId:'qa-e2',assetType:'SCENE'}),image('qa-c','水晶舞台','#493658',{projectId:'qa-p2',episodeId:'qa-e3'}),image('qa-d','待整理图片','#494c37'),image('qa-e','第二张待整理图片','#4a3434')]));
+ localStorage.setItem('qa-script-categories-seeded','1');
+}
+createRoot(document.getElementById('root')).render(React.createElement(Assets));
+</script>

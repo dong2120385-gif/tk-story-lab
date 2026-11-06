@@ -1,0 +1,129 @@
+{
+  "mode": "read-only public source",
+  "offsets": "UTF-16; end exclusive",
+  "files": [
+    {
+      "file": "D6hlBSu9.js",
+      "sha256": "1cefaadcc034f568ef519231fd4f216c3d20f28a56046e0716a0fb981d9cfae4"
+    },
+    {
+      "file": "ApiwckBS.js",
+      "sha256": "ee245dc501fb27d85fe2b70d0dbd7c42e41121861b7889c5d79d164483e90508"
+    },
+    {
+      "file": "DAOY0s8J.js",
+      "sha256": "f8500fd7187ce682a1584ac0b089639fa11f126df4a6b52c26ab77b74658f573"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "sha256": "33ed44f58a62419724bbbef1b1ebf5bbd7d18c3f3a2497d033f721285ad34c30"
+    }
+  ],
+  "blocks": [
+    {
+      "file": "D6hlBSu9.js",
+      "name": "O",
+      "start": 35548,
+      "end": 36432,
+      "source": "O={sources:e=>i(\"/aivideo/episodes/film-sources\",{episodeId:h(e)},{noMessage:!0}).then((e=>({...e,items:(e.items??[]).map((e=>({...e,sceneId:h(e.sceneId),shotId:h(e.shotId),shotVideoId:h(e.shotVideoId),editConfig:be(e.editConfig)})))}))),history:(e,t=0,s=20,o)=>i(\"/aivideo/episodes/film-history\",{episodeId:h(e),offset:t,limit:s,...o?{source:o}:{}},{noMessage:!0}),saveFilm:(e,t,s)=>i(\"/aivideo/episodes/save-edited-film\",{episodeId:h(e),exportRequestId:t,objectKey:s},{noMessage:!0,timeout:66e4}),saveShot:(e,t,s,o)=>i(\"/aivideo/shot-videos/save-edited-video\",{shotId:h(e),sourceShotVideoId:h(t),exportRequestId:s,objectKey:o},{noMessage:!0,timeout:66e4}).then((e=>Oe([e])[0])),upload:(e,i,s)=>t.post(\"/aivideo/episodes/edited-video-upload\",e,{params:{episodeId:h(i),exportRequestId:s,filename:e.name},headers:{\"Content-Type\":\"application/octet-stream\"},noMessage:!0,timeout:66e4})}"
+    },
+    {
+      "file": "D6hlBSu9.js",
+      "name": "exportFilm",
+      "start": 48012,
+      "end": 48109,
+      "source": "exportFilm:function(e){return i(\"/aivideo/episodes/export-film\",{episodeId:h(e)},{noMessage:!0})}"
+    },
+    {
+      "file": "D6hlBSu9.js",
+      "name": "deleteExportFilm",
+      "start": 48127,
+      "end": 48230,
+      "source": "deleteExportFilm:function(e){return i(\"/aivideo/episodes/export-film/delete\",{id:h(e)},{noMessage:!0})}"
+    },
+    {
+      "file": "ApiwckBS.js",
+      "name": "ro",
+      "start": 5566,
+      "end": 5978,
+      "source": "async function ro(){if(Ht.value||!Xt.value)return;const e=++so,t=Gt.episodeId;Zt.value=!0,eo.value=!1;try{const o=await Qt.storyEditorApi.sources(t);return e===so&&t===Gt.episodeId&&(to.value=o.usableShotCount??o.items?.length??0,oo.value=o.items.map((e=>({...e,label:`${zt(\"AiComic.FilmEditorShotLabel\")} ${e.shotIndex+1}`}))),!0)}catch{return e===so&&(eo.value=!0,to.value=0),!1}finally{e===so&&(Zt.value=!1)}}"
+    },
+    {
+      "file": "ApiwckBS.js",
+      "name": "co",
+      "start": 6642,
+      "end": 6742,
+      "source": "async function co(){!Ht.value&&Xt.value&&await ro()&&to.value&&(ao.value=[...oo.value],Jt.value=!0)}"
+    },
+    {
+      "file": "ApiwckBS.js",
+      "name": "vo",
+      "start": 6742,
+      "end": 7287,
+      "source": "function vo(e){Ht.value||(Kt(\"reload\"),e.current&&e.film?.videoUrl&&(Kt(\"filmExported\",e.film.videoUrl),d.success({title:zt(\"AiComic.VideoExportFilmSuccessTitle\"),content:zt(\"AiComic.VideoExportFilmTip\"),okText:zt(\"User.GoToView\"),cancelText:zt(\"Close\"),closable:!0,centered:!0,class:\"rh-modal rh-confirm-modal--lime\",okButtonProps:{type:\"primary\",shape:\"round\",class:\"rh-modal-ok-btn rh-modal-ok-btn--lime\"},cancelButtonProps:{class:\"rh-modal-cancel-btn\"},onOk:()=>Wt.push({path:Yt(Gt.projectId),query:{tab:\"videos\",episode:Gt.episodeId}})})))}"
+    },
+    {
+      "file": "ApiwckBS.js",
+      "name": "cl",
+      "start": 46337,
+      "end": 47858,
+      "source": "async function cl(){if(Ht.value)return;if(sl.value)return;if(!(await ro())||!to.value)return;sl.value=!0;let e=\"\";const t=\"film-export\";p.loading({content:zt(\"AiComic.VideoExportStarted\"),key:t,duration:0});try{e=String((await Qt.storyEditorApi.history(Gt.episodeId,0,1,\"NORMAL\")).items[0]?.id||\"\"),await Qt.exportFilm(Gt.episodeId)}catch(i){return sl.value=!1,void p.error({content:ul(i,zt(\"AiComic.VideoExportFailed\")),key:t})}const o=Date.now()+3e5;let a=null;for(;Date.now()<o;){await new Promise((e=>setTimeout(e,4e3)));try{const t=(await Qt.storyEditorApi.history(Gt.episodeId,0,10,\"NORMAL\")).items;if(Array.isArray(t)&&t.length>0){const o=String(t[0]?.id??\"\");if(o&&o!==e&&\"EXPORTED\"===t[0].status&&t[0].videoUrl){a=t[0]?.videoUrl??null,Mo.value=t.map((e=>({id:String(e.id??\"\"),videoUrl:e.videoUrl??null,status:e.status??\"\",createdAt:e.createdAt??\"\"})));break}}}catch(i){console.warn(\"[StepVideo] poll ordinary films during export failed\",i)}}sl.value=!1,a?(No.value=a,Kt(\"filmExported\",a),p.destroy(t),d.success({title:zt(\"AiComic.VideoExportFilmSuccessTitle\"),content:zt(\"AiComic.VideoExportFilmTip\"),okText:zt(\"User.GoToView\"),cancelText:zt(\"Close\"),closable:!0,centered:!0,class:\"rh-modal rh-confirm-modal--lime\",okButtonProps:{type:\"primary\",shape:\"round\",class:\"rh-modal-ok-btn rh-modal-ok-btn--lime\"},cancelButtonProps:{class:\"rh-modal-cancel-btn\"},onOk:()=>Wt.push({path:Yt(Gt.projectId),query:{tab:\"videos\",episode:String(Gt.episodeId)}})})):p.warning({content:zt(\"AiComic.VideoExportBackground\"),key:t})}"
+    },
+    {
+      "file": "DAOY0s8J.js",
+      "name": "Me",
+      "start": 3729,
+      "end": 3919,
+      "source": "async function Me(e,t=!1){const o=await Ke(\"settle\",e,{lockCurrent:t});Te(o.state);const a=await Ke(\"state\");return Te(a.state),o.settled&&o.current&&a.state.snapshotId===e.exportSnapshotId}"
+    },
+    {
+      "file": "DAOY0s8J.js",
+      "name": "Oe",
+      "start": 3919,
+      "end": 5895,
+      "source": "async function Oe(e,t){if(e.editorProjectKey===le&&!Ie){de.value=!0,me.value=\"uploading\";try{const o=A(t).find((e=>/^video\\//.test(e.type)&&/\\.(mp4|webm|mov)$/i.test(e.name)));if(!o||!o.size||o.size>2*1024**3)throw new Error(\"Invalid exported video\");const a=o.name.split(\".\").pop().toLowerCase(),i=\"server\"===ie.value;let r=i?void 0:`aivideo/videos/story-edit/${re}/${e.exportRequestId}.${a}`;const l={...e,stage:\"uploading\",filenames:[o.name]};if(Te((await Ke(\"pending\",e,l)).state),i){const t=await oe.storyEditorApi.upload(o,X.episodeId,e.exportRequestId),a=`aivideo/videos/story-edit/${re}/${e.exportRequestId}/`;if(!t.objectKey?.startsWith(a)||!/^[a-zA-Z0-9_-]{16,64}\\.(mp4|webm|mov)$/.test(t.objectKey.slice(a.length)))throw new Error(\"Unexpected upload object\");r=t.objectKey}else await ae(\"aivideo\",o,r,void 0,{retryCount:1});if(Ie)return;const s={...l,objectKey:r,stage:\"register\"};Te((await Ke(\"pending\",e,s)).state),de.value=!1,await async function(e){if(!ue.value||ve.value||de.value||ce.value||!e.objectKey||e.editorProjectKey!==le)return;de.value=!0,me.value=\"uploading\",pe.value=\"\";let t=!1;try{await Ke(\"lock\");const o=\"shot\"===X.mode?{shot:await oe.storyEditorApi.saveShot(X.sources[0].shotId,X.sources[0].shotVideoId,e.exportRequestId,e.objectKey)}:{film:await oe.storyEditorApi.saveFilm(X.episodeId,e.exportRequestId,e.objectKey)};if(Ie)return;const a=await Me(e,!0);Y(\"saved\",{...o,current:a}),a?(t=!0,Y(\"close\")):pe.value=ee(\"AiComic.FilmEditorOldVersionSaved\")}catch{Ie||(pe.value=ee(\"AiComic.FilmEditorRegistrationFailed\"))}finally{de.value=!1,me.value=\"ready\",Ie||t||await Ke(\"release\").catch((()=>{}))}}(s)}catch{let t=fe.value?.pending[e.exportRequestId];try{const o=await Ke(\"state\");Te(o.state),t=o.state.pending[e.exportRequestId]}catch{}const o=\"register\"===t?.stage&&!!t.objectKey;pe.value=ee(o?\"AiComic.FilmEditorRegistrationFailed\":\"AiComic.FilmEditorUploadUnconfirmed\"),de.value=!1,me.value=\"ready\",Ie||await Ke(\"release\").catch((()=>{}))}}}"
+    },
+    {
+      "file": "DAOY0s8J.js",
+      "name": "Qe",
+      "start": 6759,
+      "end": 9963,
+      "source": "async function Qe(e){if(Ie||e.origin!==window.location.origin||e.source!==se.value?.contentWindow)return;const{type:t,data:o}=e.data||{};if(\"story:response\"!==t){for(const[e,o]of _e)if(t===e||t===o.failure)return clearTimeout(o.timer),_e.delete(e),void(t===e?o.resolve():o.reject(new Error(\"Editor operation failed\")));if(\"story:ready\"===t)await async function(e){if(xe||Ie)return;xe=!0,clearTimeout(Ae);const t=ne.value;try{Te(e);const o=Object.values(e.pending).some((t=>t.exportSnapshotId===e.snapshotId));if(e.initialized&&(e.dirty||o))return ue.value=!0,void(me.value=\"ready\");me.value=\"importing\",X.sources.forEach(j);const a=[],i=new Map;for(const e of X.sources){const o=F(e.videoUrl),r=_(e.durationActual)?e.durationActual:i.get(o)??await k(o);if(Ie||t!==ne.value)return;i.set(o,r),a.push({...e,videoUrl:o,durationActual:r})}if(!a.length)throw new Error(\"No available Story source\");const r=R(a);je=r.map((e=>e.id.replace(/-\\d+$/,\"\"))),Ee.value={index:0,total:X.sources.length};const l=Le(\"opencut:project-reset-complete\",\"opencut:project-reset-error\",3e4);if(Ue(\"opencut:reset-project\",{projectId:le,name:X.exportFilename}),await l,Ie||t!==ne.value)return;const s=Le(\"opencut:import-video-complete\",\"opencut:import-video-error\",9e5);if(Ue(\"opencut:import-timeline\",{items:r}),await s,Ie||t!==ne.value)return;Te((await Ke(\"flush\")).state),ue.value=!0,me.value=\"ready\"}catch(o){Ie||t!==ne.value||Ve(o instanceof q?ee(\"AiComic.FilmEditorUnsupportedSpeed\",{shot:o.shotLabel}):void 0)}finally{t===ne.value&&(xe=!1)}}(o.state);else if(\"story:boot-error\"===t)clearTimeout(Ae),Ve();else if(\"story:state\"===t)Te(o.state),ye.value=o.saveStatus;else if(\"opencut:import-video-progress\"===t&&\"importing\"===me.value)Ee.value={index:new Set(je.slice(0,Math.max(0,Number(o.index)-(\"done\"===o.phase?0:1)))).size,total:X.sources.length};else if(\"story:export-started\"===t)de.value=!0,me.value=\"rendering\",Ce.value=0;else if(\"story:render-progress\"===t)Ce.value=100*Number(o.progress);else if(\"story:export-ready\"===t)await Oe(o.context,o.files||[]);else if(\"story:export-error\"===t)de.value=!1,me.value=\"ready\",o.cancelled||(pe.value=ee(\"AiComic.FilmEditorExportFailed\"));else if(\"story:download-confirm\"===t||\"story:download-saved\"===t){if(de.value=!1,me.value=\"ready\",o.state&&Te(o.state),\"story:download-confirm\"===t&&o.context?.editorProjectKey===le&&\"confirm-download\"===fe.value?.pending[o.context.exportRequestId]?.stage&&Array.isArray(o.files)){const e=A(o.files);e.length>1&&(Object.keys(ge.value).forEach($e),ge.value[o.context.exportRequestId]=e.map((e=>({name:e.name,url:URL.createObjectURL(e)}))))}be.value=\"story:download-confirm\"===t&&fe.value?.pending[o.context?.exportRequestId]||null,pe.value=\"\"}else if(\"story:library-request\"===t){const t=e.source;try{const e=await ke(o.path,o.body);Ie||t.postMessage({type:\"story:library-response\",data:{requestId:o.requestId,result:e}},window.location.origin)}catch{Ie||t.postMessage({type:\"story:library-response\",data:{requestId:o.requestId,error:ee(\"AiComic.FilmEditorAssetsFailed\")}},window.location.origin)}}}else{const e=Fe.get(o?.requestId);e&&(clearTimeout(e.timer),Fe.delete(o.requestId),o.error?e.reject(new Error(o.error)):e.resolve(o.result))}}"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "name": "F",
+      "start": 9113,
+      "end": 9331,
+      "source": "function F(e,t,n,r,o){if(!e||!t||!n||\"shot\"===r&&!o?.shotVideoId)throw new Error(\"Missing Story project identity\");return[\"story-v1\",e,t,n,r,...\"shot\"===r?[o.shotId,o.shotVideoId]:[]].map(encodeURIComponent).join(\":\")}"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "name": "k",
+      "start": 9331,
+      "end": 9584,
+      "source": "function k(e){const t=new URL(e,window.location.origin);if(![\"http:\",\"https:\"].includes(t.protocol))throw new Error(\"Unsupported Story media URL\");return t.origin===window.location.origin?t.href:`/_story-opencut-media?url=${encodeURIComponent(t.href)}`}"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "name": "B",
+      "start": 9806,
+      "end": 9937,
+      "source": "function B(e){const t=e.editConfig;if(1!==Number(t?.speed??1)||t?.segments?.some((e=>1!==Number(e.speed??1))))throw new K(e.label)}"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "name": "V",
+      "start": 9937,
+      "end": 10276,
+      "source": "function V(e){return new Promise(((t,n)=>{const r=document.createElement(\"video\"),o=e=>{clearTimeout(s),r.onloadedmetadata=null,r.onerror=null,r.removeAttribute(\"src\"),r.load(),G(e)?t(e):n(new Error(\"无法读取视频实际时长，请检查素材后重试\"))},s=setTimeout((()=>o()),6e4);r.preload=\"metadata\",r.onloadedmetadata=()=>o(r.duration),r.onerror=()=>o(),r.src=e}))}"
+    },
+    {
+      "file": "Be4ogJfU.js",
+      "name": "H",
+      "start": 10276,
+      "end": 10957,
+      "source": "function H(e){let t=0;return e.flatMap((e=>{const n=e.durationActual;if(!G(n))throw new Error(\"Missing actual media duration\");const r=e.editConfig;B(e);return(r?.segments?.length?r.segments:[{start:r?.trimStart??0,end:r?.trimEnd??n}]).map(((r,o)=>{const s=Math.max(0,Number(r.start)),a=Math.min(n,Number(r.end));if(!Number.isFinite(s)||!Number.isFinite(a)||a-s<.1)throw new Error(\"视频裁剪区间无效，请检查来源版本\");const i=Math.round(1e3*(a-s)),c={id:`story-video-${e.shotVideoId}-${o}`,laneId:\"story-video-main\",type:\"video\",name:e.label,url:e.videoUrl,startMs:t,durationMs:i,sourceDurationMs:Math.round(1e3*n),trimStartMs:Math.round(1e3*s),trimEndMs:Math.round(1e3*(n-a))};return t+=i,c}))}))}"
+    }
+  ]
+}

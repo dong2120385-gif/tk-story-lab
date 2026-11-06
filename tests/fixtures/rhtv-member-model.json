@@ -1,0 +1,353 @@
+{
+  "id": 487,
+  "modelCode": "multimodal-video-rhart-video-minimax-h3-rh-enhanced-ref2va-app",
+  "modelType": "OPENAPI",
+  "modelName": "Minimax-H3-RH-Enhanced",
+  "modelNameEn": "Minimax-H3-RH-Enhanced",
+  "description": "",
+  "descriptionEn": "",
+  "icon": "",
+  "generateNum": [
+    1,
+    2
+  ],
+  "skuId": "2103029034471526402",
+  "config": [
+    {
+      "type": "prompt",
+      "display": true,
+      "required": false,
+      "maxLength": 20000,
+      "minLength": 0,
+      "paramName": "prompt",
+      "paramDataType": "string",
+      "promptEnhanceModelCodes": [
+        "prompt-enhance-minimax-hailuo-h3-context-ir-multimodal"
+      ]
+    },
+    {
+      "type": "aspectRatio",
+      "title": "比例",
+      "display": true,
+      "titleEn": "AspectRatio",
+      "required": false,
+      "paramName": "aspectRatio",
+      "paramValue": null,
+      "optionValue": [
+        {
+          "value": null,
+          "isAuto": true,
+          "labelCn": "自适应",
+          "labelEn": "Auto"
+        },
+        {
+          "value": "1:1",
+          "labelCn": "1:1",
+          "labelEn": "1:1"
+        },
+        {
+          "value": "2:3",
+          "labelCn": "2:3",
+          "labelEn": "2:3"
+        },
+        {
+          "value": "3:2",
+          "labelCn": "3:2",
+          "labelEn": "3:2"
+        },
+        {
+          "value": "3:4",
+          "labelCn": "3:4",
+          "labelEn": "3:4"
+        },
+        {
+          "value": "4:3",
+          "labelCn": "4:3",
+          "labelEn": "4:3"
+        },
+        {
+          "value": "9:16",
+          "labelCn": "9:16",
+          "labelEn": "9:16"
+        },
+        {
+          "value": "16:9",
+          "labelCn": "16:9",
+          "labelEn": "16:9"
+        },
+        {
+          "value": "21:9",
+          "labelCn": "21:9",
+          "labelEn": "21:9"
+        }
+      ],
+      "paramDataType": "string"
+    },
+    {
+      "type": "list",
+      "title": "分辨率",
+      "display": true,
+      "titleEn": "Resolution",
+      "required": false,
+      "paramName": "resolution",
+      "paramValue": "768p",
+      "optionValue": [
+        {
+          "value": "480p",
+          "labelCn": "480p",
+          "labelEn": "480p"
+        },
+        {
+          "value": "768p",
+          "labelCn": "768p",
+          "labelEn": "768p"
+        }
+      ],
+      "paramDataType": "string"
+    },
+    {
+      "max": 15,
+      "min": 4,
+      "type": "slider",
+      "unit": "秒",
+      "title": "生成时长",
+      "unitEn": "s",
+      "display": true,
+      "titleEn": "Duration",
+      "paramExt": {
+        "allowManualModify": true
+      },
+      "required": true,
+      "paramName": "duration",
+      "paramValue": "5",
+      "paramDataType": "string"
+    },
+    {
+      "type": "imageDynamicParams",
+      "display": true,
+      "required": false,
+      "paramNames": [
+        {
+          "maxSize": 100,
+          "paramName": "refImage1",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage2",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage3",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage4",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage5",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage6",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage7",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage8",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refImage9",
+          "paramDataType": "string"
+        }
+      ]
+    },
+    {
+      "type": "stringImageUrl1",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage1",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl2",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage2",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl3",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage3",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl4",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage4",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl5",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage5",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl6",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage6",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl7",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage7",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl8",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage8",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringImageUrl9",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refImage9",
+      "paramDataType": "string"
+    },
+    {
+      "type": "audioDynamicParams",
+      "display": true,
+      "required": false,
+      "paramNames": [
+        {
+          "maxSize": 100,
+          "paramName": "refAudio1",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refAudio2",
+          "paramDataType": "string"
+        },
+        {
+          "maxSize": 100,
+          "paramName": "refAudio3",
+          "paramDataType": "string"
+        }
+      ]
+    },
+    {
+      "type": "stringAudioUrl1",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refAudio1",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringAudioUrl2",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refAudio2",
+      "paramDataType": "string"
+    },
+    {
+      "type": "stringAudioUrl3",
+      "display": false,
+      "maxSize": 100,
+      "required": false,
+      "paramName": "refAudio3",
+      "paramDataType": "string"
+    },
+    {
+      "type": "list",
+      "title": "AudioMode",
+      "display": false,
+      "titleEn": "AudioMode",
+      "required": false,
+      "paramName": "audioMode",
+      "paramValue": "native",
+      "optionValue": [
+        {
+          "value": "lock_source",
+          "labelCn": "lock_source",
+          "labelEn": "lock_source"
+        },
+        {
+          "value": "remix_source",
+          "labelCn": "remix_source",
+          "labelEn": "remix_source"
+        },
+        {
+          "value": "reference_only",
+          "labelCn": "reference_only",
+          "labelEn": "reference_only"
+        },
+        {
+          "value": "native",
+          "labelCn": "native",
+          "labelEn": "native"
+        }
+      ],
+      "paramDataType": "string"
+    },
+    {
+      "free": true,
+      "type": "modelAuthConfig",
+      "display": {
+        "text": "免费时段：00:00～10:00",
+        "teamMember": true,
+        "useEndTime": "10:00",
+        "useStartTime": "00:00",
+        "personalMember": true,
+        "resolutionCheck": {
+          "paramName": "resolution",
+          "paramValues": [
+            "480p",
+            "768p"
+          ]
+        }
+      },
+      "teamMember": true,
+      "useEndTime": "10:00",
+      "switchGroup": "minimax-h3-rh-enhanced-multimodal",
+      "useStartTime": "00:00",
+      "personalMember": true
+    }
+  ],
+  "available": true,
+  "existVolcengineAssetEntry": false
+}

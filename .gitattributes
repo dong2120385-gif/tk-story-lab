@@ -1,0 +1,7 @@
+public/rh-native/_nuxt/* -text
+public/rh-native/runtime-*/_nuxt/* -text
+public/rh-native/bridge/* -text
+public/story-opencut/** -text
+public/story-opencut-assets/** -text
+scripts/native-client/** -text
+lib/native-*.ts text eol=lf

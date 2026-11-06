@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+const entries=new Map();
+const bucket={get:async key=>entries.has(key)?{json:async()=>JSON.parse(entries.get(key))}:null,put:async(key,value)=>{entries.set(key,value);return{}},list:async({prefix})=>({objects:[...entries.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false})};
+const m={exports:{}};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/native-workflow-ledger.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:m,exports:m.exports,URL,Headers,console,require:n=>n==='cloudflare:workers'?{env:{BUCKET:bucket}}:{RH_ENHANCED_MODEL_ID:'65'}});
+const ledger=m.exports;
+(async()=>{
+ const r={id:'tk-workflow:race',episodeId:'10',shotId:'20',shotIndex:6,taskId:'123',status:'DONE',selected:false,createdAt:'2026-11-04',updatedAt:'2026-11-04',videoUrl:'/video.mp4',promptSnapshot:{}};
+ await ledger.saveNativeVideo(r);
+ const stale={...r,actualFirstFrameImageUrl:'/frame.png',durationActual:7.29,mediaProbe:{taskId:'123',decodedFrames:175}};
+ await ledger.saveNativeVideo({...r,selected:true});
+ await ledger.saveNativeObservation(stale);
+ let result=(await ledger.listNativeVideos('10'))[0];
+ assert.equal(result.selected,true);assert.equal(result.durationActual,7.29);assert.equal(result.mediaProbe.decodedFrames,175);
+ await ledger.saveNativeVideo({...r,selected:false,deleted:true});
+ await ledger.saveNativeObservation(stale);
+ assert.equal((await ledger.listNativeVideos('10')).length,0);
+ result=(await ledger.listNativeVideos('10',{includeDeleted:true}))[0];assert.equal(result.deleted,true);assert.equal(result.selected,false);
+ await ledger.saveNativeVideo({...r,taskId:'456',selected:true});
+ result=(await ledger.listNativeVideos('10'))[0];assert.equal(result.mediaProbe,undefined);assert.equal(result.selected,true);
+ console.log('PASS: late video observation preserves selected/deleted state and ignores another task’s probe.');
+})().catch(e=>{console.error(e);process.exitCode=1});

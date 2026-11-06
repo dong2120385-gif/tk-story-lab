@@ -1,0 +1,4 @@
+import {requireNativeOwner} from '@/lib/native-session';
+import {readNativeMedia} from '@/lib/native-workflow-submit';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){try{await requireNativeOwner();const incoming=new URL(request.url),value=incoming.searchParams.get('url');if(!value)return new Response(null,{status:400});const response=await readNativeMedia(value,incoming.origin),headers=new Headers({'Cache-Control':'private, no-store','Content-Type':response.headers.get('content-type')||'application/octet-stream'});const length=response.headers.get('content-length');if(length)headers.set('Content-Length',length);return new Response(response.body,{headers})}catch{return Response.json({error:'素材读取失败，未尝试其它地址。'},{status:403,headers:{'Cache-Control':'private, no-store'}})}}

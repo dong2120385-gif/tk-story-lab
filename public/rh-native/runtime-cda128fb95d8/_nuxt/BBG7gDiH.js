@@ -1,0 +1,1 @@
+import{r as o}from"./DNfsPqwZ.js";const r=o(!1),s=16,t=48,m=8,p=72;export{s as AI_COMIC_VERSION_BANNER_BOTTOM,t as AI_COMIC_VERSION_BANNER_HEIGHT,m as AI_COMIC_VERSION_BANNER_LIFT_GAP,p as AI_COMIC_VERSION_BANNER_LIFT_TARGET,r as aiComicVersionBannerVisible};

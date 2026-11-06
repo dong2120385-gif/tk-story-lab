@@ -1,0 +1,5 @@
+import {requireNativeOwner} from '@/lib/native-session';
+import {nativeOrderedShots} from '@/lib/native-workflow-prepare';
+import {storyPost} from '@/lib/runninghub-story';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){const headers={'Cache-Control':'private, no-store'};try{await requireNativeOwner();const episodeId=new URL(request.url).searchParams.get('episodeId')||'';if(!/^\d{1,24}$/.test(episodeId))return Response.json({error:'分集编号无效'},{status:400,headers});const [studio,shots]=await Promise.all([storyPost<any>('/aivideo/episodes/studio-data',{episodeId}),nativeOrderedShots(episodeId)]);return Response.json({episodeId,title:String(studio.episodeTitle||studio.title||''),shots:shots.map(shot=>({id:String(shot.id),title:shot.title,description:shot.description,prompt:shot.prompt,videoPrompt:shot.videoPrompt,dialogue:shot.dialogue,duration:shot.duration,shotSize:shot.shotSize,cameraMovement:shot.shotMovement||shot.cameraMovement}))},{headers})}catch(error){const message=error instanceof Error?error.message:'分镜读取失败';return Response.json({error:message},{status:/OWNER_REQUIRED/.test(message)?403:502,headers})}}

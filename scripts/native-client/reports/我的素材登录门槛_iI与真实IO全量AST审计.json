@@ -1,0 +1,483 @@
+{
+  "readOnly": true,
+  "sourceDirectory": "work/tk-site-update-20261019/public/rh-native/_nuxt",
+  "offsetUnit": "UTF-16; end exclusive",
+  "scan": {
+    "jsFiles": 441,
+    "parseErrors": []
+  },
+  "symbolCorrection": {
+    "requestedExport": "iI",
+    "actualLocal": "OW",
+    "meaning": "is [Shot] structured text; not token getter",
+    "actualTokenExport": "bQ",
+    "actualTokenLocal": "IO",
+    "IOCurrentBody": "function IO(){return \"\"}"
+  },
+  "files": [
+    {
+      "file": "130M-Xpv.js",
+      "sha256": "86066e3f0dc65bf32538b064eee6ef35b71fd710f519554d9d8451ad0c60cd8b",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "i",
+          "start": 1389,
+          "end": 1396,
+          "source": "bQ as i"
+        }
+      ]
+    },
+    {
+      "file": "2bcqLLkj.js",
+      "sha256": "8f045634e431d875020383e33783becf28aa5f1240928d5114d95ddd9ef04b47",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "w",
+          "start": 339,
+          "end": 346,
+          "source": "bQ as w"
+        }
+      ]
+    },
+    {
+      "file": "BenXGEXY.js",
+      "sha256": "fc14d6c7f19ba05e8f3507e73d32b2b1aa9d9a45925a9befe5252a8871584f4c",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "i",
+          "start": 118,
+          "end": 125,
+          "source": "bQ as i"
+        }
+      ]
+    },
+    {
+      "file": "BmmuuhpE.js",
+      "sha256": "a1905f87c4a3a252c57f5ad4302742c0be876cab7fe0d8db6658893920fa9ab9",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "p",
+          "start": 1832,
+          "end": 1839,
+          "source": "bQ as p"
+        }
+      ]
+    },
+    {
+      "file": "BMVP8N9J.js",
+      "sha256": "5c8624e24a0e1e1734828be7c597ce213836492e68cb98b8ce24696e41cce16f",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "x",
+          "start": 274,
+          "end": 281,
+          "source": "bQ as x"
+        }
+      ]
+    },
+    {
+      "file": "DL7yPW8l.js",
+      "sha256": "d4e7d3068881f7cdc5a7a8fb059bfea33ff4e820c279f238bcf02772f0fe13f6",
+      "imports": []
+    },
+    {
+      "file": "DUPlnYFs.js",
+      "sha256": "d76786ff8058bae20be6fd004428509778639e8fedd79214ff22522ff39ad95b",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "S",
+          "start": 254,
+          "end": 261,
+          "source": "bQ as S"
+        }
+      ]
+    },
+    {
+      "file": "DuUbyZrU.js",
+      "sha256": "df467eb2d2e6c9157aaf3d8d4820fa2e0604f694b7367811cedb5b76fe2e2cc7",
+      "imports": [
+        {
+          "exported": "iI",
+          "alias": "e",
+          "start": 7,
+          "end": 14,
+          "source": "iI as e"
+        }
+      ]
+    },
+    {
+      "file": "DVSgSucw.js",
+      "sha256": "28bbffd88f1717b98d0e0487839a3270d38a9bff33108332608ec4c3c06ddd28",
+      "imports": [
+        {
+          "exported": "iI",
+          "alias": "e",
+          "start": 7,
+          "end": 14,
+          "source": "iI as e"
+        }
+      ]
+    },
+    {
+      "file": "irriYVbL.js",
+      "sha256": "94810b74b7ab7f3dc146ff4224bed429a4b240127335e47ec73c8c3486e1ed16",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "e",
+          "start": 3122,
+          "end": 3129,
+          "source": "bQ as e"
+        }
+      ]
+    },
+    {
+      "file": "s07_WwIc.js",
+      "sha256": "0670fe28a637d955f2f69e0a6c53404b817810a336c16af950f079db1e50946a",
+      "imports": [
+        {
+          "exported": "bQ",
+          "alias": "R",
+          "start": 268,
+          "end": 275,
+          "source": "bQ as R"
+        }
+      ]
+    }
+  ],
+  "booleanCandidates": [
+    {
+      "file": "2bcqLLkj.js",
+      "exported": "bQ",
+      "alias": "w",
+      "call": {
+        "type": "CallExpression",
+        "start": 1572,
+        "end": 1575,
+        "source": "w()",
+        "sha256": "ef44f1142bef34b5bf3c112f6cf5739a7acfb2e50d3f17dc41dd9807692e6a03"
+      },
+      "replacement": "Boolean(window.__TK_NATIVE__?.authenticated)",
+      "guard": {
+        "type": "ConditionalExpression",
+        "start": 1572,
+        "end": 1670,
+        "source": "w()?0!==q.uploadSlots.length?J.value?.click():I.warning(Z(\"AiComic.ToolboxModelNoUploadSlot\")):j()",
+        "sha256": "9c250ff20467f46472511ec318c78f45f706f393c250a805adee65ee397d9c46"
+      },
+      "containingFunction": {
+        "type": "FunctionDeclaration",
+        "start": 1558,
+        "end": 1671,
+        "source": "function re(){w()?0!==q.uploadSlots.length?J.value?.click():I.warning(Z(\"AiComic.ToolboxModelNoUploadSlot\")):j()}",
+        "sha256": "d1b849af036e152bb34b36064b49a278dfcaa0eada56dd5dd0d3e33a097e4f59"
+      },
+      "reason": "Pure login truthiness gate; no token value transferred",
+      "patchScope": "Replace only this CallExpression; preserve /account redirect else branch and all network Authorization code."
+    },
+    {
+      "file": "BMVP8N9J.js",
+      "exported": "bQ",
+      "alias": "x",
+      "call": {
+        "type": "CallExpression",
+        "start": 10607,
+        "end": 10610,
+        "source": "x()",
+        "sha256": "0fa2064bc54cbc2a32691fe5d21f6d111ac14c04d8d350a83d2ee5eb10efd242"
+      },
+      "replacement": "Boolean(window.__TK_NATIVE__?.authenticated)",
+      "guard": {
+        "type": "ReturnStatement",
+        "start": 10600,
+        "end": 10620,
+        "source": "return!x()&&(D(),!0)",
+        "sha256": "4c54f8843928ce8da85f3092de3ed35f12b013efa8b86faddd1a6320353e83ee"
+      },
+      "containingFunction": {
+        "type": "FunctionDeclaration",
+        "start": 10586,
+        "end": 10621,
+        "source": "function Go(){return!x()&&(D(),!0)}",
+        "sha256": "535f97811dab52d0128b69948a7352291956f7cdda9d4eba7451eff8be1ec993"
+      },
+      "reason": "Pure login truthiness gate; no token value transferred",
+      "patchScope": "Replace only this CallExpression; preserve /account redirect else branch and all network Authorization code."
+    },
+    {
+      "file": "BMVP8N9J.js",
+      "exported": "bQ",
+      "alias": "x",
+      "call": {
+        "type": "CallExpression",
+        "start": 12660,
+        "end": 12663,
+        "source": "x()",
+        "sha256": "0fa2064bc54cbc2a32691fe5d21f6d111ac14c04d8d350a83d2ee5eb10efd242"
+      },
+      "replacement": "Boolean(window.__TK_NATIVE__?.authenticated)",
+      "guard": {
+        "type": "IfStatement",
+        "start": 12657,
+        "end": 13540,
+        "source": "if(x())try{const e=Array.isArray(oe.query.projectId)?oe.query.projectId[0]:oe.query.projectId,o=Array.isArray(oe.query.episodeId)?oe.query.episodeId[0]:oe.query.episodeId,t=Array.isArray(oe.query.shotId)?oe.query.shotId[0]:oe.query.shotId;\"image\"===oe.query.tab&&(qe.value=\"image\"),await Promise.all([Le.boot({projectId:\"string\"==typeof e?e:void 0,episodeId:\"string\"==typeof o?o:void 0}),uo.load()]),uo.pickVideoModel(oe.query.model)&&(qe.value=\"video\"),null!=oe.query.model&&await ie.replace({query:{...oe.query,model:void 0}}),\"string\"==typeof t&&Le.shots.value.some((e=>e.id===t))&&(Le.selectedShotId.value=t),await async function(){const e=Le.currentEpisodeId.value;if(!e)return;try{const o=await we.fetchStudioData(e);P(o.uploadMode)}catch{}}()}catch(e){console.warn(\"[toolbox] boot failed\",e),E.error(Y(\"AiComic.ToolboxBootFailed\"))}finally{Ge.value=!1}else Le.booting.value=!1",
+        "sha256": "f8dc3326f921209bc0d62efcc012e83b3f0e88cf8fa2791bfd2b1dc802500b92"
+      },
+      "containingFunction": {
+        "type": "ArrowFunctionExpression",
+        "start": 12647,
+        "end": 13541,
+        "source": "async()=>{if(x())try{const e=Array.isArray(oe.query.projectId)?oe.query.projectId[0]:oe.query.projectId,o=Array.isArray(oe.query.episodeId)?oe.query.episodeId[0]:oe.query.episodeId,t=Array.isArray(oe.query.shotId)?oe.query.shotId[0]:oe.query.shotId;\"image\"===oe.query.tab&&(qe.value=\"image\"),await Promise.all([Le.boot({projectId:\"string\"==typeof e?e:void 0,episodeId:\"string\"==typeof o?o:void 0}),uo.load()]),uo.pickVideoModel(oe.query.model)&&(qe.value=\"video\"),null!=oe.query.model&&await ie.replace({query:{...oe.query,model:void 0}}),\"string\"==typeof t&&Le.shots.value.some((e=>e.id===t))&&(Le.selectedShotId.value=t),await async function(){const e=Le.currentEpisodeId.value;if(!e)return;try{const o=await we.fetchStudioData(e);P(o.uploadMode)}catch{}}()}catch(e){console.warn(\"[toolbox] boot failed\",e),E.error(Y(\"AiComic.ToolboxBootFailed\"))}finally{Ge.value=!1}else Le.booting.value=!1}",
+        "sha256": "f384d610ad79f7701021d1858613f265f338d1fcbd894ba0aa19cac58a0f3e5f"
+      },
+      "reason": "Pure login truthiness gate; no token value transferred",
+      "patchScope": "Replace only this CallExpression; preserve /account redirect else branch and all network Authorization code."
+    },
+    {
+      "file": "DUPlnYFs.js",
+      "exported": "bQ",
+      "alias": "S",
+      "call": {
+        "type": "CallExpression",
+        "start": 6416,
+        "end": 6419,
+        "source": "S()",
+        "sha256": "ea80c9dcc185cd5bbe9fa978790c0f4f8d6bd3180b1537fff73252c9ee5fa73e"
+      },
+      "replacement": "Boolean(window.__TK_NATIVE__?.authenticated)",
+      "guard": {
+        "type": "ReturnStatement",
+        "start": 6409,
+        "end": 6429,
+        "source": "return!S()&&(M(),!0)",
+        "sha256": "86891e85291cecff1157c72111497454aa6fad9790cea5f5a5daf7eeb098d2f1"
+      },
+      "containingFunction": {
+        "type": "FunctionDeclaration",
+        "start": 6395,
+        "end": 6430,
+        "source": "function Ia(){return!S()&&(M(),!0)}",
+        "sha256": "b508b9d11c4decc864c91caae796dd55bec76d47930272b364eef08e453a5f35"
+      },
+      "reason": "Pure login truthiness gate; no token value transferred",
+      "patchScope": "Replace only this CallExpression; preserve /account redirect else branch and all network Authorization code."
+    },
+    {
+      "file": "s07_WwIc.js",
+      "exported": "bQ",
+      "alias": "R",
+      "call": {
+        "type": "CallExpression",
+        "start": 18600,
+        "end": 18603,
+        "source": "R()",
+        "sha256": "692e643bdf9b525a12f061cf4b59042441ede3f7d6ed5f42efda2a317323233f"
+      },
+      "replacement": "Boolean(window.__TK_NATIVE__?.authenticated)",
+      "guard": {
+        "type": "IfStatement",
+        "start": 18580,
+        "end": 18620,
+        "source": "if(\"official\"!==e&&!R())return void B();",
+        "sha256": "7630869f90037eb7bf1ade8495dc10310beb2c9d9997f96e86211483d9ae9a0a"
+      },
+      "containingFunction": {
+        "type": "FunctionExpression",
+        "start": 18568,
+        "end": 18800,
+        "source": "function(e){if(\"official\"!==e&&!R())return void B();ll(),ds.value=\"\",ot.value=null,$s.value=1,++Qs,Ks.value=[],Ds.value=0,Ss.value=!1,ss.value=e,\"history\"===e&&gs(es());const a=\"character\";us.value!==a?us.value=a:(Ss.value=!0,Zs())}",
+        "sha256": "a9d5455df2f2642ec4b128f7dd0a40288f1ac1c0aa64c7ad37aa4d1230b75365"
+      },
+      "reason": "Pure login truthiness gate; no token value transferred",
+      "patchScope": "Replace only this CallExpression; preserve /account redirect else branch and all network Authorization code."
+    }
+  ],
+  "nonTokenReferences": [
+    {
+      "file": "DuUbyZrU.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 8276,
+        "end": 8280,
+        "source": "e(n)",
+        "sha256": "6421c62136d6507fa9e1fbceb0608a66d760c2822d60bb167915bd3dc09a66a9"
+      },
+      "reason": "iI=OW text-format predicate; preserve unchanged",
+      "function": {
+        "type": "FunctionDeclaration",
+        "start": 8212,
+        "end": 8685,
+        "source": "function T(t){const n=String(t??\"\");if(!n.trim())return null;if(e(n))return null;let i=0,r=0;for(const e of n.matchAll(w)){const t=Number(e[1]);Number.isFinite(t)&&t>0&&(i+=t,r+=1)}if(r>0)return U(i/1e3);let l=0;for(const e of n.matchAll(R)){const t=Number(e[1]),n=Number(e[2]);!Number.isFinite(t)||!Number.isFinite(n)||n<=t||n>l&&(l=n)}for(const e of n.matchAll(N)){const t=60*Number(e[1])+Number(e[2]),n=60*Number(e[3])+Number(e[4]);n<=t||n>l&&(l=n)}return l>0?U(l):null}",
+        "sha256": "69aaaab8d632b9986d5b676ce85d2d93b00af7e35794c76884146dfefab25dd9"
+      }
+    },
+    {
+      "file": "DVSgSucw.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 126066,
+        "end": 126070,
+        "source": "e(o)",
+        "sha256": "94459f3ad2e949867408ffeae54ac407ba99a31b5fe787e6dca1bdba1f0c43a2"
+      },
+      "reason": "iI=OW text-format predicate; preserve unchanged",
+      "function": {
+        "type": "FunctionExpression",
+        "start": 125978,
+        "end": 127244,
+        "source": "function(t){const o=t.tokens.map((e=>\"text\"===e.type?e.text:e.displayName)).join(\"\");if(e(o))return{targets:[],error:null};const r=/^[ \\t\\u3000]*(\\d+(?:\\.\\d+)?)[ \\t]*[-–—~～至到][ \\t]*(\\d+(?:\\.\\d+)?)[ \\t]*(?:seconds?|secs?|s(?![a-z])|秒)[ \\t]*(?:（[^）\\r\\n]*）|\\([^\\)\\r\\n]*\\))?[ \\t]*[：:]?[ \\t]*/gim,n=/^[ \\t\\u3000]*-?\\d+(?:\\.\\d+)?[ \\t]*[-–—~～至到][ \\t]*-?\\d+(?:\\.\\d+)?/gm,i=o.search(/^[ \\t]*(?:落幅|Hold)[：:]/im),s=[],a=new Set,m=new Set;let p=0;for(const e of o.matchAll(r)){const t=Number(e[1]),r=Number(e[2]),n=mi(t,r),h=e.index+e[0].length;if(!Number.isFinite(t)||!Number.isFinite(r)||t>=r||t<p||m.has(n)||s.length>=100||i>=0&&e.index>=i||\"（(）)\".includes(o[h]??\"\\0\"))return{targets:[],error:\"invalidTargets\"};const g=o.slice(h).match(/^[【\\[][^】\\]\\r\\n]+[】\\]][ \\t]*/)?.[0]??\"\",d=e[0].match(/^[ \\t\\u3000]*\\d+(?:\\.\\d+)?[ \\t]*[-–—~～至到][ \\t]*\\d+(?:\\.\\d+)?[ \\t]*(?:seconds?|secs?|s(?![a-z])|秒)[：:]?[ \\t]*/i)[0],l=e.index+d.length,c=o.slice(l).match(/^[【\\[][^】\\]\\r\\n]+[】\\]][ \\t]*/)?.[0]??\"\";s.push({id:n,startSec:t,endSec:r,label:`${t}-${r}${/秒/.test(e[0])?\"秒\":\"s\"}`,anchorText:d+c,decorationOffset:l+c.length,bodyOffset:h+g.length}),a.add(e.index),m.add(n),p=r}for(const e of o.matchAll(n))if(!a.has(e.index))return{targets:[],error:\"invalidTargets\"};return{targets:s,error:null}}",
+        "sha256": "fd98c3b240d9e5e5d5c88bdb5fae2083fa610bf750b6ba5edc68b9e75dd9bba2"
+      }
+    }
+  ],
+  "shadowedCalls": [
+    {
+      "file": "irriYVbL.js",
+      "exported": "bQ",
+      "alias": "e",
+      "call": {
+        "type": "CallExpression",
+        "start": 103365,
+        "end": 103370,
+        "source": "e(!0)",
+        "sha256": "4ac2380f6db48c106a827030008e08d1c98b6bd37d502188bb274e0c13a5b6df"
+      },
+      "resolvedDeclaration": 103095
+    },
+    {
+      "file": "irriYVbL.js",
+      "exported": "bQ",
+      "alias": "e",
+      "call": {
+        "type": "CallExpression",
+        "start": 103384,
+        "end": 103389,
+        "source": "e(!1)",
+        "sha256": "b1a882eba56bc4efb4c95fc4fa615a4ecca69f1f1ce4bd2893157a5844b9506f"
+      },
+      "resolvedDeclaration": 103095
+    },
+    {
+      "file": "irriYVbL.js",
+      "exported": "bQ",
+      "alias": "e",
+      "call": {
+        "type": "CallExpression",
+        "start": 126312,
+        "end": 126315,
+        "source": "e()",
+        "sha256": "460562a3c6258306fd4cee013a860adbbddea810094ff03963a1fb190565a22a"
+      },
+      "resolvedDeclaration": 126266
+    },
+    {
+      "file": "irriYVbL.js",
+      "exported": "bQ",
+      "alias": "e",
+      "call": {
+        "type": "CallExpression",
+        "start": 132874,
+        "end": 132877,
+        "source": "e()",
+        "sha256": "460562a3c6258306fd4cee013a860adbbddea810094ff03963a1fb190565a22a"
+      },
+      "resolvedDeclaration": 132826
+    }
+  ],
+  "tokenTransfers": [
+    {
+      "file": "DL7yPW8l.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 886943,
+        "end": 886947,
+        "source": "IO()",
+        "sha256": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1"
+      },
+      "function": {
+        "type": "FunctionDeclaration",
+        "start": 886914,
+        "end": 887694,
+        "source": "function QO(e=\"0\",t){const o=IO();if(!o)return{off:(e,t)=>{},on:(e,t)=>{}};if(!HO){const t=FO();let n,r;n=e||0,r=RO(`iframe${n}`+(new Date).getTime()),sessionStorage.setItem(\"clientIdGlobal\",r);const i=TO()?(rO||OO()).replace(\"https://\",\"\"):\"http:\"===window.location.protocol?OO(!0):window.location.host;HO=GI(`wss://${i}?token=${o}&workflowId=${n}&clientId=${r}&userId=${t}`,{forceNew:!0,transports:[\"websocket\"],reconnectionAttempts:100,reconnectionDelay:2e3}),window.RH_socket=HO,HO.io.on(\"reconnect\",(e=>{})),HO.on(\"connect\",(()=>{})),HO.io.on(\"reconnect_attempt\",(e=>{})),HO.io.on(\"reconnect_error\",(e=>{})),HO.on(\"connect_error\",(e=>{})),HO.on(\"reconnect_failed\",(()=>{})),HO.on(\"disconnect\",(e=>{\"io client disconnect\"===e&&HO.connect()})),HO.on(\"error\",(e=>{}))}return HO}",
+        "sha256": "42dc225f1f8ef8f465e910c55f6e9666751462dce05789224a7321e11137a36d"
+      },
+      "action": "Do not patch: real token getter result used as websocket query token; IO empty keeps it disabled."
+    }
+  ],
+  "scopeResolver": "Two-pass lexical scopes: imports/functions/parameters/let-const/var/catch/loop bindings. Resolve call callee to exact ImportSpecifier binding; no regex rename.",
+  "summary": {
+    "booleanCandidates": 5,
+    "iINonTokenCalls": 2,
+    "shadowedCalls": 4,
+    "tokenTransfers": 1
+  },
+  "assetTabFinding": {
+    "route": "/zh-cn/assets (main assetsIndex -> s07_WwIc.js)",
+    "tabs": [
+      {
+        "key": "official",
+        "source": "LIBRARY"
+      },
+      {
+        "key": "history",
+        "source": "PROJECT"
+      },
+      {
+        "key": "uploads",
+        "source": "MINE"
+      }
+    ],
+    "exactCall": {
+      "type": "CallExpression",
+      "start": 18600,
+      "end": 18603,
+      "source": "R()",
+      "sha256": "692e643bdf9b525a12f061cf4b59042441ede3f7d6ed5f42efda2a317323233f"
+    },
+    "exactGuard": {
+      "type": "IfStatement",
+      "start": 18580,
+      "end": 18620,
+      "source": "if(\"official\"!==e&&!R())return void B();",
+      "sha256": "7630869f90037eb7bf1ade8495dc10310beb2c9d9997f96e86211483d9ae9a0a"
+    },
+    "guardReplacement": "if(\"official\"!==e&&!Boolean(window.__TK_NATIVE__?.authenticated))return void B();",
+    "effect": "Allow history/uploads tabs only after actual TK bootstrap authenticated; preserve official tab public behavior and unauthenticated account redirect.",
+    "scope": "UI guard only; server owner checks remain required and unchanged."
+  },
+  "unhandledTokenCases": {
+    "externalImportedIOValueAssignmentsOrTransport": [],
+    "mainWebsocket": [
+      {
+        "file": "DL7yPW8l.js",
+        "call": {
+          "type": "CallExpression",
+          "start": 886943,
+          "end": 886947,
+          "source": "IO()",
+          "sha256": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1"
+        },
+        "function": {
+          "type": "FunctionDeclaration",
+          "start": 886914,
+          "end": 887694,
+          "source": "function QO(e=\"0\",t){const o=IO();if(!o)return{off:(e,t)=>{},on:(e,t)=>{}};if(!HO){const t=FO();let n,r;n=e||0,r=RO(`iframe${n}`+(new Date).getTime()),sessionStorage.setItem(\"clientIdGlobal\",r);const i=TO()?(rO||OO()).replace(\"https://\",\"\"):\"http:\"===window.location.protocol?OO(!0):window.location.host;HO=GI(`wss://${i}?token=${o}&workflowId=${n}&clientId=${r}&userId=${t}`,{forceNew:!0,transports:[\"websocket\"],reconnectionAttempts:100,reconnectionDelay:2e3}),window.RH_socket=HO,HO.io.on(\"reconnect\",(e=>{})),HO.on(\"connect\",(()=>{})),HO.io.on(\"reconnect_attempt\",(e=>{})),HO.io.on(\"reconnect_error\",(e=>{})),HO.on(\"connect_error\",(e=>{})),HO.on(\"reconnect_failed\",(()=>{})),HO.on(\"disconnect\",(e=>{\"io client disconnect\"===e&&HO.connect()})),HO.on(\"error\",(e=>{}))}return HO}",
+          "sha256": "42dc225f1f8ef8f465e910c55f6e9666751462dce05789224a7321e11137a36d"
+        },
+        "action": "Do not patch: real token getter result used as websocket query token; IO empty keeps it disabled."
+      }
+    ],
+    "alreadyPatchedJobStream": {
+      "file": "irriYVbL.js",
+      "function": "Da",
+      "currentBehavior": "bootstrap boolean then same-origin /api/runninghub/native/aivideo/episodes/job/stream; Accept header only, no browser Authorization. Do not reintroduce IO/Bearer."
+    },
+    "note": "Current iI is OW text-format predicate; replacements must target exact binding and current SHA, not stale export labels."
+  }
+}

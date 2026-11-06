@@ -1,0 +1,1 @@
+import{p as s}from"./XMXw97m_.js";import"./DL7yPW8l.js";import"./DNfsPqwZ.js";import"./CMRyPj8J.js";import"./6h1f0R2H.js";import"./CzVCQp7W.js";self.onmessage=o=>{const{paths:t,projects:p}=o.data,e=s(t,p??[]);self.postMessage(e)};

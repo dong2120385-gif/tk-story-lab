@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>素材删除验证</title><div id="root"></div><script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';import Assets from '/app/assets/page.tsx';
+import '/app/globals.css';import '/app/modules.css';import '/app/video-layout.css';
+import {loadProjects,saveProjects} from '/lib/story-store.ts';import {upsertAsset,loadAssets} from '/lib/asset-store.ts';
+if(!loadAssets().some(item=>item.id==='delete-test-image'||item.name==='删除验证图片'))upsertAsset({type:'image',name:'删除验证图片',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#253d28"/><text x="50" y="90" fill="white">Delete and Restore</text></svg>')});
+if(!loadProjects().some(p=>p.id==='delete-qa'))saveProjects([...loadProjects(),{id:'delete-qa',title:'删除验证项目',episodes:[{id:'delete-e',title:'第一集',characters:[],scenes:[],props:[],shots:[{id:'delete-s',title:'删除验证视频',duration:15,prompt:'',status:'已完成',taskId:'delete-t',resultUrl:'https://example.invalid/test-video.mp4'}]}]}]);
+createRoot(document.getElementById('root')).render(React.createElement(Assets));
+</script>

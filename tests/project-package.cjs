@@ -1,0 +1,12 @@
+﻿const fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript'),assert=require('node:assert/strict');
+const module2={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/project-package.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:module2,exports:module2.exports});const api=module2.exports;
+const episode=n=>({id:'ep'+n,title:'第'+n+'章',source:'原文',script:'已适配的剧本',characters:['唐东'],scenes:[],props:[],shots:Array.from({length:32},(_,i)=>({id:'s'+n+'-'+i,title:'镜头'+i,prompt:'可拍动作',duration:12})),referenceFiles:[{downloadUrl:'https://example.test/ref.png'}],assetImageUrls:{'CHARACTER:唐东':'https://example.test/ref.png'}});const p={schemaVersion:'tk-story-package-v1',packageId:'test-pack',project:{id:'new',title:'两章剧本',episodes:[episode(1),episode(2)]}};api.readStoryPackage(p);
+assert.equal(p.project.episodes.length,2);assert.equal(p.project.episodes.flatMap(e=>e.shots).length,64);assert.ok(p.project.episodes.every(e=>e.shots.every(s=>s.duration===12)));
+const maxDuration=JSON.parse(JSON.stringify(p));maxDuration.project.episodes[0].shots[0].duration=30;api.readStoryPackage(maxDuration);maxDuration.project.episodes[0].shots[0].duration=31;assert.throws(()=>api.readStoryPackage(maxDuration));
+const existing={id:'original',title:'原剧本',episodes:[{id:'keep',title:'原来分集',source:'不能覆盖',shots:[]}],updatedAt:'之前'},before=JSON.stringify(existing);
+const added=api.importStoryPackage([existing],p,'original');assert.equal(added.projects[0].episodes.length,3);assert.equal(added.projects[0].episodes[0].source,'不能覆盖');assert.equal(JSON.stringify(existing),before);assert.equal(added.projectId,'original');
+const again=api.importStoryPackage(added.projects,p,'original');assert.equal(again.added,0);assert.equal(again.projects[0].episodes.length,3);
+const copy=api.importStoryPackage([existing],p);assert.equal(copy.projects.length,2);assert.equal(copy.projects[1].id,'original');assert.throws(()=>api.importStoryPackage([],p,'missing'));
+const bad=JSON.parse(JSON.stringify(p));bad.project.episodes[0].shots[0].duration=0;assert.throws(()=>api.readStoryPackage(bad));
+const badUrl=JSON.parse(JSON.stringify(p));badUrl.project.episodes[0].assetImageUrls.evil='javascript:alert(1)';assert.throws(()=>api.readStoryPackage(badUrl));
+console.log('PASS: 2 chapters / 64 twelve-second shots, reference URL validation, append without overwrite, repeated import idempotence, separate-project import, invalid data rejected.');

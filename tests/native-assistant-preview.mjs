@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createRequire} from 'node:module';
+import {patchNativeAssistant} from '../scripts/patch-native-assistant.mjs';
+const require=createRequire(import.meta.url),parser=require('next/dist/compiled/babel/parser.js'),ts=require('typescript');
+const original=fs.readFileSync('scripts/native-client/original/CtUr4HN4.js','utf8'),source=patchNativeAssistant(original);
+assert.equal(source,patchNativeAssistant(original));
+assert.ok(source.includes('new URL("/api/runninghub/native/aivideo/agent/stream",window.location.origin)'));
+const ast=parser.parse(source,{sourceType:'module'}),nodes=[];
+function visit(node){if(!node||typeof node!=='object')return;if(node.type)nodes.push(node);for(const [key,value] of Object.entries(node)){if(['loc','start','end'].includes(key))continue;if(Array.isArray(value))value.forEach(visit);else if(value&&typeof value==='object')visit(value)}}visit(ast);
+const task={title:'优化分镜',prompt:'请优化当前分镜，重点检查镜头衔接、景别变化和叙事清晰度。'};
+const send=nodes.find(node=>node.type==='FunctionDeclaration'&&node.id?.name==='We'&&source.slice(node.start,node.end).includes('d("send",e)'));assert.ok(send);
+const submitted=[],draft={value:task.prompt};vm.runInNewContext('('+source.slice(send.start,send.end)+')()',{Pe:{value:true},ge:draft,ue:{value:true},d:(event,content)=>submitted.push({event,content}),q:()=>{},$e:()=>{}});
+assert.deepEqual(submitted,[{event:'send',content:task.prompt}]);
+const mod={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/native-agent-message.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:mod,exports:mod.exports});
+const check=mod.exports.validateNativeAgentMessage;
+const payload={sessionId:'real-session',requestId:'real-request',content:'请检查第二镜的动作因果，再解释修改方向。',pageContext:{stage:'STORYBOARD',projectId:'12345',episodeId:'67890',selection:[{entityType:'SHOT',entityId:'222',source:'STEP_SHOTS'}]},modelParams:{force:'unapproved'},capabilities:['unapproved']};
+for(const content of [payload.content,'优化分镜','先分析，不要生成视频。','这段对白能再自然一点吗？','  保留我的原文  ']){const good=check({...payload,content});assert.equal(good.ok,true);assert.equal(good.payload.content,content);assert.deepEqual(good.payload.pageContext,payload.pageContext);assert.equal('modelParams'in good.payload,false);assert.equal(JSON.stringify(good.payload.capabilities),JSON.stringify(['thinking','interaction','steering']))}
+for(const content of ['', '   ', 'x'.repeat(20001)])assert.equal(check({...payload,content}).ok,false);
+assert.equal(check({...payload,sessionId:''}).ok,false);assert.equal(check({...payload,requestId:''}).ok,false);assert.equal(check({...payload,pageContext:{stage:'STORYBOARD',projectId:'invalid'}}).ok,false);
+const enabled=nodes.find(node=>node.type==='VariableDeclarator'&&node.id?.name==='Pe'&&source.slice(node.start,node.end).includes('ge.value.trim'));assert.ok(enabled);
+const input={value:'自由输入内容'},computed=vm.runInNewContext(source.slice(enabled.init.start,enabled.init.end),{l:f=>f,o:{ready:true},h:{sessionId:'real-session'},le:{value:false},ge:input});assert.equal(computed(),true);input.value='';assert.equal(computed(),false);
+console.log('PASS: free-form assistant text enables sending and is forwarded unchanged with project/shot context; empty/malformed messages and model overrides rejected. No real message or generation sent.');

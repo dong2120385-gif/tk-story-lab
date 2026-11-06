@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';
+import {command,decodeVideo,imageSignature,technicalInspection} from '../scripts/serial-media.mjs';
+const ffmpeg=process.env.TK_TEST_FFMPEG,ffprobe=process.env.TK_TEST_FFPROBE;if(!ffmpeg||!ffprobe)throw Error('Set TK_TEST_FFMPEG and TK_TEST_FFPROBE');
+const dir=await fs.mkdtemp(path.join(os.tmpdir(),'tk-serial-media-'));
+const file=path.join(dir,'fixture.mp4');await command(ffmpeg,['-v','error','-f','lavfi','-i','testsrc2=size=320x180:rate=24:duration=1','-c:v','libx264','-pix_fmt','yuv420p','-y',file]);
+const d=await decodeVideo(file,{ffmpeg,ffprobe},dir);assert.equal(d.evidence.sourceVideoFrames,24);assert.equal(d.evidence.lastFrameIndexZeroBased,23);assert.equal(d.width,320);assert.equal(d.height,180);assert.ok(Math.abs(d.duration-1)<0.05);
+assert.equal(technicalInspection(d,[]).blackFrames,false);
+const black={...d,raw:Buffer.alloc(24*1024)};assert.equal(technicalInspection(black,[]).blackFrames,true);
+const still=Buffer.alloc(24*1024,120);assert.equal(technicalInspection({...d,raw:still},[Buffer.alloc(1024,120)]).referenceIntrusion,'fail');
+assert.equal(technicalInspection({...d,raw:still},[],Buffer.alloc(1024,20)).continuity,'fail');
+const sig=await imageSignature(d.tail,ffmpeg);assert.equal(sig.length,1024);
+console.log('PASS: full decode; actual last frame 23/24; duration; black frames; reference intrusion; discontinuity. Fixture '+dir);

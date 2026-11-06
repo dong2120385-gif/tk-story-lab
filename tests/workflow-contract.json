@@ -1,0 +1,42 @@
+[
+  {
+    "file": "lib/runninghub.ts",
+    "hash": "6128bf01208c5346cf975157b7ce25ad503edb9415f68aceed74d375a7ebd2b6"
+  },
+  {
+    "file": "app/api/runninghub/start/route.ts",
+    "hash": "60ebd841cea332c75deaa4b2ed98343ad3f603cb8bc7d22e92db56e045d1185f"
+  },
+  {
+    "file": "app/api/runninghub/status/route.ts",
+    "hash": "a15d3314cd2e7debd5bd3a3f2ba12ad9fbadde755f505dd64154346b022774ce"
+  },
+  {
+    "file": "app/api/runninghub/workflow/route.ts",
+    "hash": "d8d4b38295f111f455186f7d7b1cfe3873744d11cf4d495dff5c444cc5c4b402"
+  },
+  {
+    "file": "app/toolbox/page.tsx",
+    "hash": "d4696aa9fca454ec2ad7a18bbabe1b5e37c10c6ce83118c268cdd8359b829cb8"
+  },
+  {
+    "file": "app/studio/page.tsx",
+    "function": "openCurrentShotGenerator",
+    "hash": "586512cb56df7b43ba89a15a81a768414aadfc55cb5d853db62e2587cc020a3b"
+  },
+  {
+    "file": "app/studio/page.tsx",
+    "function": "uploadShotReferences",
+    "hash": "e9c88f2243ed1bd5ae5c374fe64ca644160fde237ed6532ce8ea50fc9aec2e24"
+  },
+  {
+    "file": "app/studio/page.tsx",
+    "function": "seedanceReferencePlan",
+    "hash": "55b8cc0befa6ab0a3c73de484cb284f05395ce6ca655294e72891e42a882b9eb"
+  },
+  {
+    "file": "app/studio/page.tsx",
+    "function": "buildSeedancePrompt",
+    "hash": "6cee51c002438d5bd0feab2c8abcdb6c4e7c30166642430d55c0dd57485eb499"
+  }
+]

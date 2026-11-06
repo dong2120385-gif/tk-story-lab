@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript'),assert=require('node:assert/strict');
+const storage=new Map(),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+function load(file){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module,exports:module.exports,localStorage});return module.exports}
+const api=load('lib/asset-categories.ts'),trash=load('lib/asset-trash.ts');
+const projects=[{id:'p1',title:'开局召唤',episodes:[{id:'e1',title:'第1集',shots:[{id:'s1',taskId:'t1',resultUrl:'https://test/one.mp4'}]},{id:'e2',title:'第2集',shots:[]}]},{id:'p2',title:'水晶莲歌台',episodes:[{id:'e3',title:'第1集',shots:[]}]}];
+const asset={id:'a',type:'video',name:'生成视频',taskId:'t1',url:'https://test/one.mp4',createdAt:1};
+const copy=JSON.stringify({projects,asset});
+assert.equal(api.resolveAssetCategory(asset,projects).projectId,'p1');
+assert.equal(api.resolveAssetCategory({...asset,taskId:'unknown',url:'https://unknown',name:'水晶莲歌台 · 第1集 · 镜头3'},projects).projectId,'p2');
+assert.equal(api.resolveAssetCategory({...asset,taskId:'unknown',url:'https://unknown',name:'Pavo 合成 · 水晶莲歌台 · 第1集'},projects).episodeId,'e3');
+assert.equal(api.resolveAssetCategory({...asset,projectId:'p2',episodeId:'e3'},projects).projectId,'p2','explicit ownership wins');
+assert.equal(api.resolveAssetCategory({...asset,taskId:'unknown',url:'https://unknown',name:'唐东'},projects).projectId,'','never guess from character name');
+assert.equal(api.resolveAssetCategory(asset,[...projects,{...projects[0],id:'duplicate'}]).projectId,'','ambiguous source stays unfiled');
+const key=trash.assetTrashKey(asset);trash.trashLibraryAsset(asset);
+api.saveAssetCategories([asset],{projectId:'p2',episodeId:'e3'});
+assert.equal(load('lib/asset-categories.ts').resolveAssetCategory(asset,projects,load('lib/asset-categories.ts').loadAssetCategories()).projectId,'p2','reload preserves assignment');
+assert.equal(trash.assetTrashKey(asset),key);assert.equal(trash.visibleLibraryAssets([asset],trash.loadAssetTrash()).length,0,'classification cannot resurrect trashed media');
+api.saveAssetCategories([asset,{...asset,id:'b'}],{projectId:'p1',episodeId:''});assert.equal(Object.keys(api.loadAssetCategories()).length,2);
+api.saveAssetCategories([asset],{projectId:'',episodeId:''});assert.equal(api.resolveAssetCategory(asset,projects,api.loadAssetCategories()).projectId,'','manual unfiled overrides inference');
+assert.equal(JSON.stringify({projects,asset}),copy,'source projects and asset ownership remain untouched');
+assert.equal(api.assetCategoryLabel({projectId:'p1',episodeId:'e2'},projects),'开局召唤 · 第2集');
+console.log('PASS: source inference, explicit ownership, ambiguity, no fuzzy guesses, single/bulk classification, reload, unfiled override, unchanged source and trash identity.');

@@ -1,0 +1,663 @@
+{
+  "sourcePath": "work/official-parity-source/DL7yPW8l.js",
+  "sourceSha256": "92f65fb07b531c8c2465105bcb7a0b1fa3933c64436553b56760e48269bd2938",
+  "offsetConvention": "UTF-16 Babel offsets, end exclusive. Byte offsets also supplied. Match source hash first, apply edits on derived copy in descending order only.",
+  "parseSuccess": true,
+  "patchApplied": false,
+  "sourceExecuted": false,
+  "blocks": [
+    {
+      "label": "request.interceptor.registration",
+      "nodeType": "CallExpression",
+      "startUtf16": 1038250,
+      "endUtf16Exclusive": 1038953,
+      "startUtf8Byte": 1042854,
+      "endUtf8ByteExclusive": 1043557,
+      "source": "l.interceptors.request.use((e=>{const t=e.url||\"\";u.indexOf(t)>-1&&(()=>{if(0===d){const e=new Event(\"onShowLoading\");window.dispatchEvent(e)}d+=1})(),e.customTimeout&&(e.timeout=e.customTimeout);{if(!e.headers.Authorization){const t=IO();t&&(e.headers.Authorization=`Bearer ${t}`)}e.headers[\"User-Language\"]=o.requestLanguage.value;const t=e.forceTeamId;if(null!=t&&\"\"!==t&&\"0\"!==t&&\"null\"!==t)e.headers[\"X-Team-Id\"]=String(t);else{const t=localStorage.getItem(\"currentTeamId\");!e.skipTeamContext&&t&&\"0\"!==t&&\"null\"!==t&&(e.headers[\"X-Team-Id\"]=t)}}return m?e.headers.client=\"WXH5\":p&&(e.headers.client=\"H5\"),e}),(e=>(console.log(\"axios request error\",e,e),qE.error(i(\"ReqError\")),Promise.reject(e))))",
+      "sha256Utf8": "27ae5a17898250850299a7fb434e75f25de482adcafed356fcaa3f1455835905"
+    },
+    {
+      "label": "request.interceptor.onFulfilled",
+      "nodeType": "ArrowFunctionExpression",
+      "startUtf16": 1038278,
+      "endUtf16Exclusive": 1038863,
+      "startUtf8Byte": 1042882,
+      "endUtf8ByteExclusive": 1043467,
+      "source": "e=>{const t=e.url||\"\";u.indexOf(t)>-1&&(()=>{if(0===d){const e=new Event(\"onShowLoading\");window.dispatchEvent(e)}d+=1})(),e.customTimeout&&(e.timeout=e.customTimeout);{if(!e.headers.Authorization){const t=IO();t&&(e.headers.Authorization=`Bearer ${t}`)}e.headers[\"User-Language\"]=o.requestLanguage.value;const t=e.forceTeamId;if(null!=t&&\"\"!==t&&\"0\"!==t&&\"null\"!==t)e.headers[\"X-Team-Id\"]=String(t);else{const t=localStorage.getItem(\"currentTeamId\");!e.skipTeamContext&&t&&\"0\"!==t&&\"null\"!==t&&(e.headers[\"X-Team-Id\"]=t)}}return m?e.headers.client=\"WXH5\":p&&(e.headers.client=\"H5\"),e}",
+      "sha256Utf8": "3248bc2d2822608072f0fcd2e3cd788b80ac240b153bf211a91576c1662f1350"
+    },
+    {
+      "label": "request.AuthorizationInjection",
+      "nodeType": "IfStatement",
+      "startUtf16": 1038447,
+      "endUtf16Exclusive": 1038532,
+      "startUtf8Byte": 1043051,
+      "endUtf8ByteExclusive": 1043136,
+      "source": "if(!e.headers.Authorization){const t=IO();t&&(e.headers.Authorization=`Bearer ${t}`)}",
+      "sha256Utf8": "002c2ca2eed7659502080cf2080c93de72e4d91f4df5cbb3b582ba09818fbd86"
+    },
+    {
+      "label": "BV.userStore",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1199499,
+      "endUtf16Exclusive": 1202891,
+      "startUtf8Byte": 1207235,
+      "endUtf8ByteExclusive": 1210631,
+      "source": "BV=be(\"user\",(()=>{IL();const{getUserInfo:e}=CL(),{$i18n:t}=To(),o=t.t,n=u(!1),r=u({apiKey:\"\",balanceUseUpTimeStr:\"\",balanceUseUpTimeTs:null,channel:\"\",country:null,headIcon:\"\",homePage:null,id:\"\",instanceExpireTimeStr:\"\",instanceExpireTimeTs:\"0\",instanceState:-1,instanceSubscribedType:0,introduce:\"\",ip:\"\",loginCoinTriggered:!1,memberInfo:null,mobile:\"\",nickName:\"\",powerValue:\"\",profile:\"\",region:null,totalCoin:\"\",type:\"\",userFlag:\"\",virtualCoin:\"\",virtualCoinDaily:\"0\",role:\"\",inviteConfigData:{},webTaskMaxCountLimit:0,userConfig:{skuStandardModelTaskCountMax:0}}),i=Pe(),a=M((()=>r.value.role===pS.SuperAdmin)),s=M((()=>r.value.inviteConfigData?.gainRebate?.enable||!1)),l=M((()=>{const e=r.value.inviteConfigData?.gainRebate;return!!e?.purchaseMembership&&!(e.purchaseMembership?.enable||e.purchaseRHCoin?.enable||e.walletRecharge?.enable||e.purchaseDedicated?.enable)})),c=M((()=>s.value&&!l.value)),d=M((()=>r.value.memberInfo?.userType===cS.MEMBER||!1)),p=M((()=>\"\"!==FO())),m=M((()=>[aS.PRO_MONTH,aS.PRO_YEAR].includes(r.value.memberInfo?.memberCode||\"\"))),f=M((()=>[aS.PRO_MONTH_PLUS,aS.PRO_YEAR_PLUS].includes(r.value.memberInfo?.memberCode||\"\"))),h=M((()=>[aS.EXCLUSIVE,aS.EXCLUSIVE_PLUS].includes(r.value.memberInfo?.memberCode||\"\"))),v=M((()=>!0)),y=M((()=>\"en_US\"===r.value.userFlag||!r.value.userFlag)),_=e=>{e.totalCoin=NO(e.totalCoin),r.value=e,n.value=!0;try{const t=e.inviteConfig&&JSON.parse(e.inviteConfig);r.value.inviteConfigData=t||null}catch(sJ){console.log(\"setUserInfo error\",sJ)}},b=()=>Math.max(Number(r.value.webTaskMaxCountLimit)||0,1);return{userInfo:r,isHasUserInfo:n,getUserInfoFromApi:async()=>{const t=FO();if(!t)return;const o=await e({userId:t});_(o)},setUserInfo:_,clearUserInfo:()=>{r.value={apiKey:\"\",balanceUseUpTimeStr:\"\",balanceUseUpTimeTs:null,channel:\"\",country:null,headIcon:\"\",homePage:null,id:\"\",instanceExpireTimeStr:\"\",instanceExpireTimeTs:\"0\",instanceState:-1,instanceSubscribedType:0,introduce:\"\",ip:\"\",loginCoinTriggered:!1,memberInfo:null,mobile:\"\",nickName:\"\",powerValue:\"\",profile:\"\",region:null,totalCoin:\"\",type:\"\",userFlag:\"\",virtualCoin:\"\",virtualCoinDaily:\"0\",role:\"\",inviteConfigData:{},webTaskMaxCountLimit:0,userConfig:{skuStandardModelTaskCountMax:0}},n.value=!1},isSuperAdmin:a,isKol:s,isLogin:p,isVip:d,isAIForGoogle:y,isExclusive:h,isProfessional:m,isProfessionalPlus:f,getMemberConcurrent:b,isConcurrentLimit:e=>e>=b(),noLoginRedirect:()=>{p.value||i.push(\"/\")},waterMarkIntercept:()=>new Promise(((e,t)=>{if(v.value){const n=()=>g(\"div\",{class:\"water-mark-intercept-body\"},[g(\"div\",{class:\"content-item\"},[g(\"span\",{class:\"bullet\"},\"•\"),g(\"span\",{class:\"text\"},o(\"User.WaterMarkInterceptContent\"))]),g(\"div\",{class:\"content-item\"},[g(\"span\",{class:\"bullet\"},\"•\"),g(\"span\",{class:\"text\"},o(\"User.WaterMarkInterceptContent2\"))])]),r=()=>g(th,{class:\"anticon anticon-close ant-modal-close-icon\"});KE.confirm({width:\"550px\",icon:null,closable:!0,maskClosable:!1,class:\"water-mark-intercept-modal\",title:o(\"User.WaterMarkInterceptTitle\"),content:n,cancelText:o(\"User.WaterMarkInterceptOk\"),okText:o(\"User.WaterMarkInterceptGo\"),cancelButtonProps:{type:\"text\",prefixCls:\"rh-button\"},okButtonProps:{type:\"text\",prefixCls:\"rh-button\"},closeIcon:r(),onOk:()=>{localStorage.setItem(\"waterMarkSettingOpen\",\"true\"),gi(2,\"_blank\"),e()},afterClose:()=>{t()},onCancel:()=>{t()}})}else e()})),enableAllFalse:l,isRebateAvailable:c}}))",
+      "sha256Utf8": "c8da7837bda571154df18886ab590bde6ccbfc030af827733e1554b848c5f893"
+    },
+    {
+      "label": "BV.isLoginComputed",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1200464,
+      "endUtf16Exclusive": 1200484,
+      "startUtf8Byte": 1208200,
+      "endUtf8ByteExclusive": 1208220,
+      "source": "p=M((()=>\"\"!==FO()))",
+      "sha256Utf8": "bb7dd06a1696e15cc1f41885f20864a56367bff4e57f4daf5f23f99eb2324b3f",
+      "initializerRangeUtf16": [
+        1200466,
+        1200484
+      ],
+      "initializerSource": "M((()=>\"\"!==FO()))"
+    },
+    {
+      "label": "IO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 883623,
+      "endUtf16Exclusive": 884004,
+      "startUtf8Byte": 885589,
+      "endUtf8ByteExclusive": 885970,
+      "source": "function IO(){const e=function(e){const t=document.cookie.split(\";\");for(let o=0;o<t.length;o++){const n=t[o].trim();if(n.startsWith(e+\"=\"))return decodeURIComponent(n.split(\"=\")[1])}return null}(\"Rh-Accesstoken\")||\"\",t=localStorage.getItem(\"Rh-Accesstoken\")||\"\",o=e||t;if(e&&e!==t){localStorage.setItem(\"Rh-Accesstoken\",e);const t=PS();t&&BO(\"Rh-Accesstoken\",e,!1,\"/\",t)}return o}",
+      "sha256Utf8": "6153ae57020a8ae6261c65b21a1916dfeaa61f2bd278b94bc35ad897eb170ad3"
+    },
+    {
+      "label": "FO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 886980,
+      "endUtf16Exclusive": 887051,
+      "startUtf8Byte": 888958,
+      "endUtf8ByteExclusive": 889029,
+      "source": "function FO(){try{const e=IO();return e&&kx(e).sub||\"\"}catch{return\"\"}}",
+      "sha256Utf8": "b9dd2e307b07369b78e6757325d6f3f829d11feb80eee32240932b9d5b8f940e"
+    },
+    {
+      "label": "TS",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 661186,
+      "endUtf16Exclusive": 661282,
+      "startUtf8Byte": 661422,
+      "endUtf8ByteExclusive": 661518,
+      "source": "function TS(){return IS()&&xS()||window.dispatchEvent(new Event(\"onShowLoginRegisterModal\")),!0}",
+      "sha256Utf8": "369dda9540bc538e3c20fe519d50b557a014e2d92b205252d0b3fdd663709841"
+    },
+    {
+      "label": "SS",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 659726,
+      "endUtf16Exclusive": 660220,
+      "startUtf8Byte": 659962,
+      "endUtf8ByteExclusive": 660456,
+      "source": "function SS(){const e=window.location.hostname;if(\"localhost\"===e||\"127.0.0.1\"===e)return\"\";try{const e=Po?.(),t=e?.public;if(t&&\"aiComicSsoLoginUrl\"in t)return li(t.aiComicSsoLoginUrl)}catch{}const t=new URL(window.location.origin);if(\"runninghub.cn\"!==t.hostname&&\"runninghub.ai\"!==t.hostname&&!t.hostname.endsWith(\".runninghub.cn\")&&!t.hostname.endsWith(\".runninghub.ai\"))return\"\";const o=t.hostname.split(\".\");return o.length>=3&&(o[0]=\"www\",t.hostname=o.join(\".\")),`${t.origin}/sso-login`}",
+      "sha256Utf8": "b1d52ce51829c074f3ce7db097f0f837a4b5acfa65c3bc890d295884647ca3c5"
+    },
+    {
+      "label": "xS",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 660576,
+      "endUtf16Exclusive": 660875,
+      "startUtf8Byte": 660812,
+      "endUtf8ByteExclusive": 661111,
+      "source": "function xS(e){const t=SS();if(!t)return!1;let o=\"\";try{o=new URLSearchParams(window.location.search).get(\"inviteCode\")||localStorage.getItem(gS.RH_INVITE_CODE)||\"\"}catch{o=\"\"}const n=kS({ssoBaseUrl:t,currentUrl:window.location.href,returnUrl:e,inviteCode:o});return!!n&&(window.location.href=n,!0)}",
+      "sha256Utf8": "1c411c07de8c6a6b4b32cb68277acfab06d880f479440113417d6f276e4954e0"
+    },
+    {
+      "label": "IS",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 660875,
+      "endUtf16Exclusive": 660929,
+      "startUtf8Byte": 661111,
+      "endUtf8ByteExclusive": 661165,
+      "source": "function IS(){return Gr(window.location.pathname||\"\")}",
+      "sha256Utf8": "93f08ea0c40a3f7428518aba610d375aa316c8b63d247c0fe1c09ed766e4147c"
+    },
+    {
+      "label": "OS",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 660929,
+      "endUtf16Exclusive": 661186,
+      "startUtf8Byte": 661165,
+      "endUtf8ByteExclusive": 661422,
+      "source": "function OS(){return function(e){const{pathname:t}=Fr(Qr(e)),o=t.replace(/^\\/ai-video(?=\\/|$)/,\"/ai-comic\").replace(/\\/+$/,\"\")||\"/\";return\"/\"===o||\"/ai-comic\"===o||\"/ai-comic/quick\"===o||/^\\/ai-comic\\/theater\\/[^/]+$/.test(o)}(window.location.pathname||\"\")}",
+      "sha256Utf8": "74088ac64bb87237d13678fc8863e97c2c504a1e33d51f423d40f9d5e4fd5a9a"
+    },
+    {
+      "label": "qO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 888040,
+      "endUtf16Exclusive": 888415,
+      "startUtf8Byte": 890018,
+      "endUtf8ByteExclusive": 890401,
+      "source": "async function qO(e,t){clearInterval(GO),GO=yO((async()=>{if(Number(localStorage.getItem(\"Rh-Expire-In\"))-Date.now()<6e5){const o=localStorage.getItem(\"Rh-Refreshtoken\");if(o){BO(\"Rh-Accesstoken\",o,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",o);try{const o=await t();console.log(\"刷新token success\",o),e(o)}catch(iJ){console.error(\"刷新token failed\",iJ)}}}}),1e4)}",
+      "sha256Utf8": "72ca8e255593983af34e90a25ac2de19e16532e55b4c60ac8c05eff585e809a7"
+    },
+    {
+      "label": "KO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 888415,
+      "endUtf16Exclusive": 888447,
+      "startUtf8Byte": 890401,
+      "endUtf8ByteExclusive": 890433,
+      "source": "function KO(){clearInterval(GO)}",
+      "sha256Utf8": "b296e178bf30d031356127f47ddf697728dea0ba27c3f73c9d5c9b43b5b9cba1"
+    },
+    {
+      "label": "QO",
+      "nodeType": "FunctionDeclaration",
+      "startUtf16": 887240,
+      "endUtf16Exclusive": 888020,
+      "startUtf8Byte": 889218,
+      "endUtf8ByteExclusive": 889998,
+      "source": "function QO(e=\"0\",t){const o=IO();if(!o)return{off:(e,t)=>{},on:(e,t)=>{}};if(!HO){const t=FO();let n,r;n=e||0,r=RO(`iframe${n}`+(new Date).getTime()),sessionStorage.setItem(\"clientIdGlobal\",r);const i=TO()?(rO||OO()).replace(\"https://\",\"\"):\"http:\"===window.location.protocol?OO(!0):window.location.host;HO=GI(`wss://${i}?token=${o}&workflowId=${n}&clientId=${r}&userId=${t}`,{forceNew:!0,transports:[\"websocket\"],reconnectionAttempts:100,reconnectionDelay:2e3}),window.RH_socket=HO,HO.io.on(\"reconnect\",(e=>{})),HO.on(\"connect\",(()=>{})),HO.io.on(\"reconnect_attempt\",(e=>{})),HO.io.on(\"reconnect_error\",(e=>{})),HO.on(\"connect_error\",(e=>{})),HO.on(\"reconnect_failed\",(()=>{})),HO.on(\"disconnect\",(e=>{\"io client disconnect\"===e&&HO.connect()})),HO.on(\"error\",(e=>{}))}return HO}",
+      "sha256Utf8": "42dc225f1f8ef8f465e910c55f6e9666751462dce05789224a7321e11137a36d"
+    },
+    {
+      "label": "zM.tokenStorageInitializer",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1048717,
+      "endUtf16Exclusive": 1050466,
+      "startUtf8Byte": 1053365,
+      "endUtf8ByteExclusive": 1055242,
+      "source": "zM=e=>{if(!e)return void KO();const t=[\"getSmsCodeTime\",gS.RH_WX_LOGIN_IDENTITY,gS.RH_WX_LOGIN_REDIRECT,gS.RH_WX_LOGIN_REDIRECT_TYPE,gS.RH_INVITE_CODE,\"utmSource\",\"userInfo\",\"Rh-Accesstoken\",\"Rh-Identify\",\"Rh-Refreshtoken\",\"Rh-Expire-In\",\"Rh-first-login\"];try{BM([\"pubId\",\"taskIdList\",\"workflowContent\"]),FM()&&(console.warn(\"localStorage 已满，清空所有非关键数据...\"),UM(t)),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\")}catch(iJ){console.error(\"存储 token 失败:\",iJ);try{console.warn(\"存储失败，尝试最终清理...\"),BM([\"pubId\",\"taskIdList\",\"workflowContent\"]),FM()&&UM(t),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\"),console.log(\"清理后重试存储成功\")}catch(o){console.error(\"重试存储 token 仍然失败:\",o);try{localStorage.clear(),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\"),console.warn(\"已清空所有 localStorage 并写入新 token\")}catch(n){console.error(\"最终存储失败，无法保存 token:\",n)}}}}",
+      "sha256Utf8": "5675daae729a63de5321562abd52b96ffc8a23d1e01a78b3c416b27d5f17bf44",
+      "initializerRangeUtf16": [
+        1048720,
+        1050466
+      ],
+      "initializerSource": "e=>{if(!e)return void KO();const t=[\"getSmsCodeTime\",gS.RH_WX_LOGIN_IDENTITY,gS.RH_WX_LOGIN_REDIRECT,gS.RH_WX_LOGIN_REDIRECT_TYPE,gS.RH_INVITE_CODE,\"utmSource\",\"userInfo\",\"Rh-Accesstoken\",\"Rh-Identify\",\"Rh-Refreshtoken\",\"Rh-Expire-In\",\"Rh-first-login\"];try{BM([\"pubId\",\"taskIdList\",\"workflowContent\"]),FM()&&(console.warn(\"localStorage 已满，清空所有非关键数据...\"),UM(t)),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\")}catch(iJ){console.error(\"存储 token 失败:\",iJ);try{console.warn(\"存储失败，尝试最终清理...\"),BM([\"pubId\",\"taskIdList\",\"workflowContent\"]),FM()&&UM(t),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\"),console.log(\"清理后重试存储成功\")}catch(o){console.error(\"重试存储 token 仍然失败:\",o);try{localStorage.clear(),BO(\"Rh-Accesstoken\",e?.access_token,!1,\"/\",PS()||void 0),localStorage.setItem(\"Rh-Accesstoken\",e?.access_token),localStorage.setItem(\"Rh-Identify\",e?.identify),localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token),localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`),localStorage.setItem(\"Rh-first-login\",e?.firstLogin||\"false\"),console.warn(\"已清空所有 localStorage 并写入新 token\")}catch(n){console.error(\"最终存储失败，无法保存 token:\",n)}}}}"
+    },
+    {
+      "label": "response.loginErrorHandler.f",
+      "nodeType": "VariableDeclarator",
+      "startUtf16": 1038960,
+      "endUtf16Exclusive": 1039172,
+      "startUtf8Byte": 1043564,
+      "endUtf8ByteExclusive": 1043776,
+      "source": "f=(e=412)=>{if(OS())return void window.dispatchEvent(new Event(\"onClearStaleLogin\"));if(IS()&&xS())return;412!=e&&qE.error(i(\"TokenInvalid\"));const t=new Event(\"onShowLoginRegisterModal\");window.dispatchEvent(t)}",
+      "sha256Utf8": "6a9d4897009d0dc8b4fe6dd45961abfac5657a9eeb86c3eb2204d90c355745e2"
+    },
+    {
+      "label": "response.interceptor.registration",
+      "nodeType": "CallExpression",
+      "startUtf16": 1039173,
+      "endUtf16Exclusive": 1046881,
+      "startUtf8Byte": 1043777,
+      "endUtf8ByteExclusive": 1051485,
+      "source": "l.interceptors.response.use((e=>{const n=e.config;if(n.directReturn)return e;const r=e?.config?.url||\"\";u.indexOf(r)>-1&&(()=>{if(d-=1,0===d){const e=new Event(\"onHideLoading\");window.dispatchEvent(e)}})();let{status:a,data:s}=e;if(r.indexOf(\"/workflow/export\")>-1||r.indexOf(\"/api/redeem/export\")>-1)return s.code&&0!==s.code?(qE.destroy(),qE.error(s.msg||i(\"UnknowError\")),Promise.reject(s.msg||i(\"UnknowError\"))):e;if(0!==s.code){const a=uM(s.msg,o.uiLocale.value,t),l=r.includes(\"/aivideo/\")?kM(s,i,i(\"AiComic.GenericRequestFailed\")):a;switch(s.code){case 412:(0===c||n.keepLogin)&&(f(s.code),c+=1);break;case 403:if(r.includes(\"/aivideo/\"))break;!n.noMessage&&qE.destroy(),!n.noMessage&&qE.error(l);break;case 423:case 433:\"/task/create\"!==e.config.url&&\"/task/webapp/create\"!==e.config.url&&qE.error(l);break;case 437:if(\"/task/training/start\"===e.config.url)return Promise.reject(s);break;case 405:if(\"/api/training/save\"===e.config.url)return Promise.reject(s);break;case 306:if(n?.hideMessage)return Promise.reject(s);qE.error(i(\"Error.CoverReviewFailed\"));break;case 307:qE.error(l);break;case 605:case 434:return\"/task/training/start\"!==e.config.url&&qE.error(l),Promise.reject(s);case 424:case 302:case 304:case 303:case 908:case 1208:case 1912:case 1913:case 1914:break;case 909:qE.error(i(\"Error.WorkflowSaveError\"));break;case 911:qE.error(i(\"Error.WorkPublishError\"));break;case 912:qE.error(i(\"Error.PublishFrequencyLimit\"));break;case 913:qE.error(i(\"Error.PublishFrequencyLimitToday\"));break;case 301:!n.noMessage&&qE.error(r.includes(\"/aivideo/\")?kM(s,i,i(\"Earnings.MissParamError\")):i(\"Earnings.MissParamError\"));break;case 1851:qE.error(i(\"Earnings.NoAvailableEnterpriseSharedApiKey\"));break;case 1852:qE.error(i(\"common.nodeRunRepeat\"));break;case 1853:qE.error(i(\"Earnings.WithdrawalAmountError3\"));break;case 312:qE.error(i(\"Error.VideoSubmitFailed\"));break;case 1100:qE.error(i(\"Earnings.BindError\"));break;case 1101:qE.error(i(\"Earnings.WithdrawalAmountError1\"));break;case 1102:qE.error(i(\"Earnings.WithdrawalAmountError2\"));break;case 1103:qE.error(i(\"Earnings.WithdrawalAmountError3\"));break;case 1104:qE.error(i(\"Earnings.DuplicateBindingError\"));break;case 1902:qE.error(i(\"User.REDEEM_ERROR_TOO_MANY_TRY_LATER\"));break;case-1:qE.error(i(\"Earnings.BindErrorAuthentication\"));break;case-6:qE.error(i(\"Earnings.BindErrorInformation\"));break;case-7:qE.error(i(\"Earnings.BindErrorNotActivated\"));break;case-8:qE.error(i(\"Earnings.BindErrorSeize\"));break;case-9:qE.error(i(\"Earnings.BindErrorInvalid\"));break;case-10:qE.error(i(\"Earnings.BindErrorNoAssociation\"));break;case-11:qE.error(i(\"Earnings.BindErrorNotYetInitialized\"));break;case-12:qE.error(i(\"Earnings.BindErrorCheatingCard\"));break;case-13:qE.error(i(\"Earnings.BindErrorLoss\"));break;case-14:qE.error(i(\"Earnings.BindErrorExpire\"));break;case-15:qE.error(i(\"Earnings.BindErrorConstrained\"));break;case-16:qE.error(i(\"Earnings.BindErrorNumExceeds\"));break;case-17:qE.error(i(\"Earnings.BindErrorNotSupported\"));break;case-2:qE.error(i(\"Earnings.BindErrorNameVerificationFailed\"));break;case-3:qE.error(i(\"Earnings.BindErrorIDCard\"));break;case-4:qE.error(i(\"Earnings.BindErrorBankCard\"));break;case-5:qE.error(i(\"Earnings.BindErrorPhoneNum\"));break;case-18:qE.error(i(\"Earnings.BindErrorBusyService\"));break;case-19:qE.error(i(\"Earnings.BindErrorVerificationTimesExceeded\"));break;case-20:qE.error(i(\"Earnings.BindErrorCertificateNotSupported\"));break;case 100:qE.error(i(\"Error.SMSFrequentlyUsed\"));break;case 101:qE.error(i(\"Error.SMSOverLimit\"));break;case 385:if(\"NO_COVER_WITHOUT_CHINESE\"===s.msg)return Promise.reject(s);break;case 6001:return qE.error(i(\"AiComic.RunningHubQueryFailed\")),Promise.reject(s);case 6002:return qE.error(i(\"AiComic.OpenApiImageGenerationFailed\")),Promise.reject(s);case 6003:return qE.error(i(\"AiComic.OpenApiVoiceCloneFailed\")),Promise.reject(s);case 6004:return qE.error(i(\"AiComic.OpenApiTtsFailed\")),Promise.reject(s);case 6005:qE.error(i(\"AiComic.LlmScriptGenerationFailed\"));break;case 6006:qE.error(i(\"AiComic.LlmScriptRefineFailed\"));break;case 6007:qE.error(i(\"AiComic.LlmStoryboardGenerationFailed\"));break;case 6008:qE.error(i(\"AiComic.LlmSceneAssetsExtractionFailed\"));break;case 6009:qE.error(i(\"AiComic.ImageUploadFailed\"));break;case 6010:qE.error(i(\"AiComic.ImageCommitFailed\"));break;case 6011:qE.error(i(\"AiComic.VoiceUploadFailed\"));break;case 6012:qE.error(i(\"AiComic.VoiceCommitFailed\"));break;case 6013:qE.error(i(\"AiComic.ArtDesignGenerationFailed\"));break;case 6014:qE.error(i(\"AiComic.StoryboardPartialFailed\"));break;case 6015:qE.error(i(\"AiComic.StoryboardPersistFailed\"));break;case 6016:qE.error(i(\"AiComic.SceneAssetsPersistFailed\"));break;case 6017:qE.error(i(\"AiComic.SceneSplitFailed\"));break;case 6018:qE.error(i(\"AiComic.ScriptAssetGenerationFailed\"));break;case 6019:qE.error(i(\"AiComic.ShotPromptPreviewFailed\"));break;case 6020:qE.error(i(\"AiComic.FileUploadFailed\"));break;case 6021:qE.error(i(\"AiComic.StyleExtractionFailed\"));break;case 6022:qE.error(i(\"AiComic.VideoSplitFailed\"));break;case 6023:qE.error(i(\"AiComic.VideoTrimFailed\"));break;case 6024:qE.error(i(\"AiComic.VoiceExtractionFailed\"));break;case 6025:qE.error(i(\"AiComic.VoiceDiarizeFailed\"));break;case 6026:qE.error(i(\"AiComic.VoiceClipExtractFailed\"));break;case 6027:qE.error(i(\"AiComic.AssetDuplicateName\"));break;case 6028:qE.error(i(\"AiComic.StyleQuotaExceeded\"));break;case 6029:qE.error(i(\"AiComic.StyleNotEditable\"));break;case 6030:qE.error(i(\"AiComic.StyleDeleteBlockedByRunningShot\"));break;case 6031:qE.error(i(\"AiComic.SceneModelRatioUnsupported\"));break;case 6032:case 6033:case 6039:qE.error(i(\"AiComic.AiServiceUnavailable\"));break;case 6034:case 6037:qE.error(i(\"AiComic.AiServiceBusy\"));break;case 6035:qE.error(i(\"AiComic.AiServiceTimeout\"));break;case 6036:qE.error(i(\"AiComic.AiContentNeedAdjust\"));break;case 6038:qE.error(i(\"AiComic.AiServiceInterrupted\"));break;case 6100:qE.error(i(\"AiComic.TheaterWorkNotFound\"));break;case 6101:qE.error(i(\"AiComic.TheaterWorkForbidden\"));break;case 6102:qE.error(i(\"AiComic.TheaterWorkNotPublic\"));break;case 6103:qE.error(i(\"AiComic.TheaterCategoryDisabled\"));break;case 6104:qE.error(i(\"AiComic.TheaterContentLanguageInvalid\"));break;case 6105:qE.error(i(\"AiComic.TheaterFilmNotReady\"));break;case 6106:qE.error(i(\"AiComic.TheaterUploadNotFound\"));break;case 6107:qE.error(i(\"AiComic.TheaterUploadNotReady\"));break;case 6108:qE.error(i(\"AiComic.TheaterUploadInvalid\"));break;case 6109:qE.error(i(\"AiComic.TheaterEpisodeNoConflict\"));break;case 6110:qE.error(i(\"AiComic.TheaterSubmissionInvalid\"));break;case 6111:qE.error(i(\"AiComic.TheaterRequestIdConflict\"));break;case 6112:qE.error(i(\"AiComic.TheaterDataChanged\"));break;case 6113:qE.error(i(\"AiComic.TheaterEpisodeAlreadyAudited\"));break;case 6114:qE.error(i(\"AiComic.TheaterSoftDeleteNotAllowed\"));break;case 6115:qE.error(i(\"AiComic.TheaterUploadExpired\"));break;case 6116:qE.error(i(\"AiComic.TheaterEpisodeDuplicateContent\"));break;case 6117:qE.error(i(\"AiComic.TheaterEpisodeDuplicateInBatch\"));break;case 6118:qE.error(i(\"AiComic.TheaterLikeOwnWork\"));break;case 6119:qE.error(i(\"AiComic.TheaterPlayDurationError\"));break;case 6120:qE.error(i(\"AiComic.TheaterSequelNotAllowed\"));break;case 6121:qE.error(i(\"AiComic.TheaterWorkEpisodeLimit\"));break;case 114:break;default:!n.noMessage&&qE.destroy(),!n.noMessage&&qE.error(l)}return Promise.reject(s)}return c=0,s.data}),(e=>{if(e.response&&401===e.response.status)return f(),Promise.reject(new Error(\"Unauthorized\"));const t=e.config;if(!t?.noMessage){if(qE.destroy(),e.config.url.includes(\"upload/image\")&&\"ERR_CANCELED\"===e.code)return Promise.reject(e);qE.error(i(\"ResError\"))}return Promise.reject(e)}))",
+      "sha256Utf8": "39f61523cd0221dc0659c464a3f1961e9e165d16cf65eaa60aefd4e82e880ff4"
+    }
+  ],
+  "ioCalls": [
+    {
+      "label": "IO.call",
+      "nodeType": "CallExpression",
+      "startUtf16": 887006,
+      "endUtf16Exclusive": 887010,
+      "startUtf8Byte": 888984,
+      "endUtf8ByteExclusive": 888988,
+      "source": "IO()",
+      "sha256Utf8": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1",
+      "ancestorFunction": "FunctionDeclaration"
+    },
+    {
+      "label": "IO.call",
+      "nodeType": "CallExpression",
+      "startUtf16": 887269,
+      "endUtf16Exclusive": 887273,
+      "startUtf8Byte": 889247,
+      "endUtf8ByteExclusive": 889251,
+      "source": "IO()",
+      "sha256Utf8": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1",
+      "ancestorFunction": "FunctionDeclaration"
+    },
+    {
+      "label": "IO.call",
+      "nodeType": "CallExpression",
+      "startUtf16": 1038484,
+      "endUtf16Exclusive": 1038488,
+      "startUtf8Byte": 1043088,
+      "endUtf8ByteExclusive": 1043092,
+      "source": "IO()",
+      "sha256Utf8": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1",
+      "ancestorFunction": "ArrowFunctionExpression"
+    }
+  ],
+  "authStorage": [
+    {
+      "label": "storage.getItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 883843,
+      "endUtf16Exclusive": 883881,
+      "startUtf8Byte": 885809,
+      "endUtf8ByteExclusive": 885847,
+      "source": "localStorage.getItem(\"Rh-Accesstoken\")",
+      "sha256Utf8": "19e2f6fc5fe9e86293e72fe10357e45d257d5a5fbd348a81afe3f30a90b70d79"
+    },
+    {
+      "label": "storage.setItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 883906,
+      "endUtf16Exclusive": 883946,
+      "startUtf8Byte": 885872,
+      "endUtf8ByteExclusive": 885912,
+      "source": "localStorage.setItem(\"Rh-Accesstoken\",e)",
+      "sha256Utf8": "10bcc39d7ce90020a54c60f36cb2a75294a510e73dbf74781e4710a02858a4f0"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 887185,
+      "endUtf16Exclusive": 887220,
+      "startUtf8Byte": 889163,
+      "endUtf8ByteExclusive": 889198,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 888108,
+      "endUtf16Exclusive": 888144,
+      "startUtf8Byte": 890086,
+      "endUtf8ByteExclusive": 890122,
+      "source": "localStorage.getItem(\"Rh-Expire-In\")",
+      "sha256Utf8": "ae246b3d58c26170e03ba2e3973944cf3c6b3f135281a152ae1c8a29b399dd48"
+    },
+    {
+      "label": "storage.getItem.Rh-Refreshtoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 888170,
+      "endUtf16Exclusive": 888209,
+      "startUtf8Byte": 890148,
+      "endUtf8ByteExclusive": 890187,
+      "source": "localStorage.getItem(\"Rh-Refreshtoken\")",
+      "sha256Utf8": "b405a8182d04ff4441657311ab81ac8d77fb8973e005d9b9ca7dde1eea8dffd0"
+    },
+    {
+      "label": "storage.setItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 888259,
+      "endUtf16Exclusive": 888299,
+      "startUtf8Byte": 890237,
+      "endUtf8ByteExclusive": 890277,
+      "source": "localStorage.setItem(\"Rh-Accesstoken\",o)",
+      "sha256Utf8": "94491fe868cea180533d00175e5001960f5a0a1a655042bae54f0a5b0c4871c2"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 942025,
+      "endUtf16Exclusive": 942062,
+      "startUtf8Byte": 944105,
+      "endUtf8ByteExclusive": 944142,
+      "source": "localStorage.getItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "4b00b0d851091aa71576827239aa404fc55548df8955fd501ab080f0613e85b9"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 942078,
+      "endUtf16Exclusive": 942113,
+      "startUtf8Byte": 944158,
+      "endUtf8ByteExclusive": 944193,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 942160,
+      "endUtf16Exclusive": 942197,
+      "startUtf8Byte": 944240,
+      "endUtf8ByteExclusive": 944277,
+      "source": "localStorage.getItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "4b00b0d851091aa71576827239aa404fc55548df8955fd501ab080f0613e85b9"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 942212,
+      "endUtf16Exclusive": 942247,
+      "startUtf8Byte": 944292,
+      "endUtf8ByteExclusive": 944327,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 943432,
+      "endUtf16Exclusive": 943469,
+      "startUtf8Byte": 945512,
+      "endUtf8ByteExclusive": 945549,
+      "source": "localStorage.getItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "4b00b0d851091aa71576827239aa404fc55548df8955fd501ab080f0613e85b9"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 943484,
+      "endUtf16Exclusive": 943519,
+      "startUtf8Byte": 945564,
+      "endUtf8ByteExclusive": 945599,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 943651,
+      "endUtf16Exclusive": 943688,
+      "startUtf8Byte": 945731,
+      "endUtf8ByteExclusive": 945768,
+      "source": "localStorage.getItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "4b00b0d851091aa71576827239aa404fc55548df8955fd501ab080f0613e85b9"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 943703,
+      "endUtf16Exclusive": 943738,
+      "startUtf8Byte": 945783,
+      "endUtf8ByteExclusive": 945818,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 943874,
+      "endUtf16Exclusive": 943911,
+      "startUtf8Byte": 945954,
+      "endUtf8ByteExclusive": 945991,
+      "source": "localStorage.getItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "4b00b0d851091aa71576827239aa404fc55548df8955fd501ab080f0613e85b9"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 943926,
+      "endUtf16Exclusive": 943961,
+      "startUtf8Byte": 946006,
+      "endUtf8ByteExclusive": 946041,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.getItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 954825,
+      "endUtf16Exclusive": 954860,
+      "startUtf8Byte": 956905,
+      "endUtf8ByteExclusive": 956940,
+      "source": "localStorage.getItem(\"Rh-Identify\")",
+      "sha256Utf8": "f62acbe394ea7d165f592cbe82eccb0c883438a97f7d2df15a90287636cca10c"
+    },
+    {
+      "label": "storage.setItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 954866,
+      "endUtf16Exclusive": 954903,
+      "startUtf8Byte": 956946,
+      "endUtf8ByteExclusive": 956983,
+      "source": "localStorage.setItem(\"Rh-Identify\",t)",
+      "sha256Utf8": "e3d5d4571c3e107d70a73c95e9877a9e69ecf2a0e46745f15481e286dad69d08"
+    },
+    {
+      "label": "storage.setItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049138,
+      "endUtf16Exclusive": 1049192,
+      "startUtf8Byte": 1053810,
+      "endUtf8ByteExclusive": 1053864,
+      "source": "localStorage.setItem(\"Rh-Accesstoken\",e?.access_token)",
+      "sha256Utf8": "7c070c3e76f9b1386fae7c8939eb7c188b85b3fcc5fb34f549049ff633ea631a"
+    },
+    {
+      "label": "storage.setItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049193,
+      "endUtf16Exclusive": 1049240,
+      "startUtf8Byte": 1053865,
+      "endUtf8ByteExclusive": 1053912,
+      "source": "localStorage.setItem(\"Rh-Identify\",e?.identify)",
+      "sha256Utf8": "97b57c8a11847733a799ec08017a7f895e09a950759d727bdac9283899bf9630"
+    },
+    {
+      "label": "storage.setItem.Rh-Refreshtoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049241,
+      "endUtf16Exclusive": 1049297,
+      "startUtf8Byte": 1053913,
+      "endUtf8ByteExclusive": 1053969,
+      "source": "localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token)",
+      "sha256Utf8": "5c792a42c889880a2e9aa804031a6aa8989b8519da141b1d311b1504a2272e99"
+    },
+    {
+      "label": "storage.setItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049298,
+      "endUtf16Exclusive": 1049371,
+      "startUtf8Byte": 1053970,
+      "endUtf8ByteExclusive": 1054043,
+      "source": "localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`)",
+      "sha256Utf8": "98f28e3fabf7fb8d013b6a77b001b23efdcdaea871e14ffa9fc02ac7613e659c"
+    },
+    {
+      "label": "storage.setItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049626,
+      "endUtf16Exclusive": 1049680,
+      "startUtf8Byte": 1054328,
+      "endUtf8ByteExclusive": 1054382,
+      "source": "localStorage.setItem(\"Rh-Accesstoken\",e?.access_token)",
+      "sha256Utf8": "7c070c3e76f9b1386fae7c8939eb7c188b85b3fcc5fb34f549049ff633ea631a"
+    },
+    {
+      "label": "storage.setItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049681,
+      "endUtf16Exclusive": 1049728,
+      "startUtf8Byte": 1054383,
+      "endUtf8ByteExclusive": 1054430,
+      "source": "localStorage.setItem(\"Rh-Identify\",e?.identify)",
+      "sha256Utf8": "97b57c8a11847733a799ec08017a7f895e09a950759d727bdac9283899bf9630"
+    },
+    {
+      "label": "storage.setItem.Rh-Refreshtoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049729,
+      "endUtf16Exclusive": 1049785,
+      "startUtf8Byte": 1054431,
+      "endUtf8ByteExclusive": 1054487,
+      "source": "localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token)",
+      "sha256Utf8": "5c792a42c889880a2e9aa804031a6aa8989b8519da141b1d311b1504a2272e99"
+    },
+    {
+      "label": "storage.setItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1049786,
+      "endUtf16Exclusive": 1049859,
+      "startUtf8Byte": 1054488,
+      "endUtf8ByteExclusive": 1054561,
+      "source": "localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`)",
+      "sha256Utf8": "98f28e3fabf7fb8d013b6a77b001b23efdcdaea871e14ffa9fc02ac7613e659c"
+    },
+    {
+      "label": "storage.setItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1050074,
+      "endUtf16Exclusive": 1050128,
+      "startUtf8Byte": 1054810,
+      "endUtf8ByteExclusive": 1054864,
+      "source": "localStorage.setItem(\"Rh-Accesstoken\",e?.access_token)",
+      "sha256Utf8": "7c070c3e76f9b1386fae7c8939eb7c188b85b3fcc5fb34f549049ff633ea631a"
+    },
+    {
+      "label": "storage.setItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 1050129,
+      "endUtf16Exclusive": 1050176,
+      "startUtf8Byte": 1054865,
+      "endUtf8ByteExclusive": 1054912,
+      "source": "localStorage.setItem(\"Rh-Identify\",e?.identify)",
+      "sha256Utf8": "97b57c8a11847733a799ec08017a7f895e09a950759d727bdac9283899bf9630"
+    },
+    {
+      "label": "storage.setItem.Rh-Refreshtoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1050177,
+      "endUtf16Exclusive": 1050233,
+      "startUtf8Byte": 1054913,
+      "endUtf8ByteExclusive": 1054969,
+      "source": "localStorage.setItem(\"Rh-Refreshtoken\",e?.refresh_token)",
+      "sha256Utf8": "5c792a42c889880a2e9aa804031a6aa8989b8519da141b1d311b1504a2272e99"
+    },
+    {
+      "label": "storage.setItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1050234,
+      "endUtf16Exclusive": 1050307,
+      "startUtf8Byte": 1054970,
+      "endUtf8ByteExclusive": 1055043,
+      "source": "localStorage.setItem(\"Rh-Expire-In\",`${Date.now()+Number(e?.expire_in)}`)",
+      "sha256Utf8": "98f28e3fabf7fb8d013b6a77b001b23efdcdaea871e14ffa9fc02ac7613e659c"
+    },
+    {
+      "label": "storage.getItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1051269,
+      "endUtf16Exclusive": 1051307,
+      "startUtf8Byte": 1056045,
+      "endUtf8ByteExclusive": 1056083,
+      "source": "localStorage.getItem(\"Rh-Accesstoken\")",
+      "sha256Utf8": "19e2f6fc5fe9e86293e72fe10357e45d257d5a5fbd348a81afe3f30a90b70d79"
+    },
+    {
+      "label": "storage.setItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 1305685,
+      "endUtf16Exclusive": 1305734,
+      "startUtf8Byte": 1313974,
+      "endUtf8ByteExclusive": 1314023,
+      "source": "localStorage.setItem(\"Rh-Comfy-Auth\",e.accessKey)",
+      "sha256Utf8": "21940775e08237b6c36801ee84cfc038c6f66d3260524801629075480ca7df50"
+    },
+    {
+      "label": "storage.setItem.Rh-Comfy-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1305735,
+      "endUtf16Exclusive": 1305789,
+      "startUtf8Byte": 1314024,
+      "endUtf8ByteExclusive": 1314078,
+      "source": "localStorage.setItem(\"Rh-Comfy-Expire-In\",e.expire_in)",
+      "sha256Utf8": "88dcd3a6848dfa870258d4ca806b09ae7e881e7ad24d18064e1d3e2faa135663"
+    },
+    {
+      "label": "storage.getItem.Rh-Comfy-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1305852,
+      "endUtf16Exclusive": 1305894,
+      "startUtf8Byte": 1314141,
+      "endUtf8ByteExclusive": 1314183,
+      "source": "localStorage.getItem(\"Rh-Comfy-Expire-In\")",
+      "sha256Utf8": "a4747df0f5ad4ebeac5520c43ed490fa74386440b3908ded757d53ff9f2dc73b"
+    },
+    {
+      "label": "storage.removeItem.Rh-Accesstoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1312938,
+      "endUtf16Exclusive": 1312979,
+      "startUtf8Byte": 1321243,
+      "endUtf8ByteExclusive": 1321284,
+      "source": "localStorage.removeItem(\"Rh-Accesstoken\")",
+      "sha256Utf8": "8566fd269fefe0abcd1b411aa9293f04b94ec20a48bcc3352f292c2eae1432f1"
+    },
+    {
+      "label": "storage.removeItem.Rh-Identify",
+      "nodeType": "CallExpression",
+      "startUtf16": 1312980,
+      "endUtf16Exclusive": 1313018,
+      "startUtf8Byte": 1321285,
+      "endUtf8ByteExclusive": 1321323,
+      "source": "localStorage.removeItem(\"Rh-Identify\")",
+      "sha256Utf8": "9bc1bd07504f4d9f65c7457fcf4690863fcc0a05157b99205f1e01ef06127569"
+    },
+    {
+      "label": "storage.removeItem.Rh-Refreshtoken",
+      "nodeType": "CallExpression",
+      "startUtf16": 1313019,
+      "endUtf16Exclusive": 1313061,
+      "startUtf8Byte": 1321324,
+      "endUtf8ByteExclusive": 1321366,
+      "source": "localStorage.removeItem(\"Rh-Refreshtoken\")",
+      "sha256Utf8": "8d581df2bc86f95502db4450f1c544a8abcec10d25fff57c04ae75ecae095cce"
+    },
+    {
+      "label": "storage.removeItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1313062,
+      "endUtf16Exclusive": 1313101,
+      "startUtf8Byte": 1321367,
+      "endUtf8ByteExclusive": 1321406,
+      "source": "localStorage.removeItem(\"Rh-Expire-In\")",
+      "sha256Utf8": "e5d97e7a1afce959d243f848032c56d18b4ff9169a0360d84cc6732ae104fc44"
+    },
+    {
+      "label": "storage.removeItem.Rh-Comfy-Auth",
+      "nodeType": "CallExpression",
+      "startUtf16": 1313102,
+      "endUtf16Exclusive": 1313142,
+      "startUtf8Byte": 1321407,
+      "endUtf8ByteExclusive": 1321447,
+      "source": "localStorage.removeItem(\"Rh-Comfy-Auth\")",
+      "sha256Utf8": "15b5798aa35f5bab90ab411068ef8d571fc08d9aac8dfd6a072d5090dcb1d3fd"
+    },
+    {
+      "label": "storage.removeItem.Rh-Comfy-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1313143,
+      "endUtf16Exclusive": 1313188,
+      "startUtf8Byte": 1321448,
+      "endUtf8ByteExclusive": 1321493,
+      "source": "localStorage.removeItem(\"Rh-Comfy-Expire-In\")",
+      "sha256Utf8": "70136e96a11799c8c17c7cd8df11a4ff9f1bc411e149a6c1579e1a146896391e"
+    },
+    {
+      "label": "storage.getItem.Rh-Expire-In",
+      "nodeType": "CallExpression",
+      "startUtf16": 1317015,
+      "endUtf16Exclusive": 1317051,
+      "startUtf8Byte": 1325356,
+      "endUtf8ByteExclusive": 1325392,
+      "source": "localStorage.getItem(\"Rh-Expire-In\")",
+      "sha256Utf8": "ae246b3d58c26170e03ba2e3973944cf3c6b3f135281a152ae1c8a29b399dd48"
+    }
+  ],
+  "exportAliases": {
+    "IO": "bQ",
+    "FO": "q",
+    "TS": "aP",
+    "zM": "fU",
+    "QO": "hk"
+  },
+  "notes": [
+    "Original source contains no actual account value here. No credential store or network request was read.",
+    "Do not substitute a fake JWT or token marker for IO; in native mode IO should return empty, FO returns real owner id only after validated bootstrap.",
+    "BV.isLoginComputed currently calls FO without reading reactive state; initialize bootstrap before module import or make computed depend on existing reactive user store id/bootstrap readiness.",
+    "Request path in native mode must be same-origin explicitly allowlisted; strip Authorization even when supplied by caller; the backend authenticates TK cookie and owns official credentials.",
+    "Guard qO and zM in native mode to prevent refresh timer and token persistence. QO currently includes token in websocket URL; IO empty yields no-op on/off branch.",
+    "Prior evidence JSON includes YU fe/de/storage/boot/route hooks; those remain required modifications.",
+    "Preserve official service error envelope semantics and genuine backend authorization/permission/balance checks."
+  ]
+}

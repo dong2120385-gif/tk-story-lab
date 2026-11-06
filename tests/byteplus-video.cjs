@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+const source=ts.transpileModule(fs.readFileSync('lib/byteplus-video.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const moduleValue={exports:{}};
+vm.runInNewContext(source,{module:moduleValue,exports:moduleValue.exports,require:name=>{if(name.includes('native-workflow-ledger')||name.includes('workflow-receiver'))return{};throw Error(name)},URL,process:{env:{}},fetch,crypto});
+const {bytePlusRequest,BYTEPLUS_VIDEO_MODEL}=moduleValue.exports;
+const payload=bytePlusRequest({prompt:'测试首帧续镜',imageUrls:['https://assets.example/first.png','https://assets.example/ref.png'],duration:15,ratio:'9:16',resolution:'1080p'},'https://tk.example/api/byteplus/callback?id=x&token=y');
+assert.equal(payload.model,BYTEPLUS_VIDEO_MODEL);assert.equal(payload.duration,15);assert.equal(payload.ratio,'9:16');assert.equal(payload.resolution,'1080p');assert.equal(payload.output_format,'mp4');assert.equal(payload.callback_url.startsWith('https://tk.example/'),true);assert.equal(payload.content[1].role,'first_frame');assert.equal('role'in payload.content[2],false);
+const clamped=bytePlusRequest({prompt:'x',duration:99,ratio:'bad',resolution:'4k'},'https://tk.example/callback');assert.equal(clamped.duration,30);assert.equal(clamped.ratio,'adaptive');assert.equal(clamped.resolution,'720p');
+assert.throws(()=>bytePlusRequest({prompt:'x',imageUrls:['http://unsafe.example/a.png']},'https://tk.example/callback'),/HTTPS/);assert.throws(()=>bytePlusRequest({prompt:'  '},'https://tk.example/callback'),/不能为空/);
+console.log('PASS: BytePlus Seedance 2.5 payload uses official model, first-frame role, 4-30s limits, supported resolution/ratio, MP4 and callback. No live generation.');

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {patchStoryboardReturns} from '../scripts/patch-storyboard-returns.mjs';
+const source=fs.readFileSync('scripts/native-client/original/irriYVbL.js','utf8');
+const result=patchStoryboardReturns(source);
+assert.equal((result.match(/ks\.shotVideos/g)||[]).length,2);
+assert.ok(result.includes('clearTimeout(timer);stop?.()'));
+assert.ok(!result.includes('}),Is("video-generated")},onBalanceRefresh:mv'));
+assert.ok(!fs.readFileSync('lib/native-workflow-bridge.ts','utf8').includes('location.reload'));
+assert.throws(()=>patchStoryboardReturns(source.replace('ks=e,ws=nt','changed')),/boundary/);
+console.log('PASS: storyboard media uses reactive returns; no completion page/parent reload; route watcher is disposed.');

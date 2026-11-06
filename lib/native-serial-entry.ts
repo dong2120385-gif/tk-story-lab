@@ -1,0 +1,4 @@
+export function installSerialEntry(){
+ function mount(){const episode=location.pathname.match(/\/episodes\/(\d+)\/studio/)?.[1];if(!episode)return;const existing=document.getElementById('tk-serial-entry') as HTMLAnchorElement|null;if(existing){existing.href='/auto-generation?episodeId='+episode;return}const bulk=[...document.querySelectorAll('button')].find(b=>b.textContent?.trim()==='批量生成');if(!bulk)return;const a=document.createElement('a');a.id='tk-serial-entry';a.textContent='自动逐镜';a.href='/auto-generation?episodeId='+episode;a.target='_blank';a.rel='noopener';a.style.cssText='color:#d4f874;font-size:13px;padding:8px;border:1px solid #535f34;border-radius:6px;margin-left:8px;white-space:nowrap';bulk.insertAdjacentElement('afterend',a)}
+ let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;mount()})}});observer.observe(document.body,{childList:true,subtree:true});mount();
+}

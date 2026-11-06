@@ -1,0 +1,1 @@
+import{_ as s}from"./DL7yPW8l.js";import{c as a,o,b as n}from"./DNfsPqwZ.js";import"./CMRyPj8J.js";const t={class:"loading-container"};const r=s({},[["render",function(s,r){return o(),a("div",t,r[0]||(r[0]=[n("div",{class:"loading-spinner"},null,-1),n("p",{class:"loading-text"},"加载中...",-1)]))}],["__scopeId","data-v-be0c91f4"]]);export{r as default};

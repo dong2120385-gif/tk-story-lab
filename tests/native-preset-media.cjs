@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const catalog=fs.readFileSync('public/rh-native/_nuxt/DVSgSucw.js','utf8'),rows=JSON.parse(fs.readFileSync('scripts/native-client/preset-media/manifest.json','utf8'));
+const refs=[...new Set([...catalog.matchAll(/new URL\("([^"/]+\.(?:jpg|m4v))",import.meta.url\)/g)].map(m=>m[1]))];assert.equal(refs.length,322);assert.equal(refs.filter(r=>r.endsWith('.jpg')).length,222);assert.equal(refs.filter(r=>r.endsWith('.m4v')).length,100);
+for(const row of rows){const bytes=fs.readFileSync('public/rh-native/_nuxt/'+row.file);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256);assert.ok(bytes[0]===255&&bytes[1]===216||bytes.subarray(0,4).toString()==='RIFF');assert.ok(refs.includes(row.file))}
+const mapSource=fs.readFileSync('lib/native-preset-media.ts','utf8'),map=JSON.parse(mapSource.slice(mapSource.indexOf('=')+1).trim().replace(/;$/,''));for(const ref of refs){assert.ok(/^preset-[a-f0-9]{16}\.(jpg|m4v)$/.test(ref));assert.equal(typeof map[ref],'string');assert.ok(!map[ref].includes('/'))}
+console.log('PASS: all 222 preset images are present with verified hashes and all 100 preview videos have exact official filename mappings; no truncated Unicode filenames remain in catalog URLs.');

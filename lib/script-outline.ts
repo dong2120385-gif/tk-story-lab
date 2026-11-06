@@ -1,0 +1,4 @@
+export type ScriptOutline={sceneId:string;title:string;lineStart:number;lineEnd:number};
+export function normalizedScript(value:string){return value.replace(/\r\n?/g,"\n")}
+export function validOutline(content:string,outline:ScriptOutline[]){const count=normalizedScript(content).split("\n").length;let end=0;for(const item of outline){if(!Number.isInteger(item.lineStart)||!Number.isInteger(item.lineEnd)||item.lineStart!==end||item.lineEnd<=item.lineStart||item.lineEnd>count)return false;end=item.lineEnd}return outline.length>0&&end===count}
+export function scriptSelection(content:string,item:ScriptOutline){const lines=normalizedScript(content).split("\n"),start=lines.slice(0,item.lineStart).reduce((sum,line)=>sum+line.length+1,0),end=lines.slice(0,item.lineEnd).join("\n").length;return{start,end}}

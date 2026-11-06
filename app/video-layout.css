@@ -1,0 +1,109 @@
+/* Keep every generated frame visible. Landscape and portrait sources preserve
+   their native ratio and use letterboxing instead of cropping. */
+.board-preview {
+  min-width: 0;
+  padding: 24px 24px 0;
+}
+
+.board-preview > div {
+  width: 100%;
+  height: calc(100% - 72px);
+  min-height: 260px;
+  max-height: 620px;
+  overflow: hidden;
+  background: #000;
+}
+
+.board-preview > .video-preview-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.board-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+}
+
+.board-preview .preview-video {
+  flex: 0 1 auto;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.library-media {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+}
+
+@media (max-width: 800px) {
+  .library-media { height: 300px; }
+}
+
+/* Allow post-processing controls below the preview to remain reachable. */
+.board-work > .board-preview { min-height: 0; max-height: 100%; overflow-y: auto; padding-bottom: 16px; }
+
+.board-preview nav button:not(:disabled) { color: #ddd; cursor: pointer; }
+.board-preview nav button[title^="处理当前成片音轨"] { color: #cfff00; border-color: #708900; }
+@media (min-width: 1000px) and (max-width: 1550px) {
+  .board-work:has(.sound-optimization) { grid-template-columns: 260px minmax(400px, 1fr) 320px; }
+  .board-work:has(.sound-optimization) > .board-editor { margin: 18px 12px; }
+  .board-work:has(.sound-optimization) > .board-preview { display: block; padding: 20px 12px; }
+  .board-work:has(.sound-optimization) + .shot-timeline { left: 260px; }
+}
+
+.h3-duration-control { display: inline-flex; align-items: center; gap: 6px; color: #ddd; white-space: nowrap; }
+.h3-duration-control select { min-width: 72px; }
+
+.board-editor { grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+.board-editor > header, .board-editor > footer { flex-wrap: wrap; }
+.board-editor > footer > select, .board-editor > footer .tail-frame, .board-editor > footer .h3-duration-control { flex-shrink: 0; }
+.board-editor > footer .tail-frame { white-space: nowrap; }
+.library-card-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 12px 14px; } .library-card-actions a { padding:0!important; margin:0!important; } .library-card-actions button { margin-left:auto; color:#f4b5ae; background:#30211f; border:1px solid #70413a; border-radius:6px; padding:6px 12px; cursor:pointer; } .library-card-actions button[aria-label^="恢复素材"] { color:#cfff00; border-color:#647923; background:#202710; }
+.assets-page .library-grid .library-card-actions button { display:inline-flex; align-items:center; } .assets-page .library-grid button.public-library-group { display:block; } .library-card-actions a { color:#c9ff00; font-size:11px; text-decoration:none; }
+
+.toolbox .model-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.toolbox .model-row select { max-width:100%; min-width:0; }
+.toolbox .model-row label { display:flex; align-items:center; gap:8px; color:#ddd; }
+.toolbox .model-row small { color:#92999f; font-size:11px; line-height:1.5; }
+.toolbox .tool-controls > textarea { height:clamp(100px,18vh,180px); } .toolbox .workflow-badge small { display:none; } .toolbox .tool-controls .generate:not(:disabled) { background:#cfff00; color:#111; cursor:pointer; }
+
+.toolbox .queue-stop { width:100%; margin-top:10px; padding:9px; border:1px solid #665c38; border-radius:8px; background:#282314; color:#f0d58b; cursor:pointer; }
+.toolbox { height:100dvh; display:flex; flex-direction:column; }
+.toolbox > .topbar,.toolbox > .tool-head { flex-shrink:0; }
+.toolbox .tool-layout { flex:1; height:auto; min-height:0; }
+.toolbox .tool-canvas { min-width:0; min-height:0; overflow:hidden; display:grid; grid-template-rows:minmax(0,1fr) auto; place-items:stretch; }
+.toolbox .tool-preview { min-width:0; min-height:0; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; overflow:hidden; }
+.toolbox .result-video { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; }
+.toolbox .shot-strip { position:static; height:auto; min-height:80px; padding:16px 20px; border-radius:16px 16px 0 0; overflow-x:auto; align-items:center; flex-shrink:0; }
+.toolbox .shot-strip > button { flex-shrink:0; max-width:280px; overflow-wrap:anywhere; }
+.toolbox .shot-strip .add-shot { width:auto; }
+@media(max-width:640px) {
+ .toolbox { height:auto; min-height:100dvh; overflow:visible; }
+ .toolbox .tool-layout { display:flex; flex-direction:column; }
+ .toolbox .tool-canvas { height:70dvh; min-height:320px; flex:none; }
+ .toolbox .tool-preview { padding:12px; }
+ .toolbox .history { display:none; }
+}
+
+ .toolbox .pavo-entry { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 16px; padding:13px 14px; box-sizing:border-box; width:100%; border:1px solid #6b8528; border-radius:10px; background:#222e0b; color:#d6ff46; text-decoration:none; }
+.toolbox .pavo-entry b { display:block; font-size:14px; font-weight:600; }
+.toolbox .pavo-entry small { display:block; margin-top:4px; color:#9daa7e; font-size:10px; }
+.toolbox .pavo-entry strong { font-size:24px; line-height:1; }
+.toolbox .pavo-entry:hover { background:#304011; border-color:#cfff00; }
+.toolbox .pavo-entry:focus-visible { outline:2px solid #cfff00; outline-offset:3px; }

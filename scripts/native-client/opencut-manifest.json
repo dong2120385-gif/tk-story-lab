@@ -1,0 +1,137 @@
+{
+  "mode": "public static GET only; no auth/browser/runtime execution or generation",
+  "resources": [
+    {
+      "file": "work/official-client-prototype/opencut-source/index.html",
+      "servePath": "/story-opencut/index.html",
+      "url": "https://story.runninghub.ai/story-opencut/index.html",
+      "bytes": 502,
+      "sha256": "22af0df030e25c946240fbe237809fe47d4b2089fe350d7dd590c4c5d02dcc89"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/bootstrap.js",
+      "servePath": "/story-opencut/bootstrap.js",
+      "url": "https://story.runninghub.ai/story-opencut/bootstrap.js",
+      "bytes": 2205,
+      "sha256": "c8e50c03e3b34b26a47449f4b78b61c88c6e62ed1b8327cdebb8cecc57dd7a72"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/runtime.js",
+      "servePath": "/story-opencut/runtime.js",
+      "url": "https://story.runninghub.ai/story-opencut/runtime.js",
+      "bytes": 19925,
+      "sha256": "62a265f8255ca2f92130620f5076195590fa8b3aaca904ed36e9a74f6fefe25c"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/styles.js",
+      "servePath": "/story-opencut/styles.js",
+      "url": "https://story.runninghub.ai/story-opencut/styles.js",
+      "bytes": 14262,
+      "sha256": "ea9720526e8ebd7fab443fba8748c7b37bbd696b5e6a586197a6bad1dfa65e5f"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/build.js",
+      "servePath": "/story-opencut/build.js",
+      "url": "https://story.runninghub.ai/story-opencut/build.js",
+      "bytes": 7791,
+      "sha256": "ba14bbe79bd0c13fd39374fe939dae65d939a2a2440cc165d3cc4e674e13818b"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/state.js",
+      "servePath": "/story-opencut/state.js",
+      "url": "https://story.runninghub.ai/story-opencut/state.js",
+      "bytes": 2518,
+      "sha256": "1af03f889b197a6a88a246ec99738f5364575341501304d0c4148d3df8860638"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/library.js",
+      "servePath": "/story-opencut/library.js",
+      "url": "https://story.runninghub.ai/story-opencut/library.js",
+      "bytes": 4794,
+      "sha256": "90acf61f55ac57a141e23e05b0d92e179a1256bd61df14668ab508a3a94d2393"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/assets/index-CTfB2_56.js",
+      "servePath": "/story-opencut-assets/assets/index-CTfB2_56.js",
+      "url": "https://story.runninghub.ai/story-opencut-assets/assets/index-CTfB2_56.js",
+      "bytes": 1579133,
+      "sha256": "ee6d763f5212447286e76543d50a3f1d2d9edbd41762ddbcf6792713aaf4623e"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/assets/index-RYhyYsLZ.css",
+      "servePath": "/story-opencut-assets/assets/index-RYhyYsLZ.css",
+      "url": "https://story.runninghub.ai/story-opencut-assets/assets/index-RYhyYsLZ.css",
+      "bytes": 112777,
+      "sha256": "0cd901c9ec7058b548f37f5c255560f957fa8992a81450563fb0dc481ea2bdb2"
+    },
+    {
+      "file": "work/official-client-prototype/opencut-source/assets/index-BuWix_DH.js",
+      "servePath": "/story-opencut-assets/assets/index-BuWix_DH.js",
+      "url": "https://story.runninghub.ai/story-opencut-assets/assets/index-BuWix_DH.js",
+      "bytes": 1269,
+      "sha256": "10a1c91c57425cfa19d6fa082311e157a1b2a730cb6218b859690c41d3f8689f"
+    }
+  ],
+  "mainBundleShaMatchesOfficialBuild": true,
+  "unavailableOptional": [
+    {
+      "url": "https://story.runninghub.ai/story-opencut-assets/countries.json",
+      "status": 401
+    },
+    {
+      "url": "https://story.runninghub.ai/story-opencut-assets/fonts/font-atlas.json",
+      "status": 401
+    }
+  ],
+  "optionalPatterns": [
+    "/story-opencut-assets/fonts/font-chunk-{N}.avif (font-atlas-derived N; not downloaded)",
+    "/story-opencut-assets/flags/{countryCode}.svg (countries-derived; not downloaded)",
+    "/story-opencut-assets/effects/preview.jpg (referenced by Image.src; not downloaded)",
+    "https://fonts.googleapis.com/css2 (font feature; external)",
+    "https://api.iconify.design / api.simplesvg.com / api.unisvg.com (icon library; external)"
+  ],
+  "messageEvidence": [
+    {
+      "file": "runtime.js",
+      "start": 2447,
+      "end": 2848,
+      "source": "function libraryRequest(path, body) {\n    const requestId = crypto.randomUUID();\n    return new Promise((resolve, reject) => {\n        const timeout = setTimeout(() => { requests.delete(requestId); reject(new Error('Story assets request timed out')); }, 30_000);\n        requests.set(requestId, { resolve, reject, timeout });\n        post('story:library-request', { requestId, path, body });\n    });\n}"
+    },
+    {
+      "file": "runtime.js",
+      "start": 11266,
+      "end": 15043,
+      "source": "async function render({ destination, options, done = () => {} }) {\n        if (locked || phase !== 'ready' || !state.initialized) throw new Error('Editor is not ready');\n        const target = destination === 'download' ? 'download' : 'story';\n        const context = bindStoryExport(state, projectKey, target);\n        locked = true; phase = 'rendering';\n        post('story:export-started', { context });\n        let handlePromise;\n        const oneFile = Number(Boolean(options.exportVideo)) + Number(Boolean(options.exportAudio)) === 1;\n        // Invoke the picker before the first await, while the click still has transient user activation.\n        update(rememberStoryExport(target === 'story' ? supersedeUnconfirmedStoryExports(state, context) : state,\n            context, { stage: 'rendering' }));\n        try {\n            if (target === 'download' && oneFile && typeof window.showSaveFilePicker === 'function') {\n                const ext = options.exportVideo ? String(options.format || 'mp4') : String(options.audioFormat || 'wav');\n                handlePromise = window.showSaveFilePicker({ suggestedName: `${exportName}.${ext}` });\n            }\n            const handle = handlePromise ? await handlePromise : null;\n            await save();\n            if (state.snapshotId !== context.exportSnapshotId) throw new Error('Project changed while preparing export; retry');\n            const result = await editor.project.export({ options });\n            if (result.cancelled) throw new DOMException('Export cancelled', 'AbortError');\n            if (!result.success || !result.artifacts?.length) throw new Error(result.error || 'Export failed');\n            const files = helpers.files({ artifacts: result.artifacts, baseFilename: exportName });\n            if (!files.length || files.some(file => file.size <= 0)) throw new Error('Empty export');\n            if (target === 'download') {\n                if (handle) {\n                    const writable = await handle.createWritable();\n                    try { await writable.write(files[0]); await writable.close(); }\n                    catch (error) { await writable.abort().catch(() => {}); throw error; }\n                    const settled = await settle(context);\n                    post('story:download-saved', { context, ...settled });\n                } else {\n                    update(rememberStoryExport(state, context, { stage: 'confirm-download', filenames: files.map(file => file.name) }));\n                    await save();\n                    // Multiple automatic downloads are blocked by Chrome. The host retains both\n                    // artifacts and exposes a separate user-clicked download link for each file.\n                    if (files.length === 1) download(files);\n                    post('story:download-confirm', { context, filenames: files.map(file => file.name),\n                        files: files.length > 1 ? files : undefined });\n                }\n            } else {\n                update(rememberStoryExport(state, context, { stage: 'uploading' }));\n                await save();\n                post('story:export-ready', { context, files });\n                phase = 'uploading';\n            }\n            done();\n        } catch (error) {\n            if (state.pending[context.exportRequestId]?.stage === 'rendering') {\n                update(forgetStoryExport(state, context.exportRequestId));\n            }\n            post('story:export-error', { context, cancelled: error?.name === 'AbortError', error: 'Export or file save failed' });\n            await save().catch(() => {});\n        } finally {\n            editor.project.clearExportState();\n            if (phase !== 'uploading') { phase = 'ready'; locked = false; }\n            report();\n        }\n    }"
+    },
+    {
+      "file": "runtime.js",
+      "start": 15100,
+      "end": 18049,
+      "source": "handler = async event => {\n        if (!isParent(event) || event.data?.type !== 'story:command') return;\n        const { requestId, op, context, details } = event.data.data || {};\n        try {\n            if (context && (context.editorProjectKey !== projectKey || !state.pending[context.exportRequestId]\n                || state.pending[context.exportRequestId].exportSnapshotId !== context.exportSnapshotId)) {\n                throw new Error('Mismatched export context');\n            }\n            let result;\n            if (op === 'state') result = { state, phase };\n            else if (op === 'flush') {\n                if (details?.lockCurrent) { closeLock = requestId; locked = true; phase = 'saving'; }\n                const savedRevision = await save();\n                if (savedRevision !== state.snapshotId) throw new Error('Project changed while saving; retry');\n                result = { state };\n            }\n            else if (op === 'pending') {\n                const previous = state.pending[context.exportRequestId];\n                update(rememberStoryExport(state, context, details));\n                try { await save(); }\n                catch (error) {\n                    const pending = { ...state.pending };\n                    if (previous) pending[context.exportRequestId] = previous;\n                    else delete pending[context.exportRequestId];\n                    update({ ...state, pending }); report('error');\n                    throw error;\n                }\n                result = { state };\n            }\n            else if (op === 'settle') {\n                result = await settle(context);\n                locked = Boolean(result.current && details?.lockCurrent);\n                phase = locked ? 'uploading' : 'ready';\n            }\n            else if (op === 'lock') { locked = true; phase = 'uploading'; result = { state }; }\n            else if (op === 'release') { closeLock = null; phase = 'ready'; locked = false; result = { state }; }\n            else if (op === 'discard') { update(forgetStoryExport(state, context.exportRequestId)); await save(); result = { state }; }\n            else if (op === 'cancel') { editor.project.cancelExport(); result = {}; }\n            else if (op === 'render-shot' && mode === 'shot') {\n                await render({ destination: 'story', options: { ...helpers.defaults, format: 'mp4',\n                    fps: active()?.settings.fps || 30, exportVideo: true, exportAudio: false,\n                    includeAudioInVideo: true, addCoverToHead: false } });\n                result = { state };\n            } else throw new Error('Unsupported Story command');\n            post('story:response', { requestId, result });\n        } catch {\n            if (op === 'flush' && closeLock === requestId) { closeLock = null; locked = false; phase = 'ready'; }\n            post('story:response', { requestId, error: 'Story project operation failed' });\n        }\n    }"
+    },
+    {
+      "file": "state.js",
+      "start": 90,
+      "end": 284,
+      "source": "function newStoryState(snapshotId = crypto.randomUUID(), initialized = false, dirty = false) {\n    return { version: 1, snapshotId, initialized, dirty, exportedSnapshotId: null, pending: {} };\n}"
+    },
+    {
+      "file": "state.js",
+      "start": 293,
+      "end": 413,
+      "source": "function changeStoryState(state, snapshotId = crypto.randomUUID()) {\n    return { ...state, snapshotId, dirty: true };\n}"
+    },
+    {
+      "file": "state.js",
+      "start": 422,
+      "end": 727,
+      "source": "function bindStoryExport(state, editorProjectKey, destination, exportRequestId = crypto.randomUUID()) {\n    if (!state.initialized) throw new Error('Editor import is not complete');\n    return { editorProjectKey, exportSnapshotId: state.snapshotId, exportRequestId, destination, createdAt: Date.now() };\n}"
+    },
+    {
+      "file": "state.js",
+      "start": 1721,
+      "end": 2465,
+      "source": "function settleStoryExport(state, context, currentProjectKey) {\n    const pending = state.pending[context.exportRequestId];\n    if (!pending || pending.editorProjectKey !== context.editorProjectKey\n        || pending.exportSnapshotId !== context.exportSnapshotId\n        || pending.destination !== context.destination) {\n        return { state, current: false, settled: false };\n    }\n    const current = currentProjectKey === context.editorProjectKey\n        && state.snapshotId === context.exportSnapshotId;\n    const next = forgetStoryExport(state, context.exportRequestId);\n    if (current) {\n        next.dirty = false;\n        next.exportedSnapshotId = context.exportSnapshotId;\n    }\n    return { state: next, current, settled: true };\n}"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{d as a,u as s,c as o,o as e,t,a as r}from"./DNfsPqwZ.js";import{_ as c}from"./DL7yPW8l.js";import"./CMRyPj8J.js";const p={class:"step-placeholder"},d=c(a({__name:"StepPlaceholder",setup(a){const{t:c}=s();return(a,s)=>(e(),o("div",p,t(r(c)("AiComic.RepaintPlaceholderComingSoon")),1))}}),[["__scopeId","data-v-547bc451"]]);export{d as default};

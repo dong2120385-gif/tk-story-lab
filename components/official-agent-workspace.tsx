@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {mountOfficialCanvasAgent} from '@/lib/official-canvas-agent';
+export function OfficialAgentWorkspace({episodeId}:{episodeId?:string}){const root=useRef<HTMLDivElement>(null);useEffect(()=>{if(!root.current)return;return mountOfficialCanvasAgent(root.current,{initialOpen:true,getContext:async()=>{if(!episodeId)throw Error('请从已保存分镜页打开，以绑定当前分集。');const response=await fetch('/api/runninghub/official-agent/context?episodeId='+encodeURIComponent(episodeId),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(20000)}),value=await response.json();if(!response.ok)throw Error(value.error||'分镜读取失败');return value}})},[episodeId]);return <main style={{minHeight:'100vh',background:'#121617',color:'#eee',padding:24}}><h1>RU 分镜 Agent</h1><p>直接读取当前分集 · 修改对比 · 写回与撤销</p><a href="/projects" style={{color:'#d9ff86'}}>返回我的项目</a><div ref={root}/></main>}

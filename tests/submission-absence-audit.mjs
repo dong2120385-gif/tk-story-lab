@@ -1,0 +1,10 @@
+import fs from 'node:fs';import ts from 'typescript';import assert from 'node:assert/strict';
+const code=ts.transpileModule(fs.readFileSync('lib/submission-absence-audit.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const {validateAbsentSubmission:v}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const now=Date.now(),record={status:'UNKNOWN',submissionStage:'CREATE_REQUESTED',createdAt:new Date(now-20*60000).toISOString()},job={},audit={source:'runninghub-task-bill',accountId:'123',workflowId:'2111873804908716033',noMatchingTask:true,allStatuses:true,allSources:true,checkedAt:new Date(now).toISOString(),rangeStart:new Date(now-86400000).toISOString(),rangeEnd:new Date(now+10000).toISOString(),latestTaskId:'2118256615072423937',totalRecords:122};
+v(record,job,audit,'123',now);
+for(const changed of [{taskId:'2118256615072423937'},{status:'RUNNING'},{createdAt:new Date(now-1000).toISOString()}])assert.throws(()=>v({...record,...changed},job,audit,'123',now));
+for(const changed of [{taskId:'2118256615072423937'},{callback:{event:'TASK_END'}}])assert.throws(()=>v(record,{...job,...changed},audit,'123',now));
+for(const changed of [{accountId:'456'},{allStatuses:false},{noMatchingTask:false},{checkedAt:new Date(now-11*60000).toISOString()},{rangeEnd:new Date(now-60000).toISOString()}])assert.throws(()=>v(record,job,{...audit,...changed},'123',now));
+assert.throws(()=>v(record,null,audit,'123',now));
+console.log('PASS: complete audit accepted; live/task/callback/recent/wrong-account/stale/incomplete audits rejected.');

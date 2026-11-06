@@ -1,0 +1,6 @@
+{
+  "source": "https://www.runninghub.cn/call-api/api-detail/2102407820434608129",
+  "verifiedAt": "2026-10-21",
+  "endpoint": "/openapi/v2/rhart-video/minimax-h3-rh-enhanced/ref2va",
+  "parameters": ["prompt", "aspectRatio", "resolution", "duration", "refImage1", "refImage2", "refImage3", "refImage4", "refImage5", "refImage6", "refImage7", "refImage8", "refImage9", "refVideo1", "refVideo2", "refVideo3", "driveAudio", "audioMode", "refAudio1", "refAudio2", "refAudio3", "refVideoAudio1", "refVideoAudio2", "webhookUrl"]
+}

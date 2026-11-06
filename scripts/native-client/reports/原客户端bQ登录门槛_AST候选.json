@@ -1,0 +1,454 @@
+{
+  "scope": "work/tk-site-update-20261019/public/rh-native/_nuxt",
+  "mode": "read-only; candidates only; no source mutation or requests",
+  "offsetUnit": "UTF-16 string offsets; end exclusive",
+  "scan": {
+    "jsFiles": 181,
+    "parseErrors": []
+  },
+  "policy": {
+    "IO": "Keep IO returning empty string. Never return userId, boolean, JWT placeholder or fabricated token.",
+    "preferredGate": "tkNativeSession.isLogin",
+    "bootstrap": "BV (export ah) isLogin is computed from reactive userInfo.id AND window.__TK_NATIVE__.authenticated; native session must already be owner-validated and setUserInfo applied.",
+    "authorization": "Use same-origin authenticated server bridge only. No browser bearer credential. SSE and token-bearing external iframe are not boolean gate patches."
+  },
+  "files": [
+    {
+      "file": "130M-Xpv.js",
+      "sha256": "f3e0e075f674339c5540540c918fa2b88c9594d2284e4c1809e9fa61de79c2f9",
+      "imports": [
+        {
+          "start": 1327,
+          "end": 1472,
+          "source": "import{j as e,cs as t,ak as a,be as l,bQ as i,aP as o,dN as r,gq as c,s,R as n,gr as u,gs as d,i as v,cp as p,gt as m,_ as b}from\"./DL7yPW8l.js\";"
+        }
+      ],
+      "bQAliases": [
+        "i"
+      ],
+      "importPrerequisite": {
+        "existing": {
+          "type": "ImportDeclaration",
+          "start": 1327,
+          "end": 1472,
+          "source": "import{j as e,cs as t,ak as a,be as l,bQ as i,aP as o,dN as r,gq as c,s,R as n,gr as u,gs as d,i as v,cp as p,gt as m,_ as b}from\"./DL7yPW8l.js\";",
+          "sha256": "df06c08905d17bcb30982c97d06d41b2101406a1aa0aeeba6444bde629bd4417"
+        },
+        "insertSpecifier": "ah as tkNativeUserStore",
+        "note": "Prefer AST add specifier; do not text-match arbitrary ah elsewhere."
+      },
+      "setupPrerequisites": [
+        {
+          "nodeType": "ObjectMethod",
+          "start": 6001,
+          "end": 39234,
+          "insertOffset": 6010,
+          "insert": "const tkNativeSession=tkNativeUserStore();",
+          "prefix": "setup(b){"
+        }
+      ]
+    },
+    {
+      "file": "BenXGEXY.js",
+      "sha256": "ad2ef166625564a750336856f213e943590b673431e7c2c6457f42a5402870d0",
+      "imports": [
+        {
+          "start": 56,
+          "end": 169,
+          "source": "import{bK as r,c5 as a,d as o,cc as n,bQ as i,aP as s,cB as c,cC as d,cD as u,cE as l,_ as p}from\"./DL7yPW8l.js\";"
+        }
+      ],
+      "bQAliases": [
+        "i"
+      ],
+      "importPrerequisite": {
+        "existing": {
+          "type": "ImportDeclaration",
+          "start": 56,
+          "end": 169,
+          "source": "import{bK as r,c5 as a,d as o,cc as n,bQ as i,aP as s,cB as c,cC as d,cD as u,cE as l,_ as p}from\"./DL7yPW8l.js\";",
+          "sha256": "27198c6bcdccab68b8ecc9a079eace38e7f8c492fccf0bd6d15aa253de8afa48"
+        },
+        "insertSpecifier": "ah as tkNativeUserStore",
+        "note": "Prefer AST add specifier; do not text-match arbitrary ah elsewhere."
+      },
+      "setupPrerequisites": [
+        {
+          "nodeType": "ObjectMethod",
+          "start": 4057,
+          "end": 8405,
+          "insertOffset": 4066,
+          "insert": "const tkNativeSession=tkNativeUserStore();",
+          "prefix": "setup(p){"
+        }
+      ]
+    },
+    {
+      "file": "BmmuuhpE.js",
+      "sha256": "33418b984efa3842ca864082cd97e33f691998d24a5c27be07da4c54bb77e16f",
+      "imports": [
+        {
+          "start": 1716,
+          "end": 1907,
+          "source": "import{b$ as e,c0 as a,c1 as t,c2 as o,c3 as i,i as r,c4 as c,d as s,j as n,c5 as l,c6 as u,bQ as p,c7 as m,c8 as h,c9 as d,ca as v,cb as f,aP as _,cc as y,bd as j,_ as P}from\"./DL7yPW8l.js\";"
+        }
+      ],
+      "bQAliases": [
+        "p"
+      ],
+      "importPrerequisite": {
+        "existing": {
+          "type": "ImportDeclaration",
+          "start": 1716,
+          "end": 1907,
+          "source": "import{b$ as e,c0 as a,c1 as t,c2 as o,c3 as i,i as r,c4 as c,d as s,j as n,c5 as l,c6 as u,bQ as p,c7 as m,c8 as h,c9 as d,ca as v,cb as f,aP as _,cc as y,bd as j,_ as P}from\"./DL7yPW8l.js\";",
+          "sha256": "cd701a690233c81cf554cece1024dea4541bd681f15d9ecd5fe70920f2625db0"
+        },
+        "insertSpecifier": "ah as tkNativeUserStore",
+        "note": "Prefer AST add specifier; do not text-match arbitrary ah elsewhere."
+      },
+      "additionalRemovalCandidate": {
+        "type": "VariableDeclarator",
+        "start": 4888,
+        "end": 4910,
+        "source": "he=u(\"Rh-Accesstoken\")",
+        "sha256": "91766cc289fcfa9699fc442c3f127523406feb7677c4ba6fc847f268ce35115d",
+        "action": "Remove this declarator AST-aware after replacing de; remove only its adjacent declaration comma as needed. This prevents unused cookie reader initialization.",
+        "precondition": "Verify binding he has no remaining references after de replacement; c6 as u / c7 as m and bQ as p imports may be removed only after unused binding check."
+      },
+      "setupPrerequisites": [
+        {
+          "nodeType": "ObjectMethod",
+          "start": 3696,
+          "end": 9295,
+          "insertOffset": 3705,
+          "insert": "const tkNativeSession=tkNativeUserStore();",
+          "prefix": "setup(e){"
+        }
+      ]
+    },
+    {
+      "file": "DL7yPW8l.js",
+      "sha256": "ad05f09e78f09b8c201d7371fa8cd35200b370ecdcafaff5eaedba0083491a02",
+      "imports": [],
+      "bQAliases": []
+    },
+    {
+      "file": "irriYVbL.js",
+      "sha256": "23c121fd88be0f1d711e0b915dcfac6fb15cf04398d55e61bb56685caab5e824",
+      "imports": [
+        {
+          "start": 3115,
+          "end": 3428,
+          "source": "import{bQ as e,hE as t,_ as a,h as i,F as o,a6 as n,al as l,hZ as r,h_ as s,dM as d,A as u,h$ as c,P as v,i0 as p,dj as h,i1 as g,di as m,W as b,bf as f,bg as y,gV as S,a0 as C,t as k,a4 as w,B as I,e as A,bh as _,i2 as x,i3 as E,M,bc as R,dC as P,bL as V,i4 as j,d0 as D,i as T,s as N,q as L}from\"./DL7yPW8l.js\";"
+        }
+      ],
+      "bQAliases": [
+        "e"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "file": "130M-Xpv.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 18712,
+        "end": 18715,
+        "source": "i()",
+        "sha256": "aa9fa000817dc5c032f26f9530936a862a96e815b813ee0aa301d92fbe883433"
+      },
+      "replace": {
+        "type": "CallExpression",
+        "start": 18712,
+        "end": 18715,
+        "source": "i()",
+        "sha256": "aa9fa000817dc5c032f26f9530936a862a96e815b813ee0aa301d92fbe883433"
+      },
+      "replacement": "tkNativeSession.isLogin",
+      "reason": "Boolean login gate",
+      "context": {
+        "type": "IfStatement",
+        "start": 18708,
+        "end": 18732,
+        "source": "if(!i())return void o();",
+        "sha256": "2630fac023fca2b9d8eae98bfa8698f5291bef8a74dd9115ec0253ceddbe8288"
+      },
+      "containingFunction": {
+        "type": "ArrowFunctionExpression",
+        "start": 18698,
+        "end": 19083
+      },
+      "prerequisite": "Add ah as tkNativeUserStore to existing main import and const tkNativeSession=tkNativeUserStore(); at component setup start, once per affected file. Confirm alias unused. Store already set from real owner bootstrap."
+    },
+    {
+      "file": "BenXGEXY.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 6133,
+        "end": 6136,
+        "source": "i()",
+        "sha256": "aa9fa000817dc5c032f26f9530936a862a96e815b813ee0aa301d92fbe883433"
+      },
+      "replace": {
+        "type": "CallExpression",
+        "start": 6133,
+        "end": 6136,
+        "source": "i()",
+        "sha256": "aa9fa000817dc5c032f26f9530936a862a96e815b813ee0aa301d92fbe883433"
+      },
+      "replacement": "tkNativeSession.isLogin",
+      "reason": "Boolean login gate",
+      "context": {
+        "type": "IfStatement",
+        "start": 6124,
+        "end": 6200,
+        "source": "if(W()&&!i())return s(),void(e===F&&(R.value=void 0,B.value=!0,U.value=!1));",
+        "sha256": "a94543df6f0d6fd963ff39f90e8e7463cbf9b72354c013c893d2540541521c8f"
+      },
+      "containingFunction": {
+        "type": "FunctionDeclaration",
+        "start": 5839,
+        "end": 6685
+      },
+      "prerequisite": "Add ah as tkNativeUserStore to existing main import and const tkNativeSession=tkNativeUserStore(); at component setup start, once per affected file. Confirm alias unused. Store already set from real owner bootstrap."
+    },
+    {
+      "file": "BmmuuhpE.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 4940,
+        "end": 4943,
+        "source": "p()",
+        "sha256": "a9a004b980905943733ba318235b0f18a4e1489bd84059c48d4ff87125f811f6"
+      },
+      "replace": {
+        "type": "VariableDeclarator",
+        "start": 4911,
+        "end": 5027,
+        "source": "de=A((()=>{const e=he.value||p();if(!e)return\"\";try{return m(e).sub||\"authenticated\"}catch{return\"authenticated\"}}))",
+        "sha256": "a6a5eb368f5f47fe885aee55fe558405819bd55ddd049e5cb71a6f818e47f6ba"
+      },
+      "replacement": "de=A(()=>tkNativeSession.isLogin?String(tkNativeSession.userInfo.id):\"\")",
+      "reason": "Reactive auth identity watch key, replacing cookie/JWT decode as one complete declarator; do not feed identity to bearer.",
+      "context": {
+        "type": "VariableDeclarator",
+        "start": 4928,
+        "end": 4943,
+        "source": "e=he.value||p()",
+        "sha256": "2200cc84ff38713f44f41b89a5320a4e265323dca9d5d9122c4b8b9618294800"
+      },
+      "containingFunction": {
+        "type": "ArrowFunctionExpression",
+        "start": 4917,
+        "end": 5025
+      },
+      "prerequisite": "Add ah as tkNativeUserStore to existing main import and const tkNativeSession=tkNativeUserStore(); at component setup start, once per affected file. Confirm alias unused. Store already set from real owner bootstrap."
+    },
+    {
+      "file": "BmmuuhpE.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 7077,
+        "end": 7080,
+        "source": "p()",
+        "sha256": "a9a004b980905943733ba318235b0f18a4e1489bd84059c48d4ff87125f811f6"
+      },
+      "replace": {
+        "type": "CallExpression",
+        "start": 7077,
+        "end": 7080,
+        "source": "p()",
+        "sha256": "a9a004b980905943733ba318235b0f18a4e1489bd84059c48d4ff87125f811f6"
+      },
+      "replacement": "tkNativeSession.isLogin",
+      "reason": "Boolean login gate",
+      "context": {
+        "type": "ObjectProperty",
+        "start": 7060,
+        "end": 7081,
+        "source": "hasToken:Boolean(p())",
+        "sha256": "1469417bacb284ebb40d531e7696d02e45405135189fa171ed1e7c5b08e34b19"
+      },
+      "containingFunction": {
+        "type": "ArrowFunctionExpression",
+        "start": 6279,
+        "end": 7626
+      },
+      "prerequisite": "Add ah as tkNativeUserStore to existing main import and const tkNativeSession=tkNativeUserStore(); at component setup start, once per affected file. Confirm alias unused. Store already set from real owner bootstrap."
+    },
+    {
+      "file": "BmmuuhpE.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 8033,
+        "end": 8036,
+        "source": "p()",
+        "sha256": "a9a004b980905943733ba318235b0f18a4e1489bd84059c48d4ff87125f811f6"
+      },
+      "replace": {
+        "type": "CallExpression",
+        "start": 8033,
+        "end": 8036,
+        "source": "p()",
+        "sha256": "a9a004b980905943733ba318235b0f18a4e1489bd84059c48d4ff87125f811f6"
+      },
+      "replacement": "tkNativeSession.isLogin",
+      "reason": "Boolean login gate",
+      "context": {
+        "type": "ConditionalExpression",
+        "start": 8033,
+        "end": 8081,
+        "source": "p()?te.push({path:ce.value}).catch((()=>{})):_()",
+        "sha256": "5151eadbf01b7a98dd00a4ce1c832a894f0b252c02dc54521a50d88b9ea54045"
+      },
+      "containingFunction": {
+        "type": "ArrowFunctionExpression",
+        "start": 8012,
+        "end": 8082
+      },
+      "prerequisite": "Add ah as tkNativeUserStore to existing main import and const tkNativeSession=tkNativeUserStore(); at component setup start, once per affected file. Confirm alias unused. Store already set from real owner bootstrap."
+    }
+  ],
+  "nonCandidates": [
+    {
+      "file": "DL7yPW8l.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 886943,
+        "end": 886947,
+        "source": "IO()",
+        "sha256": "3d3e559b240ed0654b3fe7e4a2e7b24882729eb0e97002bf667156a110e83ed1"
+      },
+      "container": {
+        "type": "FunctionDeclaration",
+        "start": 886914,
+        "end": 887694,
+        "source": "function QO(e=\"0\",t){const o=IO();if(!o)return{off:(e,t)=>{},on:(e,t)=>{}};if(!HO){const t=FO();let n,r;n=e||0,r=RO(`iframe${n}`+(new Date).getTime()),sessionStorage.setItem(\"clientIdGlobal\",r);const i=TO()?(rO||OO()).replace(\"https://\",\"\"):\"http:\"===window.location.protocol?OO(!0):window.location.host;HO=GI(`wss://${i}?token=${o}&workflowId=${n}&clientId=${r}&userId=${t}`,{forceNew:!0,transports:[\"websocket\"],reconnectionAttempts:100,reconnectionDelay:2e3}),window.RH_socket=HO,HO.io.on(\"reconnect\",(e=>{})),HO.on(\"connect\",(()=>{})),HO.io.on(\"reconnect_attempt\",(e=>{})),HO.io.on(\"reconnect_error\",(e=>{})),HO.on(\"connect_error\",(e=>{})),HO.on(\"reconnect_failed\",(()=>{})),HO.on(\"disconnect\",(e=>{\"io client disconnect\"===e&&HO.connect()})),HO.on(\"error\",(e=>{}))}return HO}",
+        "sha256": "42dc225f1f8ef8f465e910c55f6e9666751462dce05789224a7321e11137a36d"
+      },
+      "reason": "QO uses token to build cross-origin websocket/iframe URL. Keep disabled; not a login gate."
+    },
+    {
+      "file": "irriYVbL.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 8389,
+        "end": 8392,
+        "source": "e()",
+        "sha256": "460562a3c6258306fd4cee013a860adbbddea810094ff03963a1fb190565a22a"
+      },
+      "container": {
+        "type": "FunctionDeclaration",
+        "start": 8285,
+        "end": 9342,
+        "source": "async function Da(a,i){if(\"function\"!=typeof fetch||\"undefined\"==typeof TextDecoder)return null;const o=e();if(!o)return null;const n=new URL(\"/aivideo/episodes/job/stream\",t()||window.location.origin);n.searchParams.set(\"jobId\",a);const l={Accept:\"text/event-stream\",Authorization:`Bearer ${o}`},r=localStorage.getItem(\"currentTeamId\");r&&\"0\"!==r&&\"null\"!==r&&(l[\"X-Team-Id\"]=r);let s=null;try{const e=await fetch(n.toString(),{headers:l,signal:i,credentials:\"include\"});if(!e.ok||!e.body)return null;s=e.body.getReader();const t=new TextDecoder;let a=\"\";for(;;){const{value:e,done:i}=await s.read();if(i)return null;a+=t.decode(e,{stream:!0});let o=a.indexOf(\"\\n\\n\");for(;o>=0;){const e=a.slice(0,o);a=a.slice(o+2),o=a.indexOf(\"\\n\\n\");let t=\"message\";const i=[];for(const a of e.split(\"\\n\"))a.startsWith(\"event:\")?t=a.slice(6).trim():a.startsWith(\"data:\")&&i.push(a.slice(5).trimStart());if(\"error\"===t)return null;if(\"status\"!==t&&\"snapshot\"!==t)continue;const n=ja(i.join(\"\\n\"));if(n)return n}}}catch{return null}finally{try{await(s?.cancel())}catch{}}}",
+        "sha256": "77ee3db3f07e3e8d5f089e22599dbc53eca323baeb7dce0c2de5e010d7c8cb08"
+      },
+      "reason": "Real bearer token use for /episodes/job/stream SSE. Keep inert when IO empty; enable only with separately verified same-origin stream proxy and no Authorization header. Never substitute boolean/userId."
+    }
+  ],
+  "shadowedCalls": [
+    {
+      "file": "irriYVbL.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 103354,
+        "end": 103359,
+        "source": "e(!0)",
+        "sha256": "4ac2380f6db48c106a827030008e08d1c98b6bd37d502188bb274e0c13a5b6df"
+      },
+      "shadowingFunction": {
+        "type": "ObjectMethod",
+        "start": 25917,
+        "end": 233732,
+        "parameters": [
+          "e",
+          "{expose:t,emit:a}"
+        ]
+      },
+      "reason": "Local function parameter shadows imported bQ alias; do not patch."
+    },
+    {
+      "file": "irriYVbL.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 103373,
+        "end": 103378,
+        "source": "e(!1)",
+        "sha256": "b1a882eba56bc4efb4c95fc4fa615a4ecca69f1f1ce4bd2893157a5844b9506f"
+      },
+      "shadowingFunction": {
+        "type": "ObjectMethod",
+        "start": 25917,
+        "end": 233732,
+        "parameters": [
+          "e",
+          "{expose:t,emit:a}"
+        ]
+      },
+      "reason": "Local function parameter shadows imported bQ alias; do not patch."
+    },
+    {
+      "file": "irriYVbL.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 126301,
+        "end": 126304,
+        "source": "e()",
+        "sha256": "460562a3c6258306fd4cee013a860adbbddea810094ff03963a1fb190565a22a"
+      },
+      "shadowingFunction": {
+        "type": "ObjectMethod",
+        "start": 25917,
+        "end": 233732,
+        "parameters": [
+          "e",
+          "{expose:t,emit:a}"
+        ]
+      },
+      "reason": "Local function parameter shadows imported bQ alias; do not patch."
+    },
+    {
+      "file": "irriYVbL.js",
+      "call": {
+        "type": "CallExpression",
+        "start": 132863,
+        "end": 132866,
+        "source": "e()",
+        "sha256": "460562a3c6258306fd4cee013a860adbbddea810094ff03963a1fb190565a22a"
+      },
+      "shadowingFunction": {
+        "type": "ObjectMethod",
+        "start": 25917,
+        "end": 233732,
+        "parameters": [
+          "e",
+          "{expose:t,emit:a}"
+        ]
+      },
+      "reason": "Local function parameter shadows imported bQ alias; do not patch."
+    }
+  ],
+  "currentMainEvidence": {
+    "IO": {
+      "start": 883623,
+      "source": "function IO(){return \"\"}"
+    },
+    "BVExport": "BV as ah",
+    "isLoginSource": "p=M(()=>Boolean(r.value.id&&window.__TK_NATIVE__?.authenticated))",
+    "userInfoSource": "userInfo:r",
+    "isLoginExport": "isLogin:p",
+    "FO": "FO returns bootstrap user ID only, not token; never use FO for Authorization."
+  },
+  "summary": {
+    "scannedJs": 181,
+    "parseErrors": 0,
+    "importerFiles": 4,
+    "trueImportedCalls": 6,
+    "booleanOrIdentityCandidates": 5,
+    "actualBearerCallInExternalChunk": 1,
+    "mainExternalTokenUse": 1,
+    "shadowedLocalCalls": 4
+  }
+}

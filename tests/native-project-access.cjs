@@ -1,0 +1,26 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+const mod={exports:{}};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/native-project-access.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:mod,exports:mod.exports});
+const resolve=mod.exports.resolveNativeProjectAccess;
+(async()=>{
+ let reads=0,previews=0;
+ const base={projectId:'2109198407426576386',hasToken:true,previewPath:'/process',fetchAccess:async()=>({mode:'WORKBENCH'}),fetchOwnedProject:async()=>{reads++;return{id:'2109198407426576386'}},fetchProcessPreview:async()=>{previews++;return{episodeId:'ep'}}};
+ assert.equal((await resolve({...base,hasToken:false})).kind,'login');assert.equal(reads,0);
+ assert.equal((await resolve(base)).kind,'allow');assert.equal(reads,0);
+ assert.equal((await resolve({...base,fetchAccess:async()=>({mode:'PREVIEW'})})).kind,'redirect');assert.equal(reads,0);
+ for(const fetchAccess of [async()=>null,async()=>({mode:'UNKNOWN'}),async()=>{throw{response:{status:404}}},async()=>{throw{response:{status:502}}}])assert.equal((await resolve({...base,fetchAccess})).kind,'allow');
+ assert.equal(reads,4);assert.equal(previews,0);
+ for(const error of [{response:{status:401}},{response:{status:403}},{code:412},{name:'AbortError'},{code:'ERR_CANCELED'}])await assert.rejects(()=>resolve({...base,fetchAccess:async()=>{throw error}}));
+ assert.equal(reads,4);
+ const preview=await resolve({...base,fetchAccess:async()=>null,fetchOwnedProject:async()=>null});assert.equal(preview.kind,'redirect');assert.equal(previews,1);
+ assert.equal((await resolve({...base,fetchAccess:async()=>null,fetchOwnedProject:async()=>({id:'different'}),fetchProcessPreview:async()=>null})).kind,'unavailable');
+ await assert.rejects(()=>resolve({...base,fetchAccess:async()=>null,fetchOwnedProject:async()=>{throw{response:{status:403}}}}));
+ assert.equal((await resolve({...base,projectId:'invalid'})).kind,'unavailable');
+ const {patchNativeProjectAccess}=await import('../scripts/patch-native-project-access.mjs');
+ const original=fs.readFileSync('scripts/native-client/original/BmmuuhpE.js','utf8');
+ const patched=patchNativeProjectAccess(original,'test-version');
+ assert.ok(patched.includes('project-access.js?v=test-version'));
+ assert.ok(patched.includes('previewPath:J(context,e.localePath)'));
+ assert.throws(()=>patchNativeProjectAccess(patched,'test-version'));
+ console.log('PASS: unknown/null/broken preflight uses verified project detail; preview preserved; unauthorized/aborted requests stop; both failed reads stay unavailable; pinned patch boundary checked.');
+})().catch(error=>{console.error(error);process.exitCode=1});

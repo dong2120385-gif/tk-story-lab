@@ -1,0 +1,8 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+function load(file){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module,exports:module.exports});return module.exports}
+const {h3GenerationSeconds}=load('lib/h3-duration.ts'),{mergeReferenceSelections}=load('lib/story-store.ts');
+assert.equal(h3GenerationSeconds({duration:15}),15);assert.equal(h3GenerationSeconds({duration:15,h3Duration:8}),8);assert.equal(h3GenerationSeconds({duration:30}),30);assert.equal(h3GenerationSeconds({duration:31}),30);
+const shot={id:'s',duration:15,prompt:'Original 15-second plot',status:'待生成'},episode={id:'e',characters:[],scenes:[],props:[],shots:[shot,{...shot,id:'other',duration:10}]},remote={id:'p',episodes:[episode]},local={...remote,episodes:[{...episode,shots:[{...shot,h3Duration:8,h3DurationUpdatedAt:100},episode.shots[1]]}]};
+let merged=mergeReferenceSelections(remote,local);assert.equal(merged.episodes[0].shots[0].h3Duration,8);assert.equal(merged.episodes[0].shots[0].prompt,shot.prompt);assert.equal(merged.episodes[0].shots[1].h3Duration,undefined);
+merged=mergeReferenceSelections({...remote,episodes:[{...episode,shots:[{...shot,h3Duration:6,h3DurationUpdatedAt:200}]}]},local);assert.equal(merged.episodes[0].shots[0].h3Duration,6);
+console.log('PASS: selected duration overrides plot inference, per-shot isolation and newer shared/local selection wins without rewriting original plot.');

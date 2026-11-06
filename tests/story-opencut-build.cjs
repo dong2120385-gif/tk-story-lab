@@ -1,0 +1,14 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const build=fs.readFileSync('public/story-opencut/build.js','utf8');
+const expected=build.match(/sha256:\s*'([a-f0-9]{64})'/)?.[1];
+const bundle='public/story-opencut-assets/assets/index-CTfB2_56.js';
+const actual=crypto.createHash('sha256').update(fs.readFileSync(bundle)).digest('hex');
+const manifest=JSON.parse(fs.readFileSync('scripts/native-client/opencut-manifest.json','utf8'));
+const pinned=manifest.resources.find(item=>item.servePath==='/story-opencut-assets/assets/index-CTfB2_56.js');
+assert.equal(expected,actual,'Story adapter must pin the bytes served to the editor iframe');
+assert.equal(pinned.sha256,actual,'OpenCut manifest must pin the same editor bundle');
+const version=actual.slice(0,12),index=fs.readFileSync('public/story-opencut/index.html','utf8'),bootstrap=fs.readFileSync('public/story-opencut/bootstrap.js','utf8');
+assert.match(index,new RegExp(`bootstrap\\.js\\?v=${version}`),'editor entry must bypass stale bootstrap caches');
+assert.match(bootstrap,new RegExp(`build\\.js\\?v=${version}`),'bootstrap must load the matching adapter version');
+assert.match(fs.readFileSync('public/rh-native/_nuxt/DAOY0s8J.js','utf8'),new RegExp(`build:"${version}"`),'editor iframe URL must change with the embedded build');
+console.log('PASS: the embedded editor bundle, Story adapter and build manifest use one byte-exact version.');

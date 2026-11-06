@@ -1,0 +1,30 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+const mod={exports:{}};
+const code=ts.transpileModule(fs.readFileSync('lib/official-continuation-check.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+vm.runInNewContext(code,{module:mod,exports:mod.exports});
+const {inspectOfficialContinuation,ACCEPTED_PREVIOUS_TASK_ID}=mod.exports;
+(async()=>{
+ const calls=[];
+ const post=async(path,body)=>{calls.push({path,body});switch(path){
+  case '/aivideo/episodes/studio-data':return {projectId:'2109198407426576386'};
+  case '/aivideo/scenes/list':return {scenes:[{id:'2109223775263322000'}]};
+  case '/aivideo/shots/list':return [{id:'2109223775263322114'},{id:'2109223775271710721'},{id:'2109223775280099330'}];
+  case '/aivideo/runninghub-models/options':assert.equal(body.capability,'VIDEO');return [{id:'64',name:'MiniMax H3 RH Enhanced',requestTemplate:'[{"fieldKey":"imageUrls"}]'}];
+  case '/aivideo/shot-videos/list':return {shotVideos:[{taskId:'different-task',videoUrl:'PRIVATE_VIDEO_URL'}]};
+  default:throw Error('Unexpected upstream operation '+path);
+ }};
+ let result=await inspectOfficialContinuation(post);
+ assert.equal(result.authenticationVerified,true);assert.equal(result.shotCount,3);
+ assert.equal(result.acceptedSourceLinked,false,'不能把其他任务视频视作已选前镜');
+ assert.equal(result.generationEnabled,false);assert.equal(result.generationSubmitted,false);
+ assert.equal(result.models[0].imageInputPresent,true);
+ assert(!JSON.stringify(result).includes('PRIVATE_VIDEO_URL'));
+ assert.equal(calls.filter(call=>/generate|save|create|update|delete/.test(call.path)).length,0);
+ result=await inspectOfficialContinuation(async(path,body)=>path==='/aivideo/shot-videos/list'?{shotVideos:[{generatingTask:{taskId:ACCEPTED_PREVIOUS_TASK_ID}}]}:post(path,body));
+ assert.equal(result.acceptedSourceLinked,true);assert.equal(result.continuationSubmissionVerified,false,'读到关联不能误报实际续画已验证');
+ await assert.rejects(inspectOfficialContinuation(async()=>{throw Error('session expired')}));
+ const route=fs.readFileSync('app/api/runninghub/official-check/route.ts','utf8');
+ assert(!route.includes('export async function POST'));
+ assert(!route.includes('error.message'),'不可原样向前端回传含敏感信息的上游报错');
+ console.log('PASS: 官方API只读路径、同任务来源检查、禁止生成、错误阻断和敏感媒体字段不回传。');
+})().catch(error=>{console.error(error);process.exitCode=1});

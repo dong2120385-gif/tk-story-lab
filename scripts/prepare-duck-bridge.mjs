@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root=process.cwd(),source=path.join(root,'local-bridge'),target=path.join(root,'public','downloads','tk-duck-bridge');await fs.mkdir(target,{recursive:true});const bridge=await fs.readFile(path.join(source,'bridge.mjs'));await fs.writeFile(path.join(target,'bridge.mjs'),bridge);const installer=(await fs.readFile(path.join(source,'install.ps1'),'utf8')).replace('__TK_DUCK_BRIDGE_BASE64__',bridge.toString('base64'));await fs.writeFile(path.join(target,'install.ps1'),installer);console.log('Prepared self-contained TK Duck local bridge installer.');
